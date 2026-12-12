@@ -181,6 +181,62 @@ footer{background:#15182a;color:white;padding:28px;text-align:center;line-height
 @media(max-width:700px){.course-hub{padding-top:20px}.course-hub-hero{margin-bottom:32px;min-height:210px;padding:26px 20px;border-radius:18px}.hub-art{width:90px;height:110px;opacity:.85}.art-orbit{width:95px;height:95px}.art-book{font-size:52px}.art-cap{font-size:28px;right:-4px}.hub-pills{gap:6px}.hub-pills span{font-size:10px;padding:6px 8px}.course-switcher{gap:6px}.course-tab{padding:10px 13px;font-size:12px}.visual-courses{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.course-cover{height:112px}.visual-course-body{padding:12px}.visual-course h3{font-size:15px;line-height:1.3}.visual-course p{font-size:11px;min-height:75px}.course-meta{font-size:9px;flex-wrap:wrap}.free-chip,.paid-chip{font-size:9px;padding:4px 6px}.course-bottom{align-items:flex-start;flex-direction:column;gap:8px}.course-bottom button{width:100%;font-size:11px;padding:9px 7px}.course-bottom strong{font-size:16px}.visual-course .buy-course{font-size:10px;padding:9px 5px}}
 @media(max-width:370px){.visual-courses{grid-template-columns:1fr}.course-cover{height:150px}.visual-course p{min-height:0}}
 
+
+/* Global search and central notes library */
+.global-search-wrap{position:relative;z-index:20;max-width:980px;margin:18px auto 4px;padding:0 20px}.global-search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #dedcf4;border-radius:16px;padding:8px 10px;box-shadow:0 10px 30px #28205b12}.global-search:focus-within{border-color:#7165e8;box-shadow:0 0 0 4px #7165e817}.search-symbol{font-size:28px;color:#6458d5;padding:0 7px}.global-search input{border:0!important;outline:0!important;box-shadow:none!important;flex:1;min-width:0;font-size:15px;padding:10px 4px!important}.global-search button{width:42px;height:42px;margin:0;border-radius:12px;background:#f1efff;color:#5145cd;font-size:19px}.global-search button.listening{background:#ffe7e7;color:#d22;animation:pulseMic .8s infinite alternate}.search-hint{font-size:11px;color:#82869a;margin:7px 5px}.global-search-results{position:absolute;left:20px;right:20px;top:calc(100% - 1px);max-height:390px;overflow:auto;background:white;border:1px solid #e3e1f4;border-radius:0 0 15px 15px;box-shadow:0 18px 35px #1a16401c;padding:8px}.global-search-results[hidden]{display:none}.search-result{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;border:0;border-bottom:1px solid #f0eff7;background:#fff;color:#29283a;border-radius:9px}.search-result:hover{background:#f5f3ff}.search-result span{font-size:22px}.search-result b{display:block;font-size:13px}.search-result small{display:block;color:#777d90;font-size:11px;margin-top:3px}.notes-section{background:#f8f9ff}.notes-toolbar{max-width:1100px;margin:0 auto 18px;display:flex;gap:12px;align-items:center}.notes-toolbar input{flex:1}.notes-toolbar span{font-size:12px;color:#74798b;white-space:nowrap}.notes-grid{max-width:1250px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}.note-card{background:#fff;border:1px solid #e8e7f4;border-radius:14px;padding:16px;text-align:left;display:flex;gap:12px;align-items:flex-start;color:#29283a;transition:.2s}.note-card:hover{transform:translateY(-3px);border-color:#8a80ee;box-shadow:0 10px 24px #30267b12}.note-card .note-icon{font-size:25px}.note-card b{display:block;font-size:14px}.note-card small{display:block;color:#7b8091;margin-top:5px;line-height:1.4}.mock-folder-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin:0 0 20px}.mock-folder{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:1px solid #e6e4f4;border-radius:13px;padding:13px 6px;color:#37344c;font-size:23px}.mock-folder b{font-size:12px}.mock-folder small{font-size:9px;color:#7c8090;text-align:center}.mock-folder.active,.mock-folder:hover{border-color:#7165e8;background:#f2f0ff;box-shadow:0 5px 16px #5b50bd18}.test-grid{scroll-margin-top:90px}
+@keyframes pulseMic{from{transform:scale(1)}to{transform:scale(1.08)}}
+@media(max-width:800px){.mock-folder-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.global-search-wrap{margin:10px auto}.global-search{gap:4px;padding:6px}.global-search input{font-size:12px}.global-search button{width:36px;height:36px}.notes-toolbar{align-items:stretch;flex-direction:column}.mock-folder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.notes-grid{grid-template-columns:1fr 1fr}.note-card{padding:11px;gap:7px}.note-card b{font-size:12px}.note-card small{font-size:10px}}
+
+
+/* LearnSetu settings, theme and folder-aware notes */
+:root{--ls-brightness:1}
+body{transition:background .25s,color .25s}
+body::after{content:"";position:fixed;inset:0;z-index:9998;background:#000;opacity:calc((1 - var(--ls-brightness))*0.72);pointer-events:none}
+body.night-mode{background:#111321!important;color:#edf0ff!important;--ink:#edf0ff;--muted:#aab0c8}
+body.night-mode .site-header,body.night-mode .welcome-strip,body.night-mode .notes-section,body.night-mode .test-section,body.night-mode #quicklinks,body.night-mode .course-hub{background:#171a2b!important;color:#edf0ff}
+body.night-mode .global-search,body.night-mode .global-search-results,body.night-mode .search-result,body.night-mode .note-card,body.night-mode .folder-card,body.night-mode .mock-folder,body.night-mode .test-card,body.night-mode .quick-card,body.night-mode .settings-panel{background:#20243a!important;color:#edf0ff;border-color:#373d5b}
+body.night-mode input,body.night-mode textarea,body.night-mode select{background:#171a2b!important;color:#fff!important;border-color:#454b6b!important}
+body.night-mode .site-header nav a{color:#e7e8ff}
+.settings-launch{width:42px;height:42px;border-radius:13px;background:#f1efff;color:#5145cd;font-size:20px;margin:0}
+.settings-backdrop{display:none;position:fixed;inset:0;background:#080b1c88;z-index:110}
+.settings-backdrop.open{display:block}
+.settings-panel{position:fixed;right:0;top:0;height:100dvh;width:min(390px,94vw);background:#fff;color:#24243a;z-index:111;transform:translateX(105%);transition:transform .28s ease;box-shadow:-20px 0 70px #080b1c33;padding:22px;overflow:auto}
+.settings-panel.open{transform:translateX(0)}
+.settings-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.settings-head button{width:40px;height:40px;border-radius:12px;background:#f1efff;color:#5145cd}
+.setting-row{padding:16px 0;border-bottom:1px solid #ececf4}.setting-row label{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:14px}.setting-row p{font-size:12px;color:#85899b;margin:6px 0 10px}.setting-row input[type=range]{width:100%;accent-color:#6558db}.setting-row input[type=checkbox]{width:19px;height:19px;accent-color:#6558db}
+.notes-folder-bar{max-width:1100px;margin:0 auto 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.notes-folder-bar button{width:auto;margin:0;padding:8px 12px;border-radius:999px;background:#eeedff;color:#5145cd;font-size:12px}.notes-folder-bar button.active{background:#6558db;color:#fff}.notes-empty{padding:22px;background:#fff;border:1px dashed #cbc8e9;border-radius:14px;color:#777;text-align:center}
+.folder-note-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:15px}.folder-note-actions button{width:auto;margin:0}
+@media(max-width:720px){.settings-launch{width:38px;height:38px}.header-actions{flex-wrap:wrap}.notes-folder-bar{gap:6px}.notes-folder-bar button{font-size:11px;padding:8px 10px}}
+
+
+/* LearnSetu learner profile, notifications and video room */
+.notification-btn{position:relative;background:#f1efff;color:#5145cd;width:42px;height:42px;padding:0;font-size:19px;border-radius:13px}
+.notification-btn i{position:absolute;right:8px;top:7px;width:8px;height:8px;border-radius:50%;background:#ef4444;border:1px solid white}
+.notification-popover{position:fixed;right:18px;top:76px;width:min(350px,calc(100vw - 24px));z-index:130;background:white;border:1px solid #e7e7f0;border-radius:16px;padding:15px;box-shadow:0 18px 55px #1113;color:#182033}
+.notification-popover[hidden]{display:none}.notification-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.notification-head button{width:auto;padding:6px 10px}.notification-item{padding:12px 7px;border-top:1px solid #eee}.notification-item small{display:block;color:#697386;margin-top:3px}
+.profile-backdrop{position:fixed;inset:0;background:#080b1c88;z-index:140;opacity:0;visibility:hidden;transition:.25s}.profile-backdrop.open{opacity:1;visibility:visible}
+.profile-drawer{position:fixed;right:0;top:0;height:100dvh;width:min(460px,96vw);background:#fff;color:#182033;z-index:141;transform:translateX(105%);transition:transform .28s ease;box-shadow:-20px 0 70px #080b1c33;padding:20px;overflow:auto}.profile-drawer.open{transform:translateX(0)}
+.profile-drawer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.profile-drawer-head h2{font-size:23px;margin:3px 0}.profile-drawer-head p{font-size:12px;color:#697386;overflow-wrap:anywhere}.profile-drawer-head button{width:38px;padding:8px}
+.profile-summary{display:flex;align-items:center;gap:11px;background:linear-gradient(120deg,#f0efff,#fff7e8);padding:13px;border-radius:14px;margin:16px 0}.profile-avatar{width:42px;height:42px;border-radius:14px;background:#5145cd;color:#fff;display:grid;place-items:center;font-weight:900}.profile-summary small{display:block;color:#697386}.profile-online{margin-left:auto;color:#16834a;font-size:11px;white-space:nowrap}
+.profile-menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.profile-menu-grid button{background:#f7f7fc;border:1px solid #ececf5;color:#292b43;min-height:78px;padding:9px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:22px}.profile-menu-grid button span{font-size:11px;line-height:1.2;text-align:center}.profile-menu-grid button:hover{border-color:#7468e8;background:#f0efff}
+.profile-view{background:#f8f8fc;border:1px solid #eeeef5;border-radius:14px;padding:15px;margin:14px 0}.profile-view h3{margin-bottom:7px}.profile-view p{font-size:13px;color:#697386;margin:5px 0 10px}.profile-info-card{background:#fff;border-radius:11px;padding:12px;margin-top:10px}.profile-info-card a{color:#5145cd;font-weight:bold;text-decoration:none}.profile-view input,.profile-view select{width:100%;padding:10px;border:1px solid #ddd;border-radius:9px;margin:7px 0}
+.profile-links{display:grid;grid-template-columns:1fr 1fr;gap:7px}.profile-links button{background:#f7f7fc;color:#41445b;text-align:left;font-size:12px;padding:10px}.profile-links .drawer-logout{background:#fff0f0;color:#bd2525}.drawer-foot{text-align:center;color:#8a8fa0;font-size:10px;padding:16px 0}
+.video-embed-box{max-width:850px;margin:auto;background:#fff;border:1px solid #e9e9f2;padding:16px;border-radius:18px;box-shadow:0 8px 28px #0000000a}.video-input-row{display:flex;gap:8px;margin-bottom:13px}.video-input-row input{flex:1;min-width:0;padding:12px;border:1px solid #d8dbea;border-radius:10px}.video-input-row button{white-space:nowrap}.video-frame-wrap{aspect-ratio:16/9;background:#17182b;border-radius:12px;overflow:hidden;display:grid;place-items:center}.video-frame-wrap iframe{width:100%;height:100%;border:0}.video-placeholder{color:#fff;text-align:center;display:grid;gap:7px;font-size:25px}.video-placeholder strong{font-size:16px}.video-placeholder small{font-size:12px;color:#c9c9d8}
+body.night-mode .profile-drawer,body.night-mode .notification-popover,body.night-mode .video-embed-box{background:#171a2b;color:#edf0ff;border-color:#373d5b}body.night-mode .profile-menu-grid button,body.night-mode .profile-view,body.night-mode .profile-info-card,body.night-mode .profile-links button{background:#20243a;color:#edf0ff;border-color:#373d5b}body.night-mode .profile-summary{background:#26243d}body.night-mode .notification-item{border-color:#373d5b}
+@media(max-width:520px){.profile-drawer{padding:15px}.profile-menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.profile-links{grid-template-columns:1fr 1fr}.video-input-row{flex-direction:column}.notification-popover{right:10px;top:68px}}
+
+
+/* LearnSetu Smart Test Studio + richer learner menu */
+.ai-test-studio{max-width:1180px;margin:26px auto 8px;padding:22px;border:1px solid #e4e2ff;border-radius:22px;background:linear-gradient(135deg,#f4f2ff,#fff 58%,#eefaff);box-shadow:0 14px 40px #5145cd12}
+.ai-test-studio h3{font-size:24px;margin:5px 0}.ai-test-studio p{color:var(--muted)}
+.ai-test-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px;align-items:end}
+.ai-test-controls label{display:grid;gap:6px;font-size:13px;font-weight:700}.ai-test-controls select{width:100%;padding:12px;border:1px solid #d8dbea;border-radius:10px;background:white;color:#182033}
+.ai-test-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.ai-test-status{font-size:13px;margin-top:10px;color:#5145cd}
+.profile-menu-grid button span{display:block}.profile-menu-grid button{min-height:72px}
+@media(max-width:700px){.ai-test-controls{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.ai-test-controls{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -188,14 +244,19 @@ footer{background:#15182a;color:white;padding:28px;text-align:center;line-height
   <a class="logo" href="#home" aria-label="LearnSetu Home">LearnSetu<span>.</span></a>
   <button class="menu-toggle light" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰ Menu</button>
   <nav id="mainNav">
-    <a href="#home">Home</a><a href="#examFolders">Exam Folders</a><a href="#tests">Mock Tests</a><a href="#courses">Courses</a><a href="#quicklinks">Useful Links</a><a href="#ai-doubt">AI Doubt Solver</a>
+    <a href="#home">Home</a><a href="#examFolders">Exam Folders</a><a href="#notes">Notes</a><a href="#tests">Mock Tests</a><a href="#courses">Courses</a><a href="#quicklinks">Useful Links</a><a href="#ai-doubt">AI Doubt Solver</a>
   </nav>
   <div class="header-actions">
     <button class="light" id="loginBtn">Log in</button>
     <button class="primary" id="signupBtn">Join Free</button>
-    <button class="primary" id="accountBtn">My Account</button>
+    <button class="primary" id="accountBtn">My Account</button><button class="notification-btn" id="notificationBtn" type="button" aria-label="Notifications" title="Notifications">🔔<i></i></button><button class="settings-launch" id="settingsLaunch" type="button" aria-label="Settings" title="Settings">⚙️</button>
   </div>
 </header>
+<div class="global-search-wrap" id="globalSearchWrap">
+ <div class="global-search"><span class="search-symbol">⌕</span><input id="globalSearch" type="search" placeholder="Search notes, courses, mock tests, folders, useful links..." autocomplete="off" aria-label="Search all LearnSetu"><button id="globalMic" type="button" title="Search by voice" aria-label="Voice search">🎙️</button><button id="globalSearchClear" type="button" title="Clear search">✕</button></div>
+ <div id="globalSearchResults" class="global-search-results" hidden></div>
+ <p class="search-hint">Type or tap 🎙️ and speak — search across all LearnSetu content.</p>
+</div>
 
 <div class="hero" id="home">
   <h1>Learn Today. <span>Lead Tomorrow.</span></h1>
@@ -214,6 +275,14 @@ footer{background:#15182a;color:white;padding:28px;text-align:center;line-height
     <button class="folder-card" data-folder="Polytechnic"><span>🛠️</span><strong>Polytechnic</strong><small>All diploma branches</small></button>
     <button class="folder-card" data-folder="Subject"><span>📚</span><strong>Subjects</strong><small>Maths · English · GS · Reasoning</small></button>
   </div>
+</section>
+
+<section id="notes" class="notes-section">
+ <div class="section-title"><span class="eyebrow">ALL STUDY MATERIAL IN ONE PLACE</span><h2>📚 Notes Library</h2><p>SSC, Railway, B.Tech, College, Polytechnic aur subjects ke notes yahan ek jagah milenge.</p></div>
+ <div id="folderNotesContext" style="display:none;text-align:center;margin:0 auto 15px;max-width:1000px"><h3 id="notesHeadingFolder">Folder Notes</h3><p id="folderNotesHint" class="small-note"></p><div class="folder-note-actions" id="folderNoteActions" hidden><button class="primary" type="button" id="folderOpenTests">🧪 Open this folder Mock Tests →</button><button class="light" type="button" id="folderShowAll">Show All Notes</button></div></div>
+ <div class="notes-folder-bar" id="notesFolderBar"><button type="button" class="active" data-notes-folder="all">All Notes</button><button type="button" data-notes-folder="SSC">SSC</button><button type="button" data-notes-folder="Railway">Railway</button><button type="button" data-notes-folder="B.Tech">B.Tech</button><button type="button" data-notes-folder="College">College</button><button type="button" data-notes-folder="Polytechnic">Polytechnic</button><button type="button" data-notes-folder="Subject">Subjects</button></div>
+ <div class="notes-toolbar"><input id="notesSearch" type="search" placeholder="Search notes, chapters, topics..." aria-label="Search notes"><span id="notesCount">Loading notes...</span></div>
+ <div class="notes-grid" id="notesGrid"></div>
 </section>
 
 <section id="courses" class="course-hub">
@@ -238,7 +307,26 @@ footer{background:#15182a;color:white;padding:28px;text-align:center;line-height
 
 <section id="tests" class="test-section">
   <div class="section-title compact-title"><span class="eyebrow">PRACTICE ZONE</span><h2>Find your test quickly</h2><p>Open a folder or search by exam, course, branch or subject.</p></div>
-  <div class="test-toolbar">
+  <div class="ai-test-studio" id="aiTestStudio">
+   <span class="eyebrow">PERSONALISED PRACTICE</span><h3>🤖 AI Test Studio</h3><p>Apna exam, subject, difficulty aur questions select karo. LearnSetu tumhare liye custom practice test banayega; result analysis, retake aur PDF report bhi milegi.</p>
+   <div class="ai-test-controls">
+    <label>Exam / Category<select id="aiTestCategory"><option>SSC</option><option>Railway</option><option>B.Tech</option><option>College</option><option>Polytechnic</option><option>Subject</option></select></label>
+    <label>Subject<select id="aiTestSubject"><option value="Maths">Mathematics</option><option value="Reasoning">Reasoning</option><option value="English">English</option><option value="GS">General Studies</option><option value="Computer">Computer Science</option><option value="Mixed">Mixed Practice</option></select></label>
+    <label>Questions<select id="aiTestCount"><option value="5">5 Questions</option><option value="10" selected>10 Questions</option><option value="15">15 Questions</option></select></label>
+    <label>Difficulty<select id="aiTestDifficulty"><option value="Mixed">Mixed</option><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option></select></label>
+   </div>
+   <div class="ai-test-actions"><button class="primary" type="button" id="generateAiTest">⚡ Generate My Test</button><button class="light" type="button" id="viewMyAnalysis">📊 My Performance</button></div><div class="ai-test-status" id="aiTestStatus" aria-live="polite">Choose your preferences and generate a test. Questions are drawn from LearnSetu's available practice bank.</div>
+  </div>
+  <div class="mock-folder-grid" id="mockFolderGrid">
+   <button class="mock-folder active" data-filter="all">🌐<b>All Mock Tests</b><small>Every category</small></button>
+   <button class="mock-folder" data-filter="SSC">📝<b>SSC</b><small>CHSL · CGL · MTS · GD</small></button>
+   <button class="mock-folder" data-filter="Railway">🚆<b>Railway</b><small>NTPC · Group D · ALP</small></button>
+   <button class="mock-folder" data-filter="B.Tech">💻<b>B.Tech</b><small>CSE & engineering</small></button>
+   <button class="mock-folder" data-filter="College">🎓<b>College</b><small>MBA · MCA · BBA</small></button>
+   <button class="mock-folder" data-filter="Polytechnic">🛠️<b>Polytechnic</b><small>Diploma branches</small></button>
+   <button class="mock-folder" data-filter="Subject">📖<b>Subjects</b><small>Maths · English · GS</small></button>
+ </div>
+ <div class="test-toolbar">
     <input id="testSearch" type="search" placeholder="Search e.g. SSC CHSL, MBA, CSE, Maths..." aria-label="Search tests">
     <button class="light" id="clearSearch">Clear</button>
   </div>
@@ -265,6 +353,8 @@ footer{background:#15182a;color:white;padding:28px;text-align:center;line-height
     <div class="quick-card"><div class="quick-icon">✨</div><div><h3>Google Gemini</h3><p>Google's AI assistant.</p><a href="https://gemini.google.com/" target="_blank" rel="noopener">Visit Gemini ↗</a></div></div>
   </div>
 </section>
+
+<section id="learnsetu-video" class="video-section"><div class="section-title"><h2>▶️ Learn with YouTube</h2><p>Paste a YouTube video link or video ID to watch lessons here.</p></div><div class="video-embed-box"><div class="video-input-row"><input id="youtubeVideoInput" type="url" placeholder="Paste YouTube video URL (youtube.com/watch?v=...)" aria-label="YouTube video URL"><button class="primary" id="loadYoutubeVideo">Play Video</button></div><div class="video-frame-wrap" id="youtubeFrameWrap"><div class="video-placeholder">▶️<br><strong>Your learning video will appear here</strong><small>Use a public or embeddable YouTube video.</small></div></div><p class="small-note">Videos are hosted by YouTube. Some videos may not allow embedding; open them on YouTube instead.</p></div></section>
 
 <section id="features">
   <div class="section-title"><h2>Why LearnSetu?</h2><p>A simple platform for your learning journey.</p></div>
@@ -294,6 +384,7 @@ footer{background:#15182a;color:white;padding:28px;text-align:center;line-height
   <p class="course-reader-note" id="courseAccessNote">Study notes are provided for learning and revision.</p>
 </div></div>
 
+<div class="settings-backdrop" id="settingsBackdrop"></div><aside class="settings-panel" id="settingsPanel" aria-label="LearnSetu settings" aria-hidden="true"><div class="settings-head"><div><span class="eyebrow">PERSONALISE YOUR SPACE</span><h2>⚙️ Settings</h2></div><button type="button" id="settingsClose" aria-label="Close settings">✕</button></div><div class="setting-row"><label for="nightToggle">Night Mode <input id="nightToggle" type="checkbox"></label><p>Dark theme mein padhai karein.</p></div><div class="setting-row"><label for="brightnessControl">Screen Brightness <strong id="brightnessValue">100%</strong></label><p>Interface ki brightness adjust karein.</p><input id="brightnessControl" type="range" min="55" max="100" value="100" step="5"></div><div class="setting-row"><label for="searchLanguage">Voice Search Language</label><p>Mic se search karne ki language select karein.</p><select id="searchLanguage" style="width:100%;padding:11px;border:1px solid #ddd;border-radius:10px"><option value="hi-IN">Hindi</option><option value="en-IN">English (India)</option></select></div><div class="setting-row"><button class="light" type="button" id="resetSettings" style="width:100%">Reset Settings</button></div></aside>
 <div class="modal" id="authModal"><div class="modal-box">
   <button class="close" id="closeModal">✕</button><h2 id="modalTitle">Create Account</h2><p id="modalDescription">Join LearnSetu and start learning.</p>
   <div class="auth-tabs"><button type="button" id="emailTab" class="active">Email</button><button type="button" id="phoneTab">Mobile OTP</button></div>
@@ -313,6 +404,21 @@ footer{background:#15182a;color:white;padding:28px;text-align:center;line-height
 <div class="modal" id="accountModal"><div class="modal-box">
   <button class="close" id="closeAccount">✕</button><h2>My Account</h2><p id="userEmail"></p><p class="message">Welcome to LearnSetu!</p><button class="primary" id="logoutBtn">Log Out</button>
 </div></div>
+
+<div class="profile-backdrop" id="profileBackdrop"></div>
+<aside class="profile-drawer" id="profileDrawer" aria-label="My LearnSetu menu" aria-hidden="true">
+ <div class="profile-drawer-head"><div><span class="eyebrow">YOUR LEARNING SPACE</span><h2>👋 My LearnSetu</h2><p id="drawerUserEmail">Welcome to LearnSetu</p></div><button id="profileDrawerClose" class="light" aria-label="Close menu">✕</button></div>
+ <div class="profile-summary"><div class="profile-avatar">LS</div><div><strong>LearnSetu Learner</strong><small>Learn • Grow • Succeed</small></div><span class="profile-online">● Active</span></div>
+ <div class="profile-menu-grid">
+  <button data-profile-view="free-content">🎁<span>Free Content</span></button><button data-profile-view="refer">🤝<span>Refer & Earn</span></button><button data-profile-view="appearance">🌓<span>Appearance</span></button><button data-profile-view="downloads">⬇️<span>Downloaded Videos</span></button>
+  <button data-profile-view="performance">📊<span>My Performance</span></button><button data-profile-view="purchases">🛍️<span>My Purchases</span></button><button data-profile-view="certificate">🎓<span>My Certificates</span></button><button data-profile-view="extend-certificate">🪪<span>Extend Certificate</span></button><button data-profile-view="saved">🔖<span>Saved Items</span></button><button data-profile-view="reported-coins">🪙<span>Reported Coins</span></button><button data-profile-view="wallet">💰<span>My Wallet</span></button>
+  <button data-profile-view="current-affairs">📰<span>Current Affairs</span></button><button data-profile-view="language">🌐<span>Language</span></button><button data-profile-view="help">💬<span>Help Chat</span></button><button data-profile-view="updates">✨<span>Updates Available</span></button>
+ </div>
+ <div class="profile-view" id="profileView" aria-live="polite"><h3>Welcome back!</h3><p>Choose a feature above to manage your learning account.</p><div class="profile-info-card"><strong>Help Chat with us</strong><p>Support hours: 10:00 AM – 7:00 PM</p><a href="https://wa.me/919140457180" target="_blank" rel="noopener">Chat on WhatsApp ↗</a></div></div>
+ <div class="profile-links"><button data-profile-view="about">About LearnSetu</button><button data-profile-view="privacy">Privacy Policy</button><button data-profile-view="terms">Terms & Conditions</button><button data-profile-view="refund">Refund & Cancellation</button><button data-profile-view="shipping">Shipping Policy</button><button data-profile-view="rate">Rate Us</button><button data-profile-view="followers">Followers</button><button data-profile-view="web">Web Version</button><button data-profile-view="delete">Delete My Account</button><button id="drawerLogout" class="drawer-logout">Log Out</button></div>
+ <p class="drawer-foot">LearnSetu · Website Owner: Vipin Kumar Upadhyay</p>
+</aside>
+<div class="notification-popover" id="notificationPopover" hidden><div class="notification-head"><strong>🔔 Notifications</strong><button id="notificationClose" class="light">✕</button></div><div class="notification-item"><b>Welcome to LearnSetu!</b><small>Explore free notes, courses and mock tests.</small></div><div class="notification-item"><b>New features available</b><small>Check your learning dashboard for updates.</small></div><div class="notification-item"><b>Support hours</b><small>Help Chat is available from 10 AM to 7 PM.</small></div></div>
 
 <div class="modal" id="testModal"><div class="modal-box">
   <button class="close" id="closeTest">← Back to Tests</button><h2 id="quizTitle">Practice Test</h2>
@@ -442,6 +548,18 @@ banks.Railway=[
  ['Choose the antonym of “Increase”:',['Grow','Expand','Decrease','Raise'],2,'Decrease is the opposite of increase.'],
  ['The capital of Uttar Pradesh is:',['Prayagraj','Kanpur','Lucknow','Varanasi'],2,'Lucknow is the capital of Uttar Pradesh.']
 ];
+banks.Polytechnic=[
+ ['SI unit of force is:',['Joule','Newton','Watt','Pascal'],1,'Force is measured in newtons.'],
+ ['Which instrument measures electric current?',['Voltmeter','Ammeter','Thermometer','Barometer'],1,'An ammeter measures electric current.'],
+ ['Speed is calculated as:',['Time ÷ distance','Distance ÷ time','Mass × acceleration','Force × distance'],1,'Speed = distance divided by time.'],
+ ['The SI unit of power is:',['Joule','Watt','Newton','Ohm'],1,'Power is measured in watts.'],
+ ['Which material is a good electrical conductor?',['Rubber','Glass','Copper','Wood'],2,'Copper is a good conductor.'],
+ ['Area of a rectangle is:',['Length + breadth','2(length+breadth)','Length × breadth','Length ÷ breadth'],2,'Area = length multiplied by breadth.'],
+ ['A device used to measure temperature is:',['Ammeter','Thermometer','Voltmeter','Hygrometer'],1,'A thermometer measures temperature.'],
+ ['Which drawing view shows the object from above?',['Front view','Side view','Top view','Section view'],2,'The top view shows the object from above.'],
+ ['Resistance is measured in:',['Ohm','Volt','Ampere','Watt'],0,'Electrical resistance is measured in ohms.'],
+ ['The unit of frequency is:',['Metre','Hertz','Newton','Joule'],1,'Frequency is measured in hertz.']
+];
 banks.College=[
  ['MBA stands for:',['Master of Business Administration','Master of Banking Accounts','Modern Business Analysis','Management Basic Award'],0,'MBA stands for Master of Business Administration.'],
  ['MCA stands for:',['Master of Computer Applications','Management of Computer Accounts','Master of Civil Administration','Modern Computing Award'],0,'MCA stands for Master of Computer Applications.'],
@@ -489,15 +607,56 @@ document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',(
 $('testSearch').addEventListener('input',renderTests);
 renderTests();
 
+// Smart Test Studio: builds a custom test from the site's available question banks.
+const subjectBankMap={Maths:banks.Maths,Reasoning:banks.Reasoning,English:banks.English,GS:banks.GS,Computer:banks.Computer};
+function shuffleQuestions(list){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function bankForCustomTest(category,subject){
+ if(subject!=='Mixed'&&subjectBankMap[subject])return subjectBankMap[subject]||[];
+ if(category==='SSC'||category==='Railway')return banks.SSC||[];
+ if(category==='B.Tech')return banks['B.Tech']||banks.Computer||[];
+ if(category==='Polytechnic')return banks.Polytechnic||[];
+ if(category==='College')return banks.College||banks.Maths||[];
+ return [...(banks.Maths||[]),...(banks.Reasoning||[]),...(banks.English||[]),...(banks.GS||[]),...(banks.Computer||[])];
+}
+$('generateAiTest').addEventListener('click',async()=>{
+ const category=$('aiTestCategory').value,subject=$('aiTestSubject').value,count=Number($('aiTestCount').value),difficulty=$('aiTestDifficulty').value;
+ const name=`${category} ${subject==='Mixed'?'Mixed':subject} ${difficulty} AI Practice Test`;
+ $('generateAiTest').disabled=true;$('aiTestStatus').textContent='🤖 AI se aapke selection ke hisaab se questions banaye ja rahe hain...';
+ let questions=null;
+ try{
+  const prompt=`Create exactly ${count} original multiple-choice exam practice questions for ${category}, subject ${subject}, difficulty ${difficulty}. Return ONLY valid JSON, no markdown, with this exact shape: {"questions":[{"question":"...","options":["A...","B...","C...","D..."],"answerIndex":0,"explanation":"..."}]}. answerIndex must be 0,1,2,or 3. Questions must be factually correct, unambiguous, and suitable for Indian learners. Do not claim these are official PYQs.`;
+  const {data,error}=await supabase.functions.invoke('learnsetu-ai',{body:{message:prompt,history:[]}});
+  if(error)throw error;
+  let raw=(data?.answer||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
+  const parsed=JSON.parse(raw);const arr=parsed.questions||parsed;
+  if(!Array.isArray(arr)||arr.length<1)throw new Error('AI response mein valid questions nahi mile.');
+  questions=arr.slice(0,count).map(q=>[String(q.question||q.q||''),q.options||q.choices,Number(q.answerIndex??q.correctIndex??q.answer),String(q.explanation||'Review the relevant concept in your notes.')]).filter(q=>q[0]&&Array.isArray(q[1])&&q[1].length===4&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<=3);
+  if(!questions.length)throw new Error('AI questions ka format valid nahi tha.');
+  $('aiTestStatus').textContent=`✨ AI ne ${questions.length} custom questions banaye. Test opening...`;
+ }catch(err){
+  const pool=bankForCustomTest(category,subject);
+  if(!pool||!pool.length){$('aiTestStatus').textContent='AI service abhi available nahi hai aur is subject ka local question bank bhi nahi mila. Mixed Practice try karein.';}
+  else{questions=shuffleQuestions(pool).slice(0,Math.min(count,pool.length));$('aiTestStatus').textContent=`AI service abhi connect nahi hui; available practice bank se ${questions.length} questions ka test banaya gaya. (${err?.message||'Connection issue'})`;}
+ }
+ $('generateAiTest').disabled=false;
+ if(questions?.length)startTest({name,questions,subject,difficulty});
+});
+$('viewMyAnalysis').addEventListener('click',()=>{
+ let h=[];try{h=JSON.parse(localStorage.getItem('learnsetu-test-history')||'[]')}catch(e){}
+ const latest=h[0];$('aiTestStatus').textContent=latest?`Latest: ${latest.name} — ${latest.score}/${latest.total} (${latest.percent}%) on ${latest.date}. Total attempts saved: ${h.length}.`:'Abhi koi test attempt save nahi hua. Pehla test generate karke apni performance dekhein.';
+ document.querySelector('#tests').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
 document.querySelectorAll('.folder-card').forEach(card=>card.addEventListener('click',()=>{
  const category=card.dataset.folder;
- document.querySelectorAll('.filter').forEach(btn=>{
-  btn.className=btn.dataset.filter===category?'primary filter':'light filter';
- });
  document.querySelectorAll('.folder-card').forEach(tile=>tile.classList.toggle('selected',tile===card));
- $('activeFolderNote').textContent='Showing '+category+' folder tests';
- renderTests();
- $('tests').scrollIntoView({behavior:'smooth',block:'start'});
+ document.querySelectorAll('[data-notes-folder]').forEach(b=>b.classList.toggle('active',b.dataset.notesFolder===category));
+ activeNotesFolder=category;renderNotes($('notesSearch').value.trim(),category);
+ $('folderNotesContext').style.display='block';
+ $('notesHeadingFolder').textContent=category+' Notes';
+ $('folderNotesHint').textContent='Showing available '+category+' notes and chapters. Use the search bar to find a topic instantly.';
+ $('folderNoteActions').hidden=false;
+ $('notes').scrollIntoView({behavior:'smooth',block:'start'});
 }));
 $('clearSearch').addEventListener('click',()=>{$('testSearch').value='';renderTests()});
 $('menuToggle').addEventListener('click',()=>{
@@ -531,7 +690,7 @@ $('emailTab').addEventListener('click',()=>setAuthMethod('email'));
 $('phoneTab').addEventListener('click',()=>setAuthMethod('phone'));
 $('loginBtn').addEventListener('click',()=>{setAuthMethod('email');openAuth('login')});
 $('signupBtn').addEventListener('click',()=>{setAuthMethod('email');openAuth('signup')});
-$('accountBtn').addEventListener('click',()=>$('accountModal').style.display='block');
+$('accountBtn').addEventListener('click',openProfileDrawer);
 $('closeModal').addEventListener('click',()=>$('authModal').style.display='none');
 $('closeAccount').addEventListener('click',()=>$('accountModal').style.display='none');
 $('switchAuth').addEventListener('click',()=>setMode(mode==='signup'?'login':'signup'));
@@ -589,10 +748,9 @@ async function updateAccount(){
   if(loggedIn)$('userEmail').textContent='Logged in as: '+(session.user.email||session.user.phone||'User');
  }catch(error){console.error('Account status error:',error)}
 }
-$('logoutBtn').addEventListener('click',async()=>{
- const {error}=await supabase.auth.signOut();if(error){alert(error.message);return}
- $('accountModal').style.display='none';await updateAccount();
-});
+async function performLogout(){const {error}=await supabase.auth.signOut();if(error){alert(error.message);return}closeProfileDrawer();$('accountModal').style.display='none';await updateAccount()}
+$('logoutBtn').addEventListener('click',performLogout);
+$('drawerLogout').addEventListener('click',performLogout);
 supabase.auth.onAuthStateChange(()=>{updateAccount()});
 $('courseModal').addEventListener('click',e=>{if(e.target===$('courseModal'))$('courseModal').style.display='none'});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('courseModal').style.display='none';if($('testModal').style.display==='block'){clearInterval(timerHandle);$('testModal').style.display='none'}}});
@@ -707,6 +865,16 @@ The list of items is ready.</pre><p>Find the main subject; phrases between subje
  {title:'6. General Science',html:`<h3>General Science</h3><h4>Physics</h4><p>Force changes motion; work = force × displacement; power = work/time. SI units include metre, kilogram, second, newton and joule.</p><h4>Chemistry</h4><p>Elements contain one kind of atom; compounds contain elements chemically combined. Acids have pH below 7 and bases above 7.</p><h4>Biology</h4><p>Cells are the basic units of life. Learn human body systems, nutrition, diseases, vitamins, plants and reproduction.</p>`},
  {title:'7. Static GK and Important Facts',html:`<h3>Static GK</h3><p>Prepare national symbols, important days, books and authors, awards, sports cups, dances, festivals, UNESCO sites, organisations and their headquarters, firsts in India, important dams and power projects.</p><p>Use a verified, updated reference for changing office-holders and records.</p>`},
  {title:'8. Current Affairs: How to Prepare',html:`<h3>Current Affairs</h3><p>Current affairs change frequently, so these notes explain a study method rather than claim to be live updates.</p><ul><li>Revise the last 6–12 months before the exam, based on its notice and pattern.</li><li>Cover national and international events, government schemes, economy, science and technology, environment, sports and awards.</li><li>Write event, date/month, organisation/person and why it matters.</li><li>Cross-check important facts with official government or organisation sources.</li></ul><p>Make weekly one-page revision sheets and practise MCQs.</p>`}
+ ]},
+ college:{title:'College Foundation Notes',subtitle:'Starter notes for MBA, MCA, BBA, B.Com and college learners',paid:false,chapters:[
+  {title:'1. Management Fundamentals',html:`<h3>Management Fundamentals</h3><p>Management is the process of planning, organising, staffing, directing and controlling resources to achieve goals.</p><ul><li>Planning: setting objectives and deciding actions.</li><li>Organising: arranging people, tasks and resources.</li><li>Staffing: recruiting and developing people.</li><li>Directing: guiding and motivating a team.</li><li>Controlling: comparing results with plans and correcting gaps.</li></ul>`},
+  {title:'2. Accounting Basics',html:`<h3>Accounting Basics</h3><p>Accounting records, classifies and summarises financial transactions.</p><ul><li>Assets: resources owned or controlled by a business.</li><li>Liabilities: amounts owed to others.</li><li>Capital/Equity: owner's residual interest.</li><li>Revenue: income earned; expenses: costs incurred.</li></ul><pre>Assets = Liabilities + Owner's Equity</pre>`},
+  {title:'3. Computer Applications',html:`<h3>Computer Applications</h3><p>Computer applications support study, communication, analysis and office work.</p><ul><li>Word processors create and format documents.</li><li>Spreadsheets organise data, use formulas and create charts.</li><li>Presentation tools communicate ideas through slides.</li><li>Databases store structured information for retrieval.</li></ul><p>Practise file management, safe passwords, backups and responsible use of online resources.</p>`}
+ ]},
+ polytechnic:{title:'Polytechnic Foundation Notes',subtitle:'Starter notes for diploma engineering branches',paid:false,chapters:[
+  {title:'1. Applied Mathematics Basics',html:`<h3>Applied Mathematics</h3><p>Engineering mathematics supports measurement, design and problem solving.</p><ul><li>Algebra: equations, ratios, indices and logarithms.</li><li>Trigonometry: sine, cosine and tangent relationships.</li><li>Geometry: area, volume and properties of shapes.</li><li>Statistics: mean, median, mode and basic probability.</li></ul><p>Always write units and show each calculation step.</p>`},
+  {title:'2. Applied Physics Basics',html:`<h3>Applied Physics</h3><p>Physics explains matter, energy and forces used in engineering.</p><ul><li>Speed = distance ÷ time.</li><li>Force = mass × acceleration.</li><li>Work = force × displacement in the direction of force.</li><li>Power = work ÷ time.</li><li>SI units include metre, kilogram, second, ampere and kelvin.</li></ul>`},
+  {title:'3. Engineering Drawing & Workshop Safety',html:`<h3>Engineering Drawing and Workshop Safety</h3><p>Engineering drawing communicates dimensions, shapes and manufacturing details using standard views and symbols.</p><ul><li>Use clear line types, scales and dimensioning.</li><li>Orthographic views represent an object from different directions.</li><li>Wear suitable protective equipment in workshops.</li><li>Keep tools in designated places and follow instructor procedures.</li><li>Never operate equipment without training or supervision.</li></ul>`}
  ]}
 };
 let activeCourse=null,activeLesson=0;
@@ -781,18 +949,29 @@ $('submitTest').addEventListener('click',()=>finishTest());
 function finishTest(){
  if(!activeTest)return;clearInterval(timerHandle);
  let score=0;activeTest.questions.forEach((q,i)=>{if(answers[i]===q[2])score++});
- const total=activeTest.questions.length,percent=Math.round(score/total*100);
+ const total=activeTest.questions.length,percent=Math.round(score/total*100),wrong=total-score;
+ const report={name:activeTest.name,score,total,percent,date:new Date().toLocaleString(),subject:activeTest.subject||'General',difficulty:activeTest.difficulty||'Mixed'};
+ let history=[];try{history=JSON.parse(localStorage.getItem('learnsetu-test-history')||'[]');if(!Array.isArray(history))history=[]}catch(e){history=[]}history.unshift(report);localStorage.setItem('learnsetu-test-history',JSON.stringify(history.slice(0,50)));
+ const analysis=percent>=80?'Excellent performance! Ab difficult-level questions aur timed practice karo.':percent>=60?'Good progress. Galat questions ke explanations revise karke dobara test do.':'Keep practising. Pehle concepts aur notes revise karo, phir test retake karo.';
  $('quizArea').classList.add('hidden');$('quizResult').classList.remove('hidden');
- $('quizResult').innerHTML=`<h3>Test Completed!</h3><p style="font-size:25px;font-weight:bold;margin:8px 0">${score} / ${total} (${percent}%)</p><p>Correct: ${score} | Incorrect or skipped: ${total-score}</p><hr style="margin:14px 0;border:0;border-top:1px solid #ddd"><h3>Answer Review</h3><div id="reviewList"></div><button class="primary" id="retryTest" style="margin-top:16px">Try Again</button>`;
+ $('quizResult').innerHTML=`<h3>Test Completed!</h3><p style="font-size:25px;font-weight:bold;margin:8px 0">${score} / ${total} (${percent}%)</p><p>Correct: ${score} | Incorrect or skipped: ${wrong}</p><div class="profile-info-card" style="margin:14px 0"><strong>📊 Performance Analysis</strong><p>${analysis}</p><p>Accuracy: ${percent}% · Subject: ${escapeHtml(report.subject)} · Difficulty: ${escapeHtml(report.difficulty)}</p><p>Review each answer below to identify topics that need revision.</p></div><hr style="margin:14px 0;border:0;border-top:1px solid #ddd"><h3>Answer Review</h3><div id="reviewList"></div><div class="quiz-actions"><button class="primary" id="retryTest">↻ Retake Test</button><button class="light" id="downloadTestPdf">⬇ Download Result PDF</button><button class="light" id="closeResultPanel">← Back to Tests</button></div>`;
  const review=$('reviewList');
  activeTest.questions.forEach((q,i)=>{
-  const item=document.createElement('div');item.style.margin='12px 0';
+  const item=document.createElement('div');item.style.margin='12px 0';item.style.padding='10px';item.style.borderBottom='1px solid #e5e7eb';
   const chosen=answers[i]===undefined?'Not answered':q[1][answers[i]];
   item.innerHTML=`<strong>${i+1}. ${escapeHtml(q[0])}</strong><p>Your answer: ${escapeHtml(String(chosen))}</p><p>Correct answer: ${escapeHtml(q[1][q[2]])}</p><p style="color:#586174">${escapeHtml(q[3])}</p>`;
   review.appendChild(item);
  });
  $('retryTest').addEventListener('click',()=>startTest(activeTest));
+ $('closeResultPanel').addEventListener('click',()=>{$('testModal').style.display='none'});
+ $('downloadTestPdf').addEventListener('click',()=>downloadTestReport(report,activeTest.questions,answers));
 }
+function downloadTestReport(report,questions,userAnswers){
+ const rows=questions.map((q,i)=>`<tr><td>${i+1}. ${escapeHtml(q[0])}</td><td>${escapeHtml(userAnswers[i]===undefined?'Not answered':q[1][userAnswers[i]])}</td><td>${escapeHtml(q[1][q[2]])}</td><td>${escapeHtml(q[3])}</td></tr>`).join('');
+ const w=window.open('','_blank');if(!w){alert('PDF report ke liye popup allow karein, phir dobara try karein.');return;}
+ w.document.write(`<!doctype html><html><head><title>LearnSetu Test Report</title><style>body{font-family:Arial;padding:28px;color:#172033}h1{color:#5145cd}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #ddd;padding:9px;text-align:left;font-size:12px}th{background:#f1efff}.score{font-size:24px;font-weight:bold}</style></head><body><h1>LearnSetu — Test Report</h1><p>${escapeHtml(report.name)} · ${escapeHtml(report.date)}</p><p class="score">Score: ${report.score}/${report.total} (${report.percent}%)</p><p>Subject: ${escapeHtml(report.subject)} · Difficulty: ${escapeHtml(report.difficulty)}</p><h2>Answer Analysis</h2><table><thead><tr><th>Question</th><th>Your Answer</th><th>Correct Answer</th><th>Explanation</th></tr></thead><tbody>${rows}</tbody></table><p>Generated by LearnSetu. Use browser Print → Save as PDF.</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();
+}
+
 function escapeHtml(value){return value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('closeTest').addEventListener('click',()=>{clearInterval(timerHandle);$('testModal').style.display='none'});
 ['authModal','accountModal','testModal'].forEach(id=>$(id).addEventListener('click',e=>{
@@ -815,6 +994,115 @@ $('aiLaunch').addEventListener('click',openAi);$('openAiFromSection').addEventLi
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&aiPanel.classList.contains('open'))closeAi()});
 $('aiForm').addEventListener('submit',async(e)=>{e.preventDefault();const message=aiInput.value.trim();if(!message)return;if(recognition&&isListening)recognition.stop();addAiMessage(message,'user');aiInput.value='';aiInput.disabled=true;aiSend.disabled=true;$('aiMic').disabled=true;aiStatus.textContent='LearnSetu AI is thinking...';const waiting=addAiMessage('Soch raha hoon...','bot');try{const {data,error}=await supabase.functions.invoke('learnsetu-ai',{body:{message,history:aiHistory}});if(error)throw error;if(!data||!data.answer)throw new Error(data?.error||'AI se jawab nahi mila.');waiting.textContent=data.answer;aiHistory.push({role:'user',text:message},{role:'model',text:data.answer});if(aiHistory.length>12)aiHistory=aiHistory.slice(-12);aiStatus.textContent='Reply received. Ask your next question.';speakAnswer(data.answer);}catch(err){waiting.textContent='Maaf kijiye, abhi AI se connection nahi ho paaya. Kripya dobara try karein.\n\nDetails: '+(err?.message||'Unknown error');aiStatus.textContent='Connection issue. Check that learnsetu-ai is deployed and available.';}aiInput.disabled=false;aiSend.disabled=false;$('aiMic').disabled=!recognition;aiInput.focus();aiMessages.scrollTop=aiMessages.scrollHeight;});
 aiInput.addEventListener('keydown',(e)=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('aiForm').requestSubmit()}});
+
+// LearnSetu universal search: notes, courses, mock tests, folders and useful links.
+const examFolders=[['SSC','📝','CHSL, CGL, MTS, GD, CPO'],['Railway','🚆','RRB NTPC, Group D, ALP'],['B.Tech','💻','CSE, IT, ECE, engineering'],['College','🎓','MBA, MCA, BBA, B.Com'],['Polytechnic','🛠️','Diploma branches'],['Subject','📚','Maths, English, GS, Reasoning']];
+const noteCategoryFor=id=>({quant:'SSC / Railway / Maths',python:'Skills / Programming',ds:'B.Tech / Computer Science',cs:'B.Tech / Computer Science',reasoning:'SSC / Railway / Reasoning',english:'SSC / Railway / English',gsgk:'SSC / Railway / General Studies',college:'College / MBA / MCA / BBA / B.Com',polytechnic:'Polytechnic / Diploma Engineering'})[id]||'LearnSetu Notes';
+let activeNotesFolder='all';
+function noteBelongsTo(id,category){
+ if(category==='all')return true;
+ const map={SSC:['quant','reasoning','english','gsgk'],Railway:['quant','reasoning','english','gsgk'],'B.Tech':['ds','cs'],College:['college'],Polytechnic:['polytechnic'],Subject:['quant','reasoning','english','gsgk']};
+ return (map[category]||[]).includes(id);
+}
+function renderNotes(term='',category=activeNotesFolder){
+ const grid=$('notesGrid');if(!grid||typeof courseLibrary==='undefined')return;grid.innerHTML='';let count=0;
+ Object.entries(courseLibrary).forEach(([id,course])=>{if(!noteBelongsTo(id,category))return;course.chapters.forEach((chapter,index)=>{
+  const hay=(course.title+' '+chapter.title+' '+noteCategoryFor(id)+' '+(chapter.html||'').replace(/<[^>]*>/g,' ')).toLowerCase();if(term&&!hay.includes(term.toLowerCase()))return;count++;
+  const card=document.createElement('button');card.className='note-card';card.innerHTML=`<span class="note-icon">📘</span><span><b>${escapeHtml(chapter.title)}</b><small>${escapeHtml(course.title)} · ${escapeHtml(noteCategoryFor(id))}</small></span>`;
+  card.addEventListener('click',()=>{openCourse(id);activeLesson=index;renderLesson(index);$('courseModal').style.display='flex';document.body.style.overflow='hidden';});grid.appendChild(card);
+ });});$('notesCount').textContent=count+' notes / chapters';
+ if(!count)grid.innerHTML=`<div class="notes-empty">${category==='College'||category==='Polytechnic'?category+' ke notes abhi library mein add nahi hue hain. Is folder ke notes content add hone par yahin dikhenge.':'Is search mein notes nahi mile. Dusra keyword try karein.'}</div>`;
+}
+renderNotes();$('notesSearch').addEventListener('input',e=>renderNotes(e.target.value.trim(),activeNotesFolder));
+document.querySelectorAll('[data-notes-folder]').forEach(btn=>btn.addEventListener('click',()=>{activeNotesFolder=btn.dataset.notesFolder;document.querySelectorAll('[data-notes-folder]').forEach(b=>b.classList.toggle('active',b===btn));renderNotes($('notesSearch').value.trim(),activeNotesFolder);if(activeNotesFolder==='all'){$('folderNotesContext').style.display='none';document.querySelectorAll('.folder-card').forEach(t=>t.classList.remove('selected'));}else{$('folderNotesContext').style.display='block';$('notesHeadingFolder').textContent=activeNotesFolder+' Notes';$('folderNotesHint').textContent='Showing available '+activeNotesFolder+' notes and chapters.';$('folderNoteActions').hidden=false;}}));
+$('folderOpenTests').addEventListener('click',()=>{const b=document.querySelector(`.mock-folder[data-filter="${activeNotesFolder}"]`);b?.click();$('tests').scrollIntoView({behavior:'smooth'});});
+$('folderShowAll').addEventListener('click',()=>document.querySelector('[data-notes-folder="all"]').click());
+renderNotes();$('notesSearch').addEventListener('input',e=>renderNotes(e.target.value.trim()));
+// Mock test folders use one central test bank; choosing a folder filters the test list.
+document.querySelectorAll('.mock-folder').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.mock-folder').forEach(b=>b.classList.toggle('active',b===btn));
+ document.querySelectorAll('.filter').forEach(b=>b.className=b.dataset.filter===btn.dataset.filter?'primary filter':'light filter');
+ $('activeFolderNote').textContent=btn.dataset.filter==='all'?'Showing all available mock tests':'Showing '+btn.dataset.filter+' mock tests';renderTests();
+ $('testGrid').scrollIntoView({behavior:'smooth',block:'start'});
+}));
+// Universal live search.
+const globalSearch=$('globalSearch'),globalResults=$('globalSearchResults');
+function runGlobalSearch(raw){const q=(raw||'').trim().toLowerCase();globalResults.innerHTML='';if(!q){globalResults.hidden=true;return;}
+ const results=[];const add=(icon,title,desc,action)=>results.push({icon,title,desc,action});
+ examFolders.forEach(([name,icon,desc])=>{if((name+' '+desc).toLowerCase().includes(q))add(icon,name+' Folder',desc,()=>{document.querySelector(`[data-folder="${name}"]`)?.click();location.hash='#examFolders';});});
+ Object.entries(courseLibrary).forEach(([id,c])=>c.chapters.forEach((ch,i)=>{if((c.title+' '+ch.title+' '+noteCategoryFor(id)+' '+ch.html.replace(/<[^>]*>/g,' ')).toLowerCase().includes(q))add('📘',ch.title,c.title+' · '+noteCategoryFor(id),()=>{openCourse(id);activeLesson=i;renderLesson(i);$('courseModal').style.display='flex';document.body.style.overflow='hidden';});}));
+ testDefinitions.forEach(([name,cat])=>{if((name+' '+cat).toLowerCase().includes(q))add('🧪',name,cat+' Mock Test',()=>{const f=document.querySelector(`.filter[data-filter="${cat}"]`);f?.click();$('testSearch').value=name;renderTests();location.hash='#tests';});});
+ document.querySelectorAll('.visual-course').forEach(card=>{if(card.innerText.toLowerCase().includes(q)){const b=card.querySelector('.open-course');if(b)add('🎓',card.querySelector('h3')?.innerText||'Course',card.innerText.replace(/\s+/g,' ').slice(0,100),()=>b.click());}});
+ document.querySelectorAll('#quicklinks a').forEach(a=>{if((a.innerText+' '+a.href).toLowerCase().includes(q))add('🔗',a.innerText,'Useful link',()=>window.open(a.href,'_blank','noopener'));});
+ const unique=results.filter((r,i)=>results.findIndex(x=>x.title===r.title&&x.desc===r.desc)===i).slice(0,35);
+ if(!unique.length){globalResults.innerHTML='<p class="small-note" style="padding:12px">Kuch nahi mila. Dusra keyword try karein.</p>';}
+ unique.forEach(r=>{const b=document.createElement('button');b.className='search-result';b.innerHTML=`<span>${r.icon}</span><span><b>${escapeHtml(r.title)}</b><small>${escapeHtml(r.desc)}</small></span>`;b.addEventListener('click',()=>{globalResults.hidden=true;globalSearch.value='';r.action();});globalResults.appendChild(b);});globalResults.hidden=false;
+}
+globalSearch.addEventListener('input',e=>runGlobalSearch(e.target.value));$('globalSearchClear').addEventListener('click',()=>{globalSearch.value='';globalResults.hidden=true;globalSearch.focus()});
+document.addEventListener('click',e=>{if(!e.target.closest('#globalSearchWrap'))globalResults.hidden=true;});
+const SearchRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+let learnSetuSearchRecognition=null;if(SearchRecognition){const sr=new SearchRecognition();learnSetuSearchRecognition=sr;sr.lang='hi-IN';sr.interimResults=false;sr.continuous=false;sr.onstart=()=>{$('globalMic').classList.add('listening');$('globalMic').textContent='🔴'};sr.onresult=e=>{globalSearch.value=e.results[0][0].transcript;runGlobalSearch(globalSearch.value);globalSearch.focus()};sr.onerror=()=>{$('globalMic').title='Mic permission ya browser support check karein'};sr.onend=()=>{$('globalMic').classList.remove('listening');$('globalMic').textContent='🎙️'};$('globalMic').addEventListener('click',()=>{try{sr.start()}catch(e){}});}else{$('globalMic').disabled=true;$('globalMic').title='Voice search ke liye Chrome/Edge use karein';}
+// Settings: night mode and brightness are stored locally in this browser.
+const settingsPanel=$('settingsPanel'),settingsBackdrop=$('settingsBackdrop');
+function openSettings(){settingsPanel.classList.add('open');settingsBackdrop.classList.add('open');settingsPanel.setAttribute('aria-hidden','false');}
+function closeSettings(){settingsPanel.classList.remove('open');settingsBackdrop.classList.remove('open');settingsPanel.setAttribute('aria-hidden','true');}
+$('settingsLaunch').addEventListener('click',openSettings);$('settingsClose').addEventListener('click',closeSettings);settingsBackdrop.addEventListener('click',closeSettings);
+const savedNight=localStorage.getItem('learnsetu-night')==='true';$('nightToggle').checked=savedNight;document.body.classList.toggle('night-mode',savedNight);
+const savedBrightness=Number(localStorage.getItem('learnsetu-brightness')||100);$('brightnessControl').value=savedBrightness;document.documentElement.style.setProperty('--ls-brightness',savedBrightness/100);$('brightnessValue').textContent=savedBrightness+'%';
+$('nightToggle').addEventListener('change',e=>{document.body.classList.toggle('night-mode',e.target.checked);localStorage.setItem('learnsetu-night',String(e.target.checked));});
+$('brightnessControl').addEventListener('input',e=>{const v=Number(e.target.value);document.documentElement.style.setProperty('--ls-brightness',v/100);$('brightnessValue').textContent=v+'%';localStorage.setItem('learnsetu-brightness',String(v));});
+$('searchLanguage').addEventListener('change',e=>{if(learnSetuSearchRecognition)learnSetuSearchRecognition.lang=e.target.value;localStorage.setItem('learnsetu-search-language',e.target.value);});
+$('searchLanguage').value=localStorage.getItem('learnsetu-search-language')||'hi-IN';if(learnSetuSearchRecognition)learnSetuSearchRecognition.lang=$('searchLanguage').value;
+$('resetSettings').addEventListener('click',()=>{$('nightToggle').checked=false;document.body.classList.remove('night-mode');localStorage.setItem('learnsetu-night','false');$('brightnessControl').value=100;document.documentElement.style.setProperty('--ls-brightness','1');$('brightnessValue').textContent='100%';localStorage.setItem('learnsetu-brightness','100');$('searchLanguage').value='hi-IN';localStorage.setItem('learnsetu-search-language','hi-IN');if(learnSetuSearchRecognition)learnSetuSearchRecognition.lang='hi-IN';});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSettings();});
+updateAccount();
+
+// Learner menu: lightweight local dashboard. Account deletion and payments require secure server-side workflows.
+const profileDrawer=$('profileDrawer'),profileBackdrop=$('profileBackdrop'),profileView=$('profileView');
+function openProfileDrawer(){profileDrawer.classList.add('open');profileBackdrop.classList.add('open');profileDrawer.setAttribute('aria-hidden','false');const mail=$('userEmail').textContent;$('drawerUserEmail').textContent=mail||'Your LearnSetu account';$('accountModal').style.display='none';}
+function closeProfileDrawer(){profileDrawer.classList.remove('open');profileBackdrop.classList.remove('open');profileDrawer.setAttribute('aria-hidden','true');}
+$('profileDrawerClose').addEventListener('click',closeProfileDrawer);profileBackdrop.addEventListener('click',closeProfileDrawer);
+const profileContent={
+ 'free-content':['🎁 Free Content','Explore free study material, starter notes and practice tests. <a href="#notes">Open Notes</a> · <a href="#tests">Open Mock Tests</a>'],
+ 'refer':['🤝 Refer & Earn','Invite friends to LearnSetu. Referral rewards are not yet connected to verified referrals.','referral'],
+ 'appearance':['🌓 Appearance','Change your display theme and brightness using the settings controls.','appearance'],
+ 'downloads':['⬇️ Downloaded Videos','Your saved/downloaded video list will appear here when downloads are enabled. YouTube videos may have download restrictions.'],
+ 'performance':['📊 My Performance','Your completed mock-test history is saved on this browser. Open the Smart Test Studio to generate another test or review the latest score. '+(localStorage.getItem('learnsetu-test-history')||'No saved score history found yet.')],
+ 'purchases':['🛍️ My Purchases','Paid course purchases will appear here after secure payment verification. A payment link alone does not confirm a purchase.'],
+ 'certificate':['🎓 My Certificates','Your verified course certificates will appear here after completion and backend issuance.','certificate'],
+ 'extend-certificate':['🪪 Extend My Certificate','Request an extension or correction for an existing certificate. Certificate validity and extensions must be checked by LearnSetu support. <a href="https://wa.me/919140457180" target="_blank" rel="noopener">Request certificate support ↗</a>'],
+ 'saved':['🔖 Saved Items','Saved notes and learning items on this browser: '+(localStorage.getItem('learnsetu-saved-items')||'No saved items yet.')],
+ 'reported-coins':['🪙 Reported Coins','Reported coins: '+(localStorage.getItem('learnsetu-reported-coins')||'0')+'. Coin reports are informational until reward verification and wallet services are connected.'],
+ 'wallet':['🪙 My Wallet','Saved coins: '+(localStorage.getItem('learnsetu-coins')||'0')+' · Saved reports: '+(localStorage.getItem('learnsetu-reports')||'0')+'. Coins are currently a display/demo balance, not redeemable cash.'],
+ 'current-affairs':['📰 Current Affairs','Open current affairs resources and daily updates. <a href="https://www.pib.gov.in/" target="_blank" rel="noopener">Press Information Bureau ↗</a> · <a href="https://www.gktoday.in/" target="_blank" rel="noopener">GKToday ↗</a>'],
+ 'language':['🌐 Language','Choose your preferred interface language. Hindi and English controls are available; complete translation of all pages is a future update.','language'],
+ 'help':['💬 Help Chat with Us','Support hours: 10:00 AM to 7:00 PM (IST). <a href="https://wa.me/919140457180" target="_blank" rel="noopener">Chat on WhatsApp ↗</a> or call 9140457180.'],
+ 'updates':['✨ Updates Available','You are using the current LearnSetu web interface. New app updates will be shown here when a release system is connected.'],
+ 'about':['About LearnSetu','LearnSetu is an education platform for school, college, competitive exams and skills. Website owner: Vipin Kumar Upadhyay.'],
+ 'privacy':['Privacy Policy','We use account details to provide login and learning features. Do not enter passwords or sensitive personal information into public forms. A complete published privacy policy should be reviewed before public launch.'],
+ 'terms':['Terms & Conditions','Use LearnSetu for lawful learning purposes. Course access, payments, account features and content availability are subject to the published course terms. This starter summary is not a substitute for reviewed legal terms.'],
+ 'refund':['Refund & Cancellation','Digital course refunds and cancellations must follow the final policy displayed before payment and applicable law. Contact support before purchase if you need clarification. Publish a reviewed refund policy before accepting payments.'],
+ 'shipping':['Shipping Policy','LearnSetu currently provides digital learning content; no physical shipping is offered. If physical products are introduced, this policy must be updated.'],
+ 'rate':['⭐ Rate LearnSetu','Share feedback with our team. <a href="mailto:learnsetu.feedback@gmail.com?subject=LearnSetu%20Feedback">Send feedback by email ↗</a>'],
+ 'followers':['👥 Followers','Follow LearnSetu updates on your official social channels when those links are added.'],
+ 'web':['🌐 Web Version','You are currently using the LearnSetu web version. Add this page to your browser home screen for quick access.'],
+ 'delete':['Delete My Account','For account deletion, contact support from your registered email/phone. A secure server-side deletion workflow must be configured; this button will not falsely claim to delete your data. <a href="https://wa.me/919140457180" target="_blank" rel="noopener">Request account deletion ↗</a>']
+};
+function showProfileView(key){const item=profileContent[key];if(!item)return;let extra='';if(item[2]==='referral')extra='<input id="referralCode" readonly value="LEARNSETU-VIPIN"><button class="primary" id="copyReferral">Copy Referral Code</button><p>Reward coins will be credited only after referral tracking and backend verification are enabled.</p>';if(item[2]==='appearance')extra='<button class="light" id="drawerTheme">Toggle Night Mode</button><button class="light" id="drawerSettings">Open Display Settings</button>';if(item[2]==='certificate')extra='<button class="light" id="printCertificate">Preview / Print Certificate Template</button><p>Template only; this is not an official completion certificate.</p>';if(key==='extend-certificate')extra='<p>Support team will verify your course completion and certificate ID before any extension or correction.</p>'; if(item[2]==='language')extra='<select id="drawerLanguage"><option value="hi">हिन्दी</option><option value="en">English</option></select><p>Language preference can be saved; full page translation is not yet enabled.</p>';
+ profileView.innerHTML='<h3>'+item[0]+'</h3><p>'+item[1]+'</p>'+extra;
+ if(key==='refer')$('copyReferral').addEventListener('click',()=>{navigator.clipboard?.writeText('LEARNSETU-VIPIN').then(()=>alert('Referral code copied')).catch(()=>alert('Code: LEARNSETU-VIPIN'))});
+ if(key==='appearance'){$('drawerTheme').addEventListener('click',()=>{$('nightToggle').checked=!$('nightToggle').checked;$('nightToggle').dispatchEvent(new Event('change'))});$('drawerSettings').addEventListener('click',()=>{closeProfileDrawer();openSettings()})}
+ if(key==='certificate')$('printCertificate').addEventListener('click',()=>{const w=window.open('','_blank');if(w){w.document.write('<h1>LearnSetu Certificate Preview</h1><p>Sample preview only — not an official certificate.</p><p>Student Name: __________________</p><p>Course: __________________</p>');w.document.close();w.print()}});
+ if(key==='language'){$('drawerLanguage').value=localStorage.getItem('learnsetu-ui-language')||'en';$('drawerLanguage').addEventListener('change',e=>localStorage.setItem('learnsetu-ui-language',e.target.value))}
+}
+document.querySelectorAll('[data-profile-view]').forEach(btn=>btn.addEventListener('click',()=>showProfileView(btn.dataset.profileView)));
+// Notifications popover at the top-right.
+$('notificationBtn').addEventListener('click',()=>{$('notificationPopover').hidden=!$('notificationPopover').hidden});$('notificationClose').addEventListener('click',()=>$('notificationPopover').hidden=true);document.addEventListener('click',e=>{if(!e.target.closest('#notificationPopover')&&!e.target.closest('#notificationBtn'))$('notificationPopover').hidden=true});
+// YouTube embed: accept standard watch, youtu.be and shorts URLs or a video ID.
+function extractYouTubeId(value){const v=(value||'').trim();if(/^[a-zA-Z0-9_-]{11}$/.test(v))return v;try{const u=new URL(v);let id=u.searchParams.get('v');if(!id&&u.hostname.includes('youtu.be'))id=u.pathname.split('/').filter(Boolean)[0];if(!id){const parts=u.pathname.split('/').filter(Boolean);const idx=parts.findIndex(x=>['embed','shorts','live'].includes(x));if(idx>=0)id=parts[idx+1]}return id&&/^[a-zA-Z0-9_-]{11}$/.test(id)?id:null}catch(e){return null}}
+$('loadYoutubeVideo').addEventListener('click',()=>{const id=extractYouTubeId($('youtubeVideoInput').value);if(!id){alert('Valid YouTube video link or 11-character video ID paste karein.');return}$('youtubeFrameWrap').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="LearnSetu YouTube lesson" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'});
+$('youtubeVideoInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('loadYoutubeVideo').click()});
+
 updateAccount();
 </script>
 </body>
