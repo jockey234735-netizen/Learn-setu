@@ -270,6 +270,13 @@ html{overflow-y:auto;scroll-behavior:smooth}body{min-height:100%;overflow-x:hidd
 button, a[role="button"], .ls-social-rail a, .ls-voice-dock button {
   animation: none !important;
 }
+
+/* Daily Current Affairs & Editorial Hub */
+.ca-hub{padding:64px 5%;background:linear-gradient(145deg,#f7f8ff,#eef5ff);}
+.ca-shell{max-width:1180px;margin:auto}.ca-hero{display:grid;grid-template-columns:1.35fr .65fr;gap:22px;align-items:center;background:linear-gradient(125deg,#22205b,#5145cd 62%,#1686a8);color:#fff;border-radius:26px;padding:30px;box-shadow:0 18px 45px #28216b22}.ca-hero h2{font-size:clamp(26px,4vw,38px);margin:8px 0}.ca-hero p{color:#e7e8ff;line-height:1.65}.ca-date-card{background:#ffffff18;border:1px solid #ffffff40;border-radius:20px;padding:20px;text-align:center}.ca-date-card strong{display:block;font-size:30px}.ca-date-card span{font-size:13px;color:#e7e8ff}.ca-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.ca-actions button,.ca-actions a{border:0;border-radius:12px;padding:11px 16px;font-weight:700;text-decoration:none;cursor:pointer}.ca-primary{background:#fff;color:#332b89}.ca-ghost{background:#ffffff20;color:#fff;border:1px solid #ffffff55!important}.ca-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0}.ca-card{background:#fff;border:1px solid #e5e8f3;border-radius:18px;padding:20px;box-shadow:0 8px 24px #1c28500b}.ca-card h3{margin:8px 0;color:#24224f}.ca-card p{color:#667085;line-height:1.6;font-size:14px}.ca-tag{display:inline-block;padding:5px 9px;border-radius:30px;background:#eeedff;color:#5145cd;font-size:11px;font-weight:800}.ca-card a{color:#5145cd;font-weight:700;text-decoration:none}.ca-card a:hover{text-decoration:underline}.ca-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:25px 0 12px}.ca-toolbar input,.ca-toolbar select{padding:11px 13px;border:1px solid #d9dced;border-radius:11px;background:#fff;color:#24243d}.ca-reading{background:#fff;border:1px solid #e5e8f3;border-radius:18px;padding:22px;margin:18px 0}.ca-reading h3{margin-top:0}.ca-reading ul{line-height:1.8;color:#515b70}.ca-source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ca-source{padding:15px;border:1px solid #e6e8f2;border-radius:14px;background:#fff}.ca-source b{display:block;margin-bottom:5px}.ca-source small{color:#697386;display:block;margin-bottom:8px}.ca-source a{color:#5145cd;font-weight:700;text-decoration:none}.ca-muted{font-size:12px;color:#687386;line-height:1.6}.ca-listen-controls{display:flex;gap:8px;flex-wrap:wrap}.ca-listen-controls button{border:0;background:#eeeefe;color:#3f369d;padding:9px 13px;border-radius:10px;font-weight:700;cursor:pointer}
+@media(max-width:760px){.ca-hero{grid-template-columns:1fr;padding:22px}.ca-grid{grid-template-columns:1fr}.ca-source-list{grid-template-columns:1fr}.ca-date-card{padding:14px}}
+@media print{body.ca-print-mode *{visibility:hidden!important}body.ca-print-mode #caPrintArea,body.ca-print-mode #caPrintArea *{visibility:visible!important}body.ca-print-mode #caPrintArea{position:absolute;left:0;top:0;width:100%;background:#fff;color:#111;padding:20px}}
+
 </style>
 </head>
 <body>
@@ -277,7 +284,7 @@ button, a[role="button"], .ls-social-rail a, .ls-voice-dock button {
   <a class="logo" href="#home" aria-label="LearnSetu Home">LearnSetu<span>.</span></a>
   <button class="menu-toggle light" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰ Menu</button>
   <nav id="mainNav">
-    <a href="#home">Home</a><a href="#examFolders">Exam Folders</a><a href="#notes">Notes</a><a href="#notes">Digital Notes</a><a href="#tests">LearnSetu Mock Tests</a><a href="#courses">Courses</a><a href="#quicklinks">Useful Links</a><a href="#ai-doubt">AI Doubt Solver</a>
+    <a href="#home">Home</a><a href="#examFolders">Exam Folders</a><a href="#notes">Notes</a><a href="#notes">Digital Notes</a><a href="#current-affairs">📰 Daily Current Affairs</a><a href="#tests">LearnSetu Mock Tests</a><a href="#courses">Courses</a><a href="#quicklinks">Useful Links</a><a href="#ai-doubt">AI Doubt Solver</a>
   </nav>
   <div class="header-actions">
     <button class="light" id="loginBtn">Log in</button>
@@ -308,6 +315,41 @@ button, a[role="button"], .ls-social-rail a, .ls-voice-dock button {
     <button class="folder-card" data-folder="Polytechnic"><span>🛠️</span><strong>Polytechnic</strong><small>All diploma branches</small></button>
     <button class="folder-card" data-folder="Subject"><span>📚</span><strong>Subjects</strong><small>Maths · English · GS · Reasoning</small></button>
   </div>
+</section>
+
+
+<section id="current-affairs" class="ca-hub">
+ <div class="ca-shell">
+  <div class="section-title"><span class="eyebrow">READ · REVISE · LISTEN · PRACTISE</span><h2>📰 Daily Current Affairs & Editorial Hub</h2><p>Roz ke current affairs, editorial reading, audio learning aur PDF revision — ek hi jagah.</p></div>
+  <div class="ca-hero">
+   <div><span class="ca-tag" style="background:#ffffff24;color:#fff">LEARNSETU DAILY DESK</span><h2>Stay updated. Stay exam-ready.</h2><p>Daily national, international, economy, science, environment, sports aur government updates ko reliable sources se padhein. Editorials ko simple points mein samjhein aur sun kar revise karein.</p><div class="ca-actions"><button class="ca-primary" id="caPrintBtn" type="button">⬇ Save Study Sheet PDF</button><button class="ca-ghost" id="caReadBtn" type="button">🔊 Listen to Today's Guide</button></div></div>
+   <div class="ca-date-card"><span>TODAY'S DATE</span><strong id="caTodayDate">Loading…</strong><span id="caDayName">Daily study desk</span></div>
+  </div>
+  <div class="ca-grid">
+   <article class="ca-card"><span class="ca-tag">DAILY CURRENT AFFAIRS</span><h3>🌍 Daily News & Facts</h3><p>National news, international affairs, government schemes, economy, science, environment, awards and sports.</p><a href="https://www.gktoday.in/current-affairs/" target="_blank" rel="noopener">Read daily current affairs ↗</a></article>
+   <article class="ca-card"><span class="ca-tag">EDITORIAL DESK</span><h3>🗞️ Editorials Made Simple</h3><p>Read opinion and explained articles. Focus on the issue, arguments, important vocabulary and exam relevance.</p><a href="https://indianexpress.com/section/explained/" target="_blank" rel="noopener">Read Explained articles ↗</a></article>
+   <article class="ca-card"><span class="ca-tag">OFFICIAL SOURCE</span><h3>🏛️ Government Updates</h3><p>Verify important announcements, schemes, cabinet decisions and official releases from primary sources.</p><a href="https://pib.gov.in/" target="_blank" rel="noopener">Open Press Information Bureau ↗</a></article>
+  </div>
+  <div class="ca-toolbar"><div><h3 style="margin:0">📅 Daily Study Desk</h3><p class="ca-muted" style="margin:5px 0 0">Date choose karke apni daily reading list aur revision tracker dekhein.</p></div><input type="date" id="caDatePicker" aria-label="Choose current affairs date"></div>
+  <div class="ca-reading" id="caPrintArea">
+   <span class="ca-tag">DAILY REVISION CHECKLIST</span><h3 id="caBriefHeading">Today's Current Affairs Study Plan</h3>
+   <p id="caBriefIntro">Aaj ke updates padhte waqt in topics ko cover karein. Neeche diye gaye trusted sources se latest facts verify karein.</p>
+   <ul id="caBriefList"><li><b>National:</b> Government decisions, policies, appointments and important reports.</li><li><b>International:</b> Summits, agreements, organisations and major global developments.</li><li><b>Economy:</b> RBI, inflation, banking, budget, indices and key economic data.</li><li><b>Science & Environment:</b> Space, technology, health research, climate and conservation.</li><li><b>Sports & Awards:</b> Tournaments, winners, records and important honours.</li></ul>
+   <p class="ca-muted">Study note: This is a daily revision framework, not a claim that these are today's verified headlines. Open the source links for current news. LearnSetu can publish its own verified daily brief here as it is prepared.</p>
+   <h3>Editorial Reading Method</h3><ol><li>Identify the central issue and why it matters.</li><li>Note 2–3 arguments, evidence and opposing views.</li><li>Write five new words with meanings.</li><li>Finish with a balanced 2-line conclusion.</li></ol>
+  </div>
+  <div class="ca-listen-controls" aria-label="Editorial audio controls"><button type="button" id="caPlay">▶ Play</button><button type="button" id="caPause">⏸ Pause</button><button type="button" id="caResume">⏵ Resume</button><button type="button" id="caStop">⏹ Stop</button></div>
+  <p class="ca-muted" id="caAudioStatus" aria-live="polite">Speaker controls use your browser's Hindi/English text-to-speech voice. Audio availability depends on the device.</p>
+  <h3 style="margin:28px 0 12px">🔗 Trusted Daily Reading Sources</h3>
+  <div class="ca-source-list">
+   <div class="ca-source"><b>GKToday — Current Affairs</b><small>Daily current affairs and quiz practice.</small><a href="https://www.gktoday.in/current-affairs/" target="_blank" rel="noopener">Open GKToday ↗</a></div>
+   <div class="ca-source"><b>AffairsCloud</b><small>Daily and monthly current affairs preparation.</small><a href="https://affairscloud.com/" target="_blank" rel="noopener">Open AffairsCloud ↗</a></div>
+   <div class="ca-source"><b>PIB — Press Information Bureau</b><small>Primary government press releases and official facts.</small><a href="https://pib.gov.in/" target="_blank" rel="noopener">Open PIB ↗</a></div>
+   <div class="ca-source"><b>Indian Express — Explained</b><small>Background and analysis for editorial-style reading.</small><a href="https://indianexpress.com/section/explained/" target="_blank" rel="noopener">Read Explained ↗</a></div>
+   <div class="ca-source"><b>The Hindu — Editorials</b><small>Opinion and editorial reading practice.</small><a href="https://www.thehindu.com/opinion/editorial/" target="_blank" rel="noopener">Open Editorials ↗</a></div>
+   <div class="ca-source"><b>RBI — Notifications & Press Releases</b><small>Banking, monetary policy and financial updates.</small><a href="https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx" target="_blank" rel="noopener">Open RBI releases ↗</a></div>
+  </div>
+ </div>
 </section>
 
 <section id="notes" class="notes-section">
@@ -1011,6 +1053,8 @@ function downloadTestReport(report,questions,userAnswers){
 </style></head><body><h1>LearnSetu — Test Report</h1><p>${escapeHtml(report.name)} · ${escapeHtml(report.date)}</p><p class="score">Score: ${report.score}/${report.total} (${report.percent}%)</p><p>Subject: ${escapeHtml(report.subject)} · Difficulty: ${escapeHtml(report.difficulty)}</p><h2>Answer Analysis</h2><table><thead><tr><th>Question</th><th>Your Answer</th><th>Correct Answer</th><th>Explanation</th></tr></thead><tbody>${rows}</tbody></table><p>Generated by LearnSetu. Use browser Print → Save as PDF.</p><script>window.onload=()=>window.print()<\/script>
 
 
+
+
 </body></html>`);w.document.close();
 }
 
@@ -1211,5 +1255,24 @@ updateAccount();
  <button type="button" id="lsStopLesson" title="Stop speech" aria-label="Stop speech">⏹️</button>
  <button type="button" id="lsSpeakSearch" title="Speak to open notes or courses" aria-label="Voice command">🎙️ <span class="ls-voice-label">बोलें</span></button>
 </div>
+
+<script>
+// LearnSetu Daily Current Affairs & Editorial Hub
+(()=>{
+ const $ca=id=>document.getElementById(id);
+ const now=new Date();
+ const dateText=now.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
+ if($ca('caTodayDate'))$ca('caTodayDate').textContent=dateText;
+ if($ca('caDayName'))$ca('caDayName').textContent=now.toLocaleDateString('en-IN',{weekday:'long'})+' · Daily revision';
+ if($ca('caDatePicker')){$ca('caDatePicker').value=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');$ca('caDatePicker').addEventListener('change',e=>{const d=e.target.value?new Date(e.target.value+'T12:00:00'):new Date();$ca('caBriefHeading').textContent=d.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'})+' — Current Affairs Study Plan';});}
+ const getText=()=>{const area=$ca('caPrintArea');return area?area.innerText:''};
+ const speak=()=>{if(!('speechSynthesis'in window)){if($ca('caAudioStatus'))$ca('caAudioStatus').textContent='Is browser mein text-to-speech available nahi hai.';return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(getText());u.lang=/[\u0900-\u097F]/.test(u.text)?'hi-IN':'en-IN';u.rate=.92;u.onstart=()=>{$ca('caAudioStatus').textContent='Playing daily study guide…'};u.onend=()=>{$ca('caAudioStatus').textContent='Audio finished.'};speechSynthesis.speak(u);};
+ $ca('caReadBtn')?.addEventListener('click',speak);$ca('caPlay')?.addEventListener('click',speak);
+ $ca('caPause')?.addEventListener('click',()=>{if('speechSynthesis'in window){speechSynthesis.pause();$ca('caAudioStatus').textContent='Audio paused.'}});
+ $ca('caResume')?.addEventListener('click',()=>{if('speechSynthesis'in window){speechSynthesis.resume();$ca('caAudioStatus').textContent='Audio resumed.'}});
+ $ca('caStop')?.addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.cancel();$ca('caAudioStatus').textContent='Audio stopped.'});
+ $ca('caPrintBtn')?.addEventListener('click',()=>{const w=window.open('','_blank');if(!w){alert('PDF save karne ke liye pop-up allow karein.');return;}const content=$ca('caPrintArea').innerHTML;const html='<!doctype html><html><head><meta charset="utf-8"><title>LearnSetu Daily Current Affairs</title><style>body{font:15px/1.7 Arial,sans-serif;color:#172033;padding:28px;max-width:850px;margin:auto}h1,h2,h3{color:#39318d}li{margin:8px 0}.note{color:#667085;font-size:12px;border-top:1px solid #ddd;padding-top:12px}</style></head><body><h1>LearnSetu — Daily Current Affairs Study Sheet</h1><p>'+dateText+'</p>'+content+'<p class="note">Prepared with LearnSetu. Verify current headlines from linked primary sources before exam use. Browser Print → Save as PDF.</p></body></html>';w.document.write(html);w.document.close();setTimeout(()=>w.print(),400);});
+})();
+</script>
 </body>
 </html>
