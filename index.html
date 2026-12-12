@@ -153,6 +153,25 @@ footer{background:#15182a;color:white;padding:28px;text-align:center;line-height
 @media(max-width:720px){.ai-doubt-section{padding:28px 4% 34px}.ai-doubt-card{padding:27px 16px}.ai-launch{left:50%;bottom:12px;padding:12px 17px;font-size:13px;white-space:nowrap}.ai-panel{left:50%;top:50%;width:calc(100vw - 16px);height:calc(100vh - 24px);border-radius:16px}.ai-compose{padding:8px}.ai-compose textarea{font-size:14px}}
 
 
+
+/* Animated orbit cards and right-side study drawers */
+@keyframes orbitSpin{to{transform:rotate(360deg)}} @keyframes glowPulse{0%,100%{opacity:.4}50%{opacity:1;text-shadow:0 0 18px #fff}}
+.visual-course{position:relative;isolation:isolate;border:0;background:#fff;overflow:visible}
+.visual-course:before{content:"";position:absolute;inset:-2px;border-radius:21px;padding:2px;background:conic-gradient(#6c63ff,#00d4ff,#ff66c4,#ffd166,#6c63ff);z-index:-1;animation:orbitSpin 6s linear infinite;opacity:.8}
+.visual-course:after{content:"✦";position:absolute;right:15px;top:125px;color:#fff;font-size:25px;z-index:3;pointer-events:none;animation:glowPulse 1.4s ease-in-out infinite}
+.visual-course:hover:before{animation-duration:2s;opacity:1}
+.course-hub-hero .art-orbit{animation:orbitSpin 10s linear infinite}
+.course-hub-hero:before{content:"";position:absolute;width:210px;height:210px;border:2px dotted #ffffff55;border-radius:50%;right:12%;top:10px;animation:orbitSpin 18s linear infinite}
+.modal.course-reader,#testModal{display:none;position:fixed;inset:0;z-index:90;background:#10132638;backdrop-filter:blur(2px);padding:0;overflow:hidden;align-items:stretch;justify-content:flex-end}
+.modal.course-reader[style*="block"],#testModal[style*="block"]{display:flex!important}
+.course-reader .modal-box,#testModal .modal-box{width:min(780px,94vw);height:100vh;max-width:none;margin:0 0 0 auto;border-radius:22px 0 0 22px;padding:22px;overflow-y:auto;box-shadow:-18px 0 65px #15152c2b;animation:drawerIn .28s ease-out}
+@keyframes drawerIn{from{transform:translateX(45px);opacity:.6}to{transform:translateX(0);opacity:1}}
+.course-reader .modal-box>.close,#testModal .modal-box>.close{float:none;width:auto!important;background:#efedff;color:#5145cd;padding:10px 14px;margin-bottom:14px;border-radius:999px}
+.course-reader-layout{grid-template-columns:220px minmax(0,1fr)} .lesson-content{max-height:calc(100vh - 250px)}
+#testModal .modal-box{width:min(700px,92vw)} #testModal .quiz-top{position:sticky;top:-22px;background:#fff;padding:12px 0;z-index:2}
+@media(max-width:700px){.modal.course-reader,#testModal{padding:0}.course-reader .modal-box,#testModal .modal-box{width:100vw;height:100dvh;border-radius:0;padding:16px;margin:0}.course-reader-layout{grid-template-columns:1fr}.course-chapters{max-height:165px}.lesson-content{max-height:none;min-height:260px}}
+@media(prefers-reduced-motion:reduce){.visual-course:before,.visual-course:after,.course-hub-hero .art-orbit,.course-hub-hero:before{animation:none!important}}
+
 /* Premium visual course hub */
 .course-hub{padding-top:30px;background:linear-gradient(180deg,#f8f7ff 0%,#fff 45%,#f8f9ff 100%)}
 .course-hub-hero{max-width:1250px;margin:0 auto 48px;min-height:245px;padding:36px 5%;border-radius:26px;display:flex;align-items:center;justify-content:space-between;gap:25px;overflow:hidden;position:relative;background:linear-gradient(115deg,#211c59,#5145cd 58%,#8379f5);color:#fff;box-shadow:0 18px 45px #5145cd2b}
@@ -211,6 +230,9 @@ footer{background:#15182a;color:white;padding:28px;text-align:center;line-height
     <article class="course visual-course" data-course-type="free"><div class="course-cover cover-english"><img src="https://images.unsplash.com/photo-1455390582262-044c436d6a8f?auto=format&fit=crop&w=900&q=85" alt="Notebook and pen for English study"><span class="cover-label">LANGUAGE SKILLS</span><span class="cover-icon">A↗Z</span></div><div class="visual-course-body"><div class="course-meta"><span class="free-chip">FREE NOTES</span><span>✍️ Language</span></div><h3>English Language</h3><p>Grammar, tenses, vocabulary, comprehension and exam practice.</p><div class="course-bottom"><strong class="free-price">Free</strong><button class="primary open-course" data-course="english">Explore Notes <span>→</span></button></div></div></article>
     <article class="course visual-course" data-course-type="free"><div class="course-cover cover-gk"><img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=85" alt="Books in a library"><span class="cover-label">GENERAL AWARENESS</span><span class="cover-icon">🌍</span></div><div class="visual-course-body"><div class="course-meta"><span class="free-chip">FREE NOTES</span><span>🌏 General Studies</span></div><h3>GS & General Knowledge</h3><p>History, Polity, Geography, Economics, Science, Static GK and Current Affairs.</p><div class="course-bottom"><strong class="free-price">Free</strong><button class="primary open-course" data-course="gsgk">Explore Notes <span>→</span></button></div></div></article>
   </div>
+    <article class="course visual-course" data-course-type="paid"><div class="course-cover"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85" alt="Excel data dashboard"><span class="cover-label premium-label">PREMIUM SKILL</span><span class="cover-icon">▥</span></div><div class="visual-course-body"><div class="course-meta"><span class="paid-chip">PREMIUM COURSE</span><span>📊 Career Skills</span></div><h3>Advanced MS Excel</h3><p>Formulas, functions, charts, PivotTables, dashboards and projects.</p><div class="course-bottom"><strong class="paid-price">₹500 <small>one-time</small></strong><button class="primary open-course" data-course="excel">View Preview <span>→</span></button></div></div><a class="buy-course" href="https://razorpay.me/@vipinkumarupadhyay?amount=bd6mwPoVV2sRePhB8DGUcw%3D%3D" target="_blank" rel="noopener noreferrer">Unlock Full Course — ₹500</a></article>
+    <article class="course visual-course" data-course-type="paid"><div class="course-cover"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85" alt="Power BI analytics"><span class="cover-label premium-label">PREMIUM SKILL</span><span class="cover-icon">📈</span></div><div class="visual-course-body"><div class="course-meta"><span class="paid-chip">PREMIUM COURSE</span><span>📉 Analytics</span></div><h3>Power BI & Data Analytics</h3><p>Data cleaning, modelling, DAX basics, visual reports and dashboards.</p><div class="course-bottom"><strong class="paid-price">₹500 <small>one-time</small></strong><button class="primary open-course" data-course="powerbi">View Preview <span>→</span></button></div></div><a class="buy-course" href="https://razorpay.me/@vipinkumarupadhyay?amount=bd6mwPoVV2sRePhB8DGUcw%3D%3D" target="_blank" rel="noopener noreferrer">Unlock Full Course — ₹500</a></article>
+    <article class="course visual-course" data-course-type="paid"><div class="course-cover"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=85" alt="Cyber security technology"><span class="cover-label premium-label">PREMIUM SKILL</span><span class="cover-icon">🛡️</span></div><div class="visual-course-body"><div class="course-meta"><span class="paid-chip">PREMIUM COURSE</span><span>🛡️ Technology</span></div><h3>Cyber Security Basics</h3><p>Security principles, safe networks, threat awareness and defensive practices.</p><div class="course-bottom"><strong class="paid-price">₹500 <small>one-time</small></strong><button class="primary open-course" data-course="cyber">View Preview <span>→</span></button></div></div><a class="buy-course" href="https://razorpay.me/@vipinkumarupadhyay?amount=bd6mwPoVV2sRePhB8DGUcw%3D%3D" target="_blank" rel="noopener noreferrer">Unlock Full Course — ₹500</a></article>
   <p class="payment-note">Every premium course is priced at ₹500. Payment verification is required before full course access is enabled.</p>
 </section>
 
@@ -266,7 +288,7 @@ footer{background:#15182a;color:white;padding:28px;text-align:center;line-height
 </footer>
 
 <div class="modal course-reader" id="courseModal"><div class="modal-box">
-  <button class="close" id="closeCourse">✕</button><span class="eyebrow">LEARNSETU COURSE ROOM</span><h2 id="courseTitle">Course Notes</h2><p id="courseSubtitle" class="small-note">Select a chapter to start learning.</p>
+  <button class="close" id="closeCourse">← Back to LearnSetu</button><span class="eyebrow">LEARNSETU COURSE ROOM</span><h2 id="courseTitle">Course Notes</h2><p id="courseSubtitle" class="small-note">Select a chapter to start learning.</p>
   <div class="course-reader-layout"><aside class="course-chapters" id="courseChapters" aria-label="Course chapters"></aside><article class="lesson-content" id="lessonContent" aria-live="polite"></article></div>
   <div class="lesson-nav"><button class="light" id="prevLesson">← Previous</button><button class="primary" id="nextLesson">Next Chapter →</button></div>
   <p class="course-reader-note" id="courseAccessNote">Study notes are provided for learning and revision.</p>
@@ -293,7 +315,7 @@ footer{background:#15182a;color:white;padding:28px;text-align:center;line-height
 </div></div>
 
 <div class="modal" id="testModal"><div class="modal-box">
-  <button class="close" id="closeTest">✕</button><h2 id="quizTitle">Practice Test</h2>
+  <button class="close" id="closeTest">← Back to Tests</button><h2 id="quizTitle">Practice Test</h2>
   <div class="quiz-top"><strong id="questionCounter">Question 1</strong><strong>Time: <span id="timer">10:00</span></strong></div>
   <div id="quizArea"><div class="question" id="questionText"></div><div id="options"></div>
     <div class="quiz-actions"><button class="light" id="prevQuestion">Previous</button><button class="primary" id="nextQuestion">Next</button><button class="primary hidden" id="submitTest">Submit Test</button></div>
@@ -573,7 +595,7 @@ $('logoutBtn').addEventListener('click',async()=>{
 });
 supabase.auth.onAuthStateChange(()=>{updateAccount()});
 $('courseModal').addEventListener('click',e=>{if(e.target===$('courseModal'))$('courseModal').style.display='none'});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('courseModal').style.display='none'}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('courseModal').style.display='none';if($('testModal').style.display==='block'){clearInterval(timerHandle);$('testModal').style.display='none'}}});
 // Built-in starter notes: these are learning notes, not verified official PYQs.
 const courseLibrary={
  quant:{title:'Quantitative Aptitude',subtitle:'Free starter course • Mathematics for competitive exams',paid:false,chapters:[
@@ -621,6 +643,23 @@ student = {"name": "Asha", "age": 19}  # dict</pre><p>Lists are ordered and muta
 s = Student("Asha")
 print(s.greet())</pre><p>OOP uses classes and objects. File handling commonly uses <code>with open(...)</code>. Project ideas: calculator, quiz app and expense tracker.</p>`}
  ]},
+ excel:{title:'Advanced MS Excel',subtitle:'Paid course • ₹500 • Preview available',paid:true,chapters:[
+ {title:'1. Excel Fundamentals (Preview)',html:`<h3>Excel Fundamentals</h3><p>Excel is used to organise, calculate and analyse data.</p><pre>=SUM(B2:B10)
+=AVERAGE(B2:B10)
+=COUNT(B2:B10)
+=MAX(B2:B10)</pre><p>Learn cells, rows, columns, worksheets and basic formulas. Full course topics include lookup functions, PivotTables and dashboards.</p>`},
+ {title:'2. Logical and Lookup Functions',html:`<h3>Functions</h3><pre>=IF(C2>=40,"Pass","Fail")
+=VLOOKUP(E2,A:B,2,FALSE)</pre><p>Practice IF, AND, OR, COUNTIF, SUMIF, VLOOKUP and XLOOKUP.</p>`},
+ {title:'3. PivotTables and Dashboards',html:`<h3>PivotTables and Dashboards</h3><p>Summarise datasets with PivotTables, slicers, charts and conditional formatting.</p>`}]},
+ powerbi:{title:'Power BI & Data Analytics',subtitle:'Paid course • ₹500 • Preview available',paid:true,chapters:[
+ {title:'1. Introduction to Power BI (Preview)',html:`<h3>Introduction to Power BI</h3><p>Power BI connects, transforms, models and visualises data.</p><ul><li>Power Query for data preparation</li><li>Data Model for relationships</li><li>DAX for calculations</li><li>Reports for visual storytelling</li></ul>`},
+ {title:'2. Data Cleaning and Modelling',html:`<h3>Data Cleaning and Modelling</h3><p>Remove duplicates, correct data types, handle missing values and create relationships using suitable keys.</p>`},
+ {title:'3. DAX and Visual Reports',html:`<h3>DAX and Reports</h3><pre>Total Sales = SUM(Sales[Amount])
+Order Count = COUNTROWS(Sales)</pre><p>Build reports using cards, charts, slicers and drill-through.</p>`}]},
+ cyber:{title:'Cyber Security Basics',subtitle:'Paid course • ₹500 • Preview available',paid:true,chapters:[
+ {title:'1. Cyber Security Fundamentals (Preview)',html:`<h3>Cyber Security Fundamentals</h3><p>Cyber security protects devices, networks, applications and information.</p><ul><li>Confidentiality: authorised access only</li><li>Integrity: data remains accurate</li><li>Availability: systems remain accessible</li></ul><p>Use unique passwords, multi-factor authentication, updates and backups.</p>`},
+ {title:'2. Network and Web Safety',html:`<h3>Network and Web Safety</h3><p>Understand HTTPS, secure Wi-Fi, firewalls, phishing indicators and safe account recovery. Never share OTPs or passwords.</p>`},
+ {title:'3. Threat Awareness and Defence',html:`<h3>Threat Awareness and Defence</h3><p>Recognise malware, social engineering, weak credentials and unsafe downloads. Focus on defensive practices.</p>`}]},
  ds:{title:'Data Structures',subtitle:'Free starter course • Core CSE concepts',paid:false,chapters:[
   {title:'1. Introduction and Complexity',html:`<h3>Introduction to Data Structures</h3><p>A data structure organises data so operations such as access, insertion, deletion and search can be performed efficiently.</p><h4>Common structures</h4><ul><li>Linear: array, linked list, stack, queue</li><li>Non-linear: tree, graph</li></ul><p>Big-O describes how running time or memory grows with input size. Examples: O(1), O(log n), O(n), O(n log n), O(n²).</p>`},
   {title:'2. Arrays and Strings',html:`<h3>Arrays and Strings</h3><p>An array stores elements in indexed positions. Access by index is typically O(1); searching an unsorted array is O(n).</p><pre>arr = [10, 20, 30, 40]
