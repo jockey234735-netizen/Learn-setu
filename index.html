@@ -164,7 +164,7 @@ footer{background:#15182a;color:white;padding:28px;text-align:center;line-height
 .course-hub-hero:before{content:"";position:absolute;width:210px;height:210px;border:2px dotted #ffffff55;border-radius:50%;right:12%;top:10px;animation:orbitSpin 18s linear infinite}
 .modal.course-reader,#testModal{display:none;position:fixed;inset:0;z-index:90;background:#10132638;backdrop-filter:blur(2px);padding:0;overflow:hidden;align-items:stretch;justify-content:flex-end}
 .modal.course-reader[style*="block"],#testModal[style*="block"]{display:flex!important}
-.course-reader .modal-box,#testModal .modal-box{width:min(780px,94vw);height:100vh;max-width:none;margin:0 0 0 auto;border-radius:22px 0 0 22px;padding:22px;overflow-y:auto;box-shadow:-18px 0 65px #15152c2b;animation:drawerIn .28s ease-out}
+.course-reader .modal-box,#testModal .modal-box{width:min(780px,94vw);height:100vh;height:100dvh;max-height:100dvh;max-width:none;margin:0 0 0 auto;border-radius:22px 0 0 22px;padding:22px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;box-shadow:-18px 0 65px #15152c2b;animation:drawerIn .28s ease-out}
 @keyframes drawerIn{from{transform:translateX(45px);opacity:.6}to{transform:translateX(0);opacity:1}}
 .course-reader .modal-box>.close,#testModal .modal-box>.close{float:none;width:auto!important;background:#efedff;color:#5145cd;padding:10px 14px;margin-bottom:14px;border-radius:999px}
 .course-reader-layout{grid-template-columns:220px minmax(0,1fr)} .lesson-content{max-height:calc(100vh - 250px)}
@@ -237,6 +237,7 @@ body.night-mode .profile-drawer,body.night-mode .notification-popover,body.night
 @media(max-width:700px){.ai-test-controls{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.ai-test-controls{grid-template-columns:1fr}}
 
+html{overflow-y:auto;scroll-behavior:smooth}body{min-height:100%;overflow-x:hidden}body,main{touch-action:pan-y}.course-reader .modal-box,#testModal .modal-box{overscroll-behavior-y:contain}
 </style>
 </head>
 <body>
@@ -752,8 +753,8 @@ async function performLogout(){const {error}=await supabase.auth.signOut();if(er
 $('logoutBtn').addEventListener('click',performLogout);
 $('drawerLogout').addEventListener('click',performLogout);
 supabase.auth.onAuthStateChange(()=>{updateAccount()});
-$('courseModal').addEventListener('click',e=>{if(e.target===$('courseModal'))$('courseModal').style.display='none'});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('courseModal').style.display='none';if($('testModal').style.display==='block'){clearInterval(timerHandle);$('testModal').style.display='none'}}});
+$('courseModal').addEventListener('click',e=>{if(e.target===$('courseModal'))closeCourseDrawer()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCourseDrawer();if($('testModal').style.display!=='none'){clearInterval(timerHandle);$('testModal').style.display='none';document.body.style.overflow='';}}});
 // Built-in starter notes: these are learning notes, not verified official PYQs.
 const courseLibrary={
  quant:{title:'Quantitative Aptitude',subtitle:'Free starter course • Mathematics for competitive exams',paid:false,chapters:[
@@ -895,7 +896,7 @@ function openCourse(courseId){
  $('courseChapters').innerHTML='';
  course.chapters.forEach((chapter,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(course.paid&&i>0?'🔒 ':'')+chapter.title;b.addEventListener('click',()=>renderLesson(i));$('courseChapters').appendChild(b)});
  $('courseAccessNote').textContent=course.paid?'Paid course preview: first chapter only. Full access requires payment verification.':'Free foundation notes. Revise each chapter and practise the examples.';
- renderLesson(0);$('courseModal').style.display='block';
+ renderLesson(0);$('courseModal').style.display='flex';document.body.style.overflow='hidden';
 }
 document.querySelectorAll('.open-course').forEach(button=>button.addEventListener('click',()=>openCourse(button.dataset.course)));
 
@@ -913,14 +914,15 @@ function filterCourseCards(filter){
 courseTabs.forEach(tab=>tab.addEventListener('click',()=>filterCourseCards(tab.dataset.courseFilter)));
 filterCourseCards('all');
 
-$('closeCourse').addEventListener('click',()=>$('courseModal').style.display='none');
+function closeCourseDrawer(){$('courseModal').style.display='none';document.body.style.overflow='';}
+$('closeCourse').addEventListener('click',closeCourseDrawer);
 $('prevLesson').addEventListener('click',()=>renderLesson(activeLesson-1));
 $('nextLesson').addEventListener('click',()=>renderLesson(activeLesson+1));
 
 function startTest(test){
  activeTest=test;currentQuestion=0;answers={};secondsLeft=600;
  $('quizTitle').textContent=test.name;$('quizArea').classList.remove('hidden');$('quizResult').classList.add('hidden');
- $('testModal').style.display='block';renderQuestion();updateTimer();
+ $('testModal').style.display='flex';document.body.style.overflow='hidden';renderQuestion();updateTimer();
  clearInterval(timerHandle);timerHandle=setInterval(()=>{
   secondsLeft--;updateTimer();if(secondsLeft<=0)finishTest();
  },1000);
@@ -963,7 +965,7 @@ function finishTest(){
   review.appendChild(item);
  });
  $('retryTest').addEventListener('click',()=>startTest(activeTest));
- $('closeResultPanel').addEventListener('click',()=>{$('testModal').style.display='none'});
+ $('closeResultPanel').addEventListener('click',()=>{$('testModal').style.display='none';document.body.style.overflow=''});
  $('downloadTestPdf').addEventListener('click',()=>downloadTestReport(report,activeTest.questions,answers));
 }
 function downloadTestReport(report,questions,userAnswers){
@@ -973,9 +975,9 @@ function downloadTestReport(report,questions,userAnswers){
 }
 
 function escapeHtml(value){return value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('closeTest').addEventListener('click',()=>{clearInterval(timerHandle);$('testModal').style.display='none'});
+$('closeTest').addEventListener('click',()=>{clearInterval(timerHandle);$('testModal').style.display='none';document.body.style.overflow=''});
 ['authModal','accountModal','testModal'].forEach(id=>$(id).addEventListener('click',e=>{
- if(e.target===$(id)){if(id==='testModal')clearInterval(timerHandle);$(id).style.display='none'}
+ if(e.target===$(id)){if(id==='testModal')clearInterval(timerHandle);$(id).style.display='none';if(id==='testModal')document.body.style.overflow=''}
 }));
 
 // Gemini-powered LearnSetu AI with browser speech recognition and speech synthesis.
@@ -1009,7 +1011,7 @@ function renderNotes(term='',category=activeNotesFolder){
  Object.entries(courseLibrary).forEach(([id,course])=>{if(!noteBelongsTo(id,category))return;course.chapters.forEach((chapter,index)=>{
   const hay=(course.title+' '+chapter.title+' '+noteCategoryFor(id)+' '+(chapter.html||'').replace(/<[^>]*>/g,' ')).toLowerCase();if(term&&!hay.includes(term.toLowerCase()))return;count++;
   const card=document.createElement('button');card.className='note-card';card.innerHTML=`<span class="note-icon">📘</span><span><b>${escapeHtml(chapter.title)}</b><small>${escapeHtml(course.title)} · ${escapeHtml(noteCategoryFor(id))}</small></span>`;
-  card.addEventListener('click',()=>{openCourse(id);activeLesson=index;renderLesson(index);$('courseModal').style.display='flex';document.body.style.overflow='hidden';});grid.appendChild(card);
+  card.addEventListener('click',()=>{openCourse(id);activeLesson=index;renderLesson(index);});grid.appendChild(card);
  });});$('notesCount').textContent=count+' notes / chapters';
  if(!count)grid.innerHTML=`<div class="notes-empty">${category==='College'||category==='Polytechnic'?category+' ke notes abhi library mein add nahi hue hain. Is folder ke notes content add hone par yahin dikhenge.':'Is search mein notes nahi mile. Dusra keyword try karein.'}</div>`;
 }
@@ -1030,7 +1032,7 @@ const globalSearch=$('globalSearch'),globalResults=$('globalSearchResults');
 function runGlobalSearch(raw){const q=(raw||'').trim().toLowerCase();globalResults.innerHTML='';if(!q){globalResults.hidden=true;return;}
  const results=[];const add=(icon,title,desc,action)=>results.push({icon,title,desc,action});
  examFolders.forEach(([name,icon,desc])=>{if((name+' '+desc).toLowerCase().includes(q))add(icon,name+' Folder',desc,()=>{document.querySelector(`[data-folder="${name}"]`)?.click();location.hash='#examFolders';});});
- Object.entries(courseLibrary).forEach(([id,c])=>c.chapters.forEach((ch,i)=>{if((c.title+' '+ch.title+' '+noteCategoryFor(id)+' '+ch.html.replace(/<[^>]*>/g,' ')).toLowerCase().includes(q))add('📘',ch.title,c.title+' · '+noteCategoryFor(id),()=>{openCourse(id);activeLesson=i;renderLesson(i);$('courseModal').style.display='flex';document.body.style.overflow='hidden';});}));
+ Object.entries(courseLibrary).forEach(([id,c])=>c.chapters.forEach((ch,i)=>{if((c.title+' '+ch.title+' '+noteCategoryFor(id)+' '+ch.html.replace(/<[^>]*>/g,' ')).toLowerCase().includes(q))add('📘',ch.title,c.title+' · '+noteCategoryFor(id),()=>{openCourse(id);activeLesson=i;renderLesson(i);});}));
  testDefinitions.forEach(([name,cat])=>{if((name+' '+cat).toLowerCase().includes(q))add('🧪',name,cat+' Mock Test',()=>{const f=document.querySelector(`.filter[data-filter="${cat}"]`);f?.click();$('testSearch').value=name;renderTests();location.hash='#tests';});});
  document.querySelectorAll('.visual-course').forEach(card=>{if(card.innerText.toLowerCase().includes(q)){const b=card.querySelector('.open-course');if(b)add('🎓',card.querySelector('h3')?.innerText||'Course',card.innerText.replace(/\s+/g,' ').slice(0,100),()=>b.click());}});
  document.querySelectorAll('#quicklinks a').forEach(a=>{if((a.innerText+' '+a.href).toLowerCase().includes(q))add('🔗',a.innerText,'Useful link',()=>window.open(a.href,'_blank','noopener'));});
@@ -1041,7 +1043,7 @@ function runGlobalSearch(raw){const q=(raw||'').trim().toLowerCase();globalResul
 globalSearch.addEventListener('input',e=>runGlobalSearch(e.target.value));$('globalSearchClear').addEventListener('click',()=>{globalSearch.value='';globalResults.hidden=true;globalSearch.focus()});
 document.addEventListener('click',e=>{if(!e.target.closest('#globalSearchWrap'))globalResults.hidden=true;});
 const SearchRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-let learnSetuSearchRecognition=null;if(SearchRecognition){const sr=new SearchRecognition();learnSetuSearchRecognition=sr;sr.lang='hi-IN';sr.interimResults=false;sr.continuous=false;sr.onstart=()=>{$('globalMic').classList.add('listening');$('globalMic').textContent='🔴'};sr.onresult=e=>{globalSearch.value=e.results[0][0].transcript;runGlobalSearch(globalSearch.value);globalSearch.focus()};sr.onerror=()=>{$('globalMic').title='Mic permission ya browser support check karein'};sr.onend=()=>{$('globalMic').classList.remove('listening');$('globalMic').textContent='🎙️'};$('globalMic').addEventListener('click',()=>{try{sr.start()}catch(e){}});}else{$('globalMic').disabled=true;$('globalMic').title='Voice search ke liye Chrome/Edge use karein';}
+let learnSetuSearchRecognition=null;const searchHint=document.querySelector('.search-hint');if(SearchRecognition){const sr=new SearchRecognition();learnSetuSearchRecognition=sr;sr.lang='hi-IN';sr.interimResults=false;sr.continuous=false;sr.onstart=()=>{$('globalMic').classList.add('listening');$('globalMic').textContent='🔴';if(searchHint)searchHint.textContent='सुन रहा हूँ… अब बोलकर खोजें।'};sr.onresult=e=>{globalSearch.value=e.results[0][0].transcript;runGlobalSearch(globalSearch.value);globalSearch.focus();if(searchHint)searchHint.textContent='आपकी आवाज़ से खोज पूरी हुई।'};sr.onerror=e=>{const msg=e.error==='not-allowed'?'Microphone permission allow karein (address bar ke lock icon se).':e.error==='no-speech'?'आवाज़ नहीं मिली। फिर से बोलकर कोशिश करें।':'Voice search error: '+e.error;if(searchHint)searchHint.textContent=msg;$('globalMic').title=msg;};sr.onend=()=>{$('globalMic').classList.remove('listening');$('globalMic').textContent='🎙️'};$('globalMic').addEventListener('click',()=>{try{sr.start()}catch(e){if(searchHint)searchHint.textContent='Mic पहले से चालू है या browser permission जाँचें।';}});}else{$('globalMic').disabled=true;$('globalMic').title='Voice search ke liye updated Chrome/Edge use karein';if(searchHint)searchHint.textContent='Voice search इस browser में उपलब्ध नहीं है। Chrome/Edge में खोलें।';}
 // Settings: night mode and brightness are stored locally in this browser.
 const settingsPanel=$('settingsPanel'),settingsBackdrop=$('settingsBackdrop');
 function openSettings(){settingsPanel.classList.add('open');settingsBackdrop.classList.add('open');settingsPanel.setAttribute('aria-hidden','false');}
