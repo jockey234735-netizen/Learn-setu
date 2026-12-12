@@ -238,6 +238,36 @@ body.night-mode .profile-drawer,body.night-mode .notification-popover,body.night
 @media(max-width:420px){.ai-test-controls{grid-template-columns:1fr}}
 
 html{overflow-y:auto;scroll-behavior:smooth}body{min-height:100%;overflow-x:hidden}body,main{touch-action:pan-y}.course-reader .modal-box,#testModal .modal-box{overscroll-behavior-y:contain}
+
+/* LearnSetu: gentle card-edge motion and floating voice/social dock */
+@keyframes edgeBreath{0%,100%{opacity:.42;filter:saturate(.85)}50%{opacity:.95;filter:saturate(1.25)}}
+@keyframes sideSpark{0%,100%{transform:translateY(0) translateX(0);opacity:.55}50%{transform:translateY(24px) translateX(-5px);opacity:1}}
+@keyframes dockFloat{0%,100%{transform:translateX(0)}50%{transform:translateX(-7px)}}
+@keyframes dockPulse{0%,100%{box-shadow:0 5px 18px #342a8a22}50%{box-shadow:0 7px 23px #5145cd55}}
+.visual-course:before{animation:edgeBreath 3.8s ease-in-out infinite!important;background:linear-gradient(135deg,#6c63ff,#00c9b7,#ff80b5,#ffd166)!important}
+.visual-course:after{content:'✦';right:10px;top:42%;animation:sideSpark 2.6s ease-in-out infinite!important;color:#5145cd;text-shadow:0 0 8px #fff}
+.course-hub-hero:before{animation:sideFloat 8s ease-in-out infinite!important;border-style:dashed;opacity:.5}
+@keyframes sideFloat{0%,100%{transform:translateX(0)}50%{transform:translateX(-24px)}}
+.ls-voice-dock{position:fixed;right:16px;bottom:22px;z-index:120;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.ls-voice-dock button{border:1px solid #ffffffaa;border-radius:999px;background:#242044;color:#fff;min-width:48px;min-height:48px;padding:10px 13px;box-shadow:0 7px 22px #19143c33;animation:dockPulse 3s ease-in-out infinite}
+.ls-voice-dock button:hover{transform:translateX(-4px);background:#5145cd}
+.ls-voice-dock .ls-voice-label{font-size:11px;font-weight:700;letter-spacing:.2px}
+.ls-voice-dock .ls-voice-status{max-width:230px;background:#fff;color:#273047;border:1px solid #e7e6f5;border-radius:12px;padding:8px 11px;font-size:11px;box-shadow:0 5px 18px #0001}
+.ls-social-rail{position:fixed;right:16px;top:38%;z-index:115;display:flex;flex-direction:column;gap:9px}
+.ls-social-rail a{width:43px;height:43px;border-radius:15px;background:#fff;color:#242044;border:1px solid #e7e6f5;display:grid;place-items:center;text-decoration:none;font-size:19px;box-shadow:0 5px 18px #17104418;animation:dockFloat 4s ease-in-out infinite}
+.ls-social-rail a:nth-child(2){animation-delay:.25s}.ls-social-rail a:nth-child(3){animation-delay:.5s}.ls-social-rail a:nth-child(4){animation-delay:.75s}
+.ls-social-rail a:hover{background:#5145cd;color:#fff;transform:scale(1.07)}
+.ls-voice-dock button:focus-visible,.ls-social-rail a:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+@media(max-width:720px){.ls-social-rail{right:7px;top:42%;gap:7px}.ls-social-rail a{width:36px;height:36px;border-radius:12px;font-size:16px}.ls-voice-dock{right:8px;bottom:76px}.ls-voice-dock button{min-width:43px;min-height:43px;padding:8px}.ls-voice-dock .ls-voice-status{max-width:185px}.ai-launch{bottom:12px!important}}
+@media(prefers-reduced-motion:reduce){.visual-course:before,.visual-course:after,.course-hub-hero:before,.ls-social-rail a,.ls-voice-dock button{animation:none!important}}
+
+
+/* LearnSetu smooth side-dock motion: restrained edge glow, not a full-page spin. */
+@keyframes dockSway{0%,100%{transform:translateX(0) translateY(0)}25%{transform:translateX(-4px) translateY(-2px)}50%{transform:translateX(0) translateY(-4px)}75%{transform:translateX(4px) translateY(-2px)}}
+.ls-social-rail a{animation:dockSway 3.8s ease-in-out infinite,softBlink 2.8s ease-in-out infinite;}
+@keyframes softBlink{0%,100%{box-shadow:0 5px 18px #17104418,0 0 0 0 #7667ff00}50%{box-shadow:0 7px 22px #5145cd25,0 0 0 3px #7667ff18}}
+.digital-notes-section{padding:42px 5%;scroll-margin-top:90px}.digital-notes-card{max-width:980px;margin:auto;padding:22px;border:1px solid var(--border,#e5e7eb);border-radius:22px;background:var(--card,#fff);box-shadow:0 12px 35px #25204a0d}.digital-notes-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.digital-notes-toolbar input{flex:1;min-width:220px}.digital-notes-card textarea{width:100%;min-height:220px;resize:vertical;padding:16px;border:1px solid var(--border,#ddd);border-radius:14px;background:var(--surface,#fff);color:inherit;font:inherit;line-height:1.65}.saved-digital-notes{margin-top:20px}.digital-notes-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}.digital-note-item{padding:12px;border:1px solid var(--border,#e5e7eb);border-radius:13px;background:var(--surface,#fafafa)}.digital-note-item button{margin:5px 5px 0 0}.digital-note-item strong{display:block;overflow-wrap:anywhere}@media(max-width:600px){.digital-notes-section{padding:28px 14px}.digital-notes-card{padding:14px}.digital-notes-toolbar>*{width:100%}}
+
 </style>
 </head>
 <body>
@@ -245,7 +275,7 @@ html{overflow-y:auto;scroll-behavior:smooth}body{min-height:100%;overflow-x:hidd
   <a class="logo" href="#home" aria-label="LearnSetu Home">LearnSetu<span>.</span></a>
   <button class="menu-toggle light" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰ Menu</button>
   <nav id="mainNav">
-    <a href="#home">Home</a><a href="#examFolders">Exam Folders</a><a href="#notes">Notes</a><a href="#tests">Mock Tests</a><a href="#courses">Courses</a><a href="#quicklinks">Useful Links</a><a href="#ai-doubt">AI Doubt Solver</a>
+    <a href="#home">Home</a><a href="#examFolders">Exam Folders</a><a href="#notes">Notes</a><a href="#digital-notes">Digital Notes</a><a href="#tests">LearnSetu Mock Tests</a><a href="#courses">Courses</a><a href="#quicklinks">Useful Links</a><a href="#ai-doubt">AI Doubt Solver</a>
   </nav>
   <div class="header-actions">
     <button class="light" id="loginBtn">Log in</button>
@@ -263,7 +293,7 @@ html{overflow-y:auto;scroll-behavior:smooth}body{min-height:100%;overflow-x:hidd
   <h1>Learn Today. <span>Lead Tomorrow.</span></h1>
   <p>Learn new skills, prepare for college and competitive exams, and practise with online tests on LearnSetu.</p>
   <button class="primary" onclick="openAuth('signup')">Start Learning</button>
-  <button class="light" onclick="document.querySelector('#tests').scrollIntoView({behavior:'smooth'})">Explore Mock Tests</button>
+  <button class="light" onclick="document.querySelector('#tests').scrollIntoView({behavior:'smooth'})">Explore LearnSetu Mock Tests</button>
 </div>
 
 <section class="welcome-strip" id="examFolders">
@@ -306,8 +336,18 @@ html{overflow-y:auto;scroll-behavior:smooth}body{min-height:100%;overflow-x:hidd
   <p class="payment-note">Every premium course is priced at ₹500. Payment verification is required before full course access is enabled.</p>
 </section>
 
+<section id="digital-notes" class="digital-notes-section">
+ <div class="section-title"><span class="eyebrow">YOUR PERSONAL STUDY SPACE</span><h2>📝 LearnSetu Digital Notes</h2><p>Apne notes likho, save karo, dobara kholo aur PDF/print ke liye download karo. Notes isi browser mein save rahenge.</p></div>
+ <div class="digital-notes-card">
+  <div class="digital-notes-toolbar"><input id="digitalNoteTitle" type="text" maxlength="100" placeholder="Note ka title likhein…" aria-label="Digital note title"><button class="primary" id="saveDigitalNote" type="button">💾 Save Note</button><button class="light" id="newDigitalNote" type="button">＋ New</button></div>
+  <textarea id="digitalNoteBody" rows="9" placeholder="Yahan apne class notes, formulas, important points ya revision notes likhein…" aria-label="Digital note content"></textarea>
+  <div class="digital-notes-toolbar"><span id="digitalNoteStatus" class="small-note" aria-live="polite">Your notes are private to this browser on this device.</span><button class="light" id="downloadDigitalNote" type="button">⬇ Download .txt</button><button class="light" id="printDigitalNote" type="button">🖨 Save as PDF</button></div>
+  <div class="saved-digital-notes"><h3>📚 My Saved Digital Notes</h3><div id="digitalNotesList" class="digital-notes-list"><p class="small-note">Abhi koi note save nahi hai.</p></div></div>
+ </div>
+</section>
+
 <section id="tests" class="test-section">
-  <div class="section-title compact-title"><span class="eyebrow">PRACTICE ZONE</span><h2>Find your test quickly</h2><p>Open a folder or search by exam, course, branch or subject.</p></div>
+  <div class="section-title compact-title"><span class="eyebrow">PRACTICE ZONE</span><h2>LearnSetu Mock Test Arena</h2><p>Open a folder or search by exam, course, branch or subject.</p></div>
   <div class="ai-test-studio" id="aiTestStudio">
    <span class="eyebrow">PERSONALISED PRACTICE</span><h3>🤖 AI Test Studio</h3><p>Apna exam, subject, difficulty aur questions select karo. LearnSetu tumhare liye custom practice test banayega; result analysis, retake aur PDF report bhi milegi.</p>
    <div class="ai-test-controls">
@@ -971,7 +1011,17 @@ function finishTest(){
 function downloadTestReport(report,questions,userAnswers){
  const rows=questions.map((q,i)=>`<tr><td>${i+1}. ${escapeHtml(q[0])}</td><td>${escapeHtml(userAnswers[i]===undefined?'Not answered':q[1][userAnswers[i]])}</td><td>${escapeHtml(q[1][q[2]])}</td><td>${escapeHtml(q[3])}</td></tr>`).join('');
  const w=window.open('','_blank');if(!w){alert('PDF report ke liye popup allow karein, phir dobara try karein.');return;}
- w.document.write(`<!doctype html><html><head><title>LearnSetu Test Report</title><style>body{font-family:Arial;padding:28px;color:#172033}h1{color:#5145cd}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #ddd;padding:9px;text-align:left;font-size:12px}th{background:#f1efff}.score{font-size:24px;font-weight:bold}</style></head><body><h1>LearnSetu — Test Report</h1><p>${escapeHtml(report.name)} · ${escapeHtml(report.date)}</p><p class="score">Score: ${report.score}/${report.total} (${report.percent}%)</p><p>Subject: ${escapeHtml(report.subject)} · Difficulty: ${escapeHtml(report.difficulty)}</p><h2>Answer Analysis</h2><table><thead><tr><th>Question</th><th>Your Answer</th><th>Correct Answer</th><th>Explanation</th></tr></thead><tbody>${rows}</tbody></table><p>Generated by LearnSetu. Use browser Print → Save as PDF.</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();
+ w.document.write(`<!doctype html><html><head><title>LearnSetu Test Report</title><style>body{font-family:Arial;padding:28px;color:#172033}h1{color:#5145cd}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #ddd;padding:9px;text-align:left;font-size:12px}th{background:#f1efff}.score{font-size:24px;font-weight:bold}
+/* LearnSetu smooth side-dock motion: restrained edge glow, not a full-page spin. */
+@keyframes dockSway{0%,100%{transform:translateX(0) translateY(0)}25%{transform:translateX(-4px) translateY(-2px)}50%{transform:translateX(0) translateY(-4px)}75%{transform:translateX(4px) translateY(-2px)}}
+.ls-social-rail a{animation:dockSway 3.8s ease-in-out infinite,softBlink 2.8s ease-in-out infinite;}
+@keyframes softBlink{0%,100%{box-shadow:0 5px 18px #17104418,0 0 0 0 #7667ff00}50%{box-shadow:0 7px 22px #5145cd25,0 0 0 3px #7667ff18}}
+.digital-notes-section{padding:42px 5%;scroll-margin-top:90px}.digital-notes-card{max-width:980px;margin:auto;padding:22px;border:1px solid var(--border,#e5e7eb);border-radius:22px;background:var(--card,#fff);box-shadow:0 12px 35px #25204a0d}.digital-notes-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.digital-notes-toolbar input{flex:1;min-width:220px}.digital-notes-card textarea{width:100%;min-height:220px;resize:vertical;padding:16px;border:1px solid var(--border,#ddd);border-radius:14px;background:var(--surface,#fff);color:inherit;font:inherit;line-height:1.65}.saved-digital-notes{margin-top:20px}.digital-notes-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}.digital-note-item{padding:12px;border:1px solid var(--border,#e5e7eb);border-radius:13px;background:var(--surface,#fafafa)}.digital-note-item button{margin:5px 5px 0 0}.digital-note-item strong{display:block;overflow-wrap:anywhere}@media(max-width:600px){.digital-notes-section{padding:28px 14px}.digital-notes-card{padding:14px}.digital-notes-toolbar>*{width:100%}}
+
+</style></head><body><h1>LearnSetu — Test Report</h1><p>${escapeHtml(report.name)} · ${escapeHtml(report.date)}</p><p class="score">Score: ${report.score}/${report.total} (${report.percent}%)</p><p>Subject: ${escapeHtml(report.subject)} · Difficulty: ${escapeHtml(report.difficulty)}</p><h2>Answer Analysis</h2><table><thead><tr><th>Question</th><th>Your Answer</th><th>Correct Answer</th><th>Explanation</th></tr></thead><tbody>${rows}</tbody></table><p>Generated by LearnSetu. Use browser Print → Save as PDF.</p><script>window.onload=()=>window.print()<\/script>
+
+
+</body></html>`);w.document.close();
 }
 
 function escapeHtml(value){return value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -1106,6 +1156,78 @@ $('loadYoutubeVideo').addEventListener('click',()=>{const id=extractYouTubeId($(
 $('youtubeVideoInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('loadYoutubeVideo').click()});
 
 updateAccount();
+
+// Floating voice study tools. Speech is processed by the browser; no external voice library is loaded.
+(()=>{
+ const status=document.getElementById('lsVoiceStatus');
+ const sayStatus=t=>{if(status)status.textContent=t};
+ const synth=window.speechSynthesis;
+ function currentStudyText(){
+   const lesson=document.getElementById('lessonContent');
+   const title=document.getElementById('courseTitle');
+   if(lesson && lesson.innerText.trim() && document.getElementById('courseModal')?.style.display==='flex') return (title?.innerText||'LearnSetu notes')+'. '+lesson.innerText;
+   const panel=document.querySelector('.profile-view');
+   if(panel && panel.innerText.trim() && document.getElementById('profileDrawer')?.classList.contains('open')) return panel.innerText;
+   const visible=document.querySelector('#courseHub, #courses');
+   return visible?.innerText || document.querySelector('main')?.innerText || document.body.innerText;
+ }
+ function readCurrent(){
+   if(!synth){sayStatus('इस browser में Text-to-Speech उपलब्ध नहीं है।');return;}
+   const text=currentStudyText().replace(/\s+/g,' ').trim().slice(0,12000);
+   if(!text){sayStatus('पहले कोई course या notes खोलें।');return;}
+   synth.cancel();const u=new SpeechSynthesisUtterance(text);
+   u.lang=/[\u0900-\u097F]/.test(text)?'hi-IN':'en-IN';u.rate=0.94;u.pitch=1;
+   u.onstart=()=>sayStatus('🔊 Notes पढ़कर सुनाए जा रहे हैं…');u.onend=()=>sayStatus('पढ़ना पूरा हुआ। फिर सुनने के लिए 🔊 दबाएँ।');u.onerror=()=>sayStatus('आवाज़ नहीं चल पाई। Browser audio settings जाँचें।');synth.speak(u);
+ }
+ document.getElementById('lsReadLesson')?.addEventListener('click',readCurrent);
+ document.getElementById('lsPauseLesson')?.addEventListener('click',()=>{if(!synth)return;if(synth.speaking&&!synth.paused){synth.pause();sayStatus('आवाज़ रोक दी गई है। ⏯️ दबाकर जारी करें।')}else if(synth.paused){synth.resume();sayStatus('आवाज़ फिर से चल रही है।')}else readCurrent();});
+ document.getElementById('lsStopLesson')?.addEventListener('click',()=>{synth?.cancel();sayStatus('आवाज़ बंद कर दी गई।');});
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const voiceBtn=document.getElementById('lsSpeakSearch');let voiceRec=null;
+ if(SR){voiceRec=new SR();voiceRec.lang=localStorage.getItem('learnsetu-search-language')||'hi-IN';voiceRec.interimResults=false;voiceRec.continuous=false;
+  voiceRec.onstart=()=>{voiceBtn.textContent='🔴 सुन रहा हूँ';sayStatus('अपना course, विषय या notes बोलिए…');};
+  voiceRec.onresult=e=>{const spoken=e.results?.[0]?.[0]?.transcript||'';const input=document.getElementById('globalSearch');if(input){input.value=spoken;input.dispatchEvent(new Event('input',{bubbles:true}));sayStatus('खोज रहे हैं: '+spoken);setTimeout(()=>{const first=document.querySelector('#globalSearchResults .search-result');if(first){first.click();sayStatus('आपकी बोली हुई खोज खोल दी गई।')}else sayStatus('परिणाम नहीं मिला। थोड़ा अलग शब्द बोलकर देखें।');},180);}else sayStatus('Search bar नहीं मिला।');};
+  voiceRec.onerror=e=>sayStatus(e.error==='not-allowed'?'Microphone permission Allow करें।':e.error==='no-speech'?'आवाज़ सुनाई नहीं दी, दोबारा बोलें।':'Voice search error: '+e.error);
+  voiceRec.onend=()=>{voiceBtn.innerHTML='🎙️ <span class="ls-voice-label">बोलें</span>';};
+  voiceBtn?.addEventListener('click',()=>{try{voiceRec.lang=localStorage.getItem('learnsetu-search-language')||'hi-IN';voiceRec.start();}catch(e){sayStatus('Mic पहले से चालू है। एक पल रुककर फिर दबाएँ।');}});
+ }else{if(voiceBtn){voiceBtn.disabled=true;voiceBtn.title='Voice commands के लिए updated Chrome या Edge इस्तेमाल करें';}sayStatus('बोलकर खोजने के लिए updated Chrome/Edge और microphone permission चाहिए।');}
+})();
+
+
+// LearnSetu Digital Notes: local browser storage, edit, delete and export.
+(()=>{
+ const $id=id=>document.getElementById(id);const title=$id('digitalNoteTitle'),body=$id('digitalNoteBody'),list=$id('digitalNotesList'),status=$id('digitalNoteStatus');
+ if(!title||!body||!list)return;
+ const KEY='learnsetu-digital-notes-v1';let notes=[];let activeId=null;
+ try{notes=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(notes))notes=[];}catch(e){notes=[];}
+ const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(notes));status.textContent='Saved on this browser and device.';}catch(e){status.textContent='Browser storage full or unavailable. Download your note to keep a copy.';}};
+ const safe=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function render(){if(!notes.length){list.innerHTML='<p class="small-note">Abhi koi note save nahi hai.</p>';return;}list.innerHTML=notes.slice().sort((a,b)=>b.updated-a.updated).map(n=>`<article class="digital-note-item"><strong>${safe(n.title||'Untitled note')}</strong><p class="small-note">${new Date(n.updated).toLocaleString()}</p><button class="light" data-open-note="${n.id}">Open</button><button class="light" data-delete-note="${n.id}">Delete</button></article>`).join('');}
+ function reset(){activeId=null;title.value='';body.value='';status.textContent='New note — write and save.';}
+ $id('saveDigitalNote')?.addEventListener('click',()=>{const text=body.value.trim();if(!text){status.textContent='Pehle note mein kuch likhein.';body.focus();return;}const now=Date.now();let n=notes.find(x=>x.id===activeId);if(n){n.title=title.value.trim()||'Untitled note';n.body=text;n.updated=now;}else{n={id:String(now)+'-'+Math.random().toString(36).slice(2,7),title:title.value.trim()||'Untitled note',body:text,updated:now};notes.push(n);activeId=n.id;}persist();render();});
+ $id('newDigitalNote')?.addEventListener('click',reset);
+ list.addEventListener('click',e=>{const open=e.target.closest('[data-open-note]');const del=e.target.closest('[data-delete-note]');if(open){const n=notes.find(x=>x.id===open.dataset.openNote);if(n){activeId=n.id;title.value=n.title;body.value=n.body;status.textContent='Saved note opened. Edit and Save Note to update.';}}if(del){notes=notes.filter(x=>x.id!==del.dataset.deleteNote);if(activeId===del.dataset.deleteNote)reset();persist();render();}});
+ function current(){return {title:title.value.trim()||'LearnSetu Digital Note',body:body.value.trim()};}
+ $id('downloadDigitalNote')?.addEventListener('click',()=>{const n=current();if(!n.body){status.textContent='Download se pehle note likhein.';return;}const blob=new Blob([n.title+'\n\n'+n.body],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(n.title.replace(/[^a-z0-9-_ ]/gi,'').trim()||'learnsetu-note')+'.txt';a.click();URL.revokeObjectURL(url);});
+ $id('printDigitalNote')?.addEventListener('click',()=>{const n=current();if(!n.body){status.textContent='Print se pehle note likhein.';return;}const w=window.open('','_blank');if(!w){status.textContent='Popup allow karke phir try karein.';return;}w.document.write('<!doctype html><html><head><title>'+safe(n.title)+'</title><style>body{font:16px/1.7 Arial;padding:36px;white-space:pre-wrap}h1{font-size:24px}</style></head><body><h1>'+safe(n.title)+'</h1><div>'+safe(n.body)+'</div><script>window.onload=()=>window.print()<\/script></body></html>');w.document.close();});
+ render();
+})();
+
 </script>
+<!-- LearnSetu floating study voice controls: reads the open lesson and opens spoken searches -->
+<div class="ls-social-rail" aria-label="LearnSetu social shortcuts">
+ <a href="https://wa.me/919140457180" target="_blank" rel="noopener noreferrer" title="WhatsApp chat" aria-label="WhatsApp chat">☏</a>
+ <a href="tel:+919140457180" title="Call LearnSetu" aria-label="Call LearnSetu">📞</a>
+ <a href="https://www.instagram.com/mrcreatorpun/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">◎</a>
+ <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube">▶</a>
+ <a href="https://t.me/" target="_blank" rel="noopener noreferrer" title="Telegram" aria-label="Telegram">➤</a>
+</div>
+<div class="ls-voice-dock" aria-label="LearnSetu voice study tools">
+ <div class="ls-voice-status" id="lsVoiceStatus" role="status">📢 Notes सुनने या बोलकर course खोजने के लिए चुनें।</div>
+ <button type="button" id="lsReadLesson" title="Read current notes aloud" aria-label="Read notes aloud">🔊 <span class="ls-voice-label">सुनें</span></button>
+ <button type="button" id="lsPauseLesson" title="Pause or resume speech" aria-label="Pause or resume">⏯️</button>
+ <button type="button" id="lsStopLesson" title="Stop speech" aria-label="Stop speech">⏹️</button>
+ <button type="button" id="lsSpeakSearch" title="Speak to open notes or courses" aria-label="Voice command">🎙️ <span class="ls-voice-label">बोलें</span></button>
+</div>
 </body>
 </html>
