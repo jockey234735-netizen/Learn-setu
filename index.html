@@ -105,7 +105,54 @@ footer{background:#15182a;color:white;padding:28px;text-align:center;line-height
  .test-section .filters button{white-space:nowrap}
 }
 @media(min-width:721px) and (max-width:900px){.site-header nav{order:3;grid-column:1/-1}.site-header{display:flex;flex-wrap:wrap}}
-\n</style>
+\n
+/* LearnSetu paid course checkout */
+.course .course-actions{display:grid;gap:9px;margin-top:12px}
+.course .course-actions button{width:100%;margin:0}
+.course .price{color:#18834b}
+.course .tag.paid-tag{color:#b45309}
+.payment-note{max-width:850px;margin:18px auto 0;text-align:center;color:#687386;font-size:13px}
+.buy-course{display:block;text-align:center;text-decoration:none;background:linear-gradient(110deg,#5145cd,#7468e8);color:#fff;padding:12px 16px;border-radius:9px;font-weight:800}
+.buy-course:hover{filter:brightness(1.06)}
+
+/* LearnSetu course reader */
+.course-reader .modal-box{max-width:1000px;margin:2vh auto;padding:22px}
+.course-reader-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;margin-top:16px}
+.course-chapters{background:#f7f7ff;border:1px solid #e8e7fb;border-radius:12px;padding:12px;max-height:65vh;overflow:auto}
+.course-chapters button{display:block;width:100%;text-align:left;margin:5px 0;background:#fff;color:#30334a;border:1px solid #ececf5;font-weight:600}
+.course-chapters button.active{background:#5145cd;color:#fff}
+.lesson-content{background:#fff;border:1px solid #ececf5;border-radius:12px;padding:22px;min-height:330px;max-height:65vh;overflow:auto}
+.lesson-content h3{font-size:23px;margin-bottom:12px;color:#29245f}
+.lesson-content h4{margin:17px 0 7px}
+.lesson-content p,.lesson-content li{color:#4c5568;margin:8px 0}
+.lesson-content pre{background:#171b2e;color:#f7f7ff;padding:14px;border-radius:9px;overflow:auto;margin:12px 0}
+.lesson-content code{font-family:Consolas,monospace}
+.lesson-nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.lesson-nav button{width:auto}
+.course-reader-note{background:#fff7e8;border:1px solid #f5d7a5;color:#80520a;padding:11px;border-radius:9px;margin-top:12px;font-size:13px}
+@media(max-width:700px){.course-reader-layout{grid-template-columns:1fr}.course-chapters{max-height:190px}.lesson-content{max-height:none;padding:16px}.course-reader .modal-box{padding:14px;margin:1vh auto}.lesson-content h3{font-size:20px}}
+
+/* AI doubt solver placement and chat panel */
+.ai-doubt-section{padding:38px 5% 44px;scroll-margin-top:90px}
+.ai-doubt-card{max-width:1080px;margin:0 auto;padding:34px 24px;text-align:center;border:1px solid #e5e2ff;border-radius:22px;background:linear-gradient(135deg,#f0efff,#fff 58%,#f5f3ff);box-shadow:0 12px 34px #5145cd18}
+.ai-doubt-card h2{font-size:clamp(23px,3vw,32px);color:#29245f;margin-bottom:10px}
+.ai-doubt-card p{color:#626b7d;margin:0 auto 20px;max-width:700px}
+.ai-section-button{background:#5145cd;color:#fff;padding:13px 23px;border-radius:11px}
+.ai-launch{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:30;background:linear-gradient(110deg,#5145cd,#786cf0);color:#fff;box-shadow:0 10px 30px #251b8b55;border-radius:999px;padding:14px 24px;font-size:15px}
+.ai-panel{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,calc(100vw - 28px));height:min(720px,calc(100vh - 36px));z-index:101;background:#fff;border:1px solid #e5e5ef;border-radius:22px;box-shadow:0 24px 90px #11152c66;overflow:hidden;flex-direction:column}
+.ai-panel.open{display:flex}.ai-backdrop{display:none;position:fixed;inset:0;background:#10132699;backdrop-filter:blur(3px);z-index:100}.ai-backdrop.open{display:block}
+.ai-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#5145cd;color:#fff}
+.ai-head p{font-size:12px;opacity:.85}.ai-head button{background:#ffffff22;color:#fff;padding:6px 10px}
+.ai-messages{flex:1;overflow:auto;padding:14px;background:#fafaff}
+.ai-bubble{max-width:88%;padding:10px 12px;border-radius:13px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.ai-bubble.bot{background:#efedff;color:#242044}.ai-bubble.user{background:#5145cd;color:#fff;margin-left:auto}
+.ai-status{font-size:11px;color:#737b8b;padding:8px 12px;border-top:1px solid #eee}
+.ai-compose{display:flex;gap:8px;padding:10px;border-top:1px solid #eee}
+.ai-compose textarea{flex:1;min-width:0;resize:vertical;border:1px solid #d8dbea;border-radius:9px;padding:10px;font:inherit}
+.ai-compose button{background:#5145cd;color:#fff}.ai-voice-btn{min-width:46px;background:#eeeaff!important;color:#5145cd!important}.ai-voice-btn.listening{background:#ffe4e6!important;color:#be123c!important}.ai-tools{display:flex;gap:7px;align-items:center;padding:8px 12px;background:#fff;border-top:1px solid #eee}.ai-tools button{background:#f0efff;color:#5145cd;font-size:12px;padding:8px 11px}.ai-tools small{color:#697386;margin-left:auto}
+@media(max-width:720px){.ai-doubt-section{padding:28px 4% 34px}.ai-doubt-card{padding:27px 16px}.ai-launch{left:50%;bottom:12px;padding:12px 17px;font-size:13px;white-space:nowrap}.ai-panel{left:50%;top:50%;width:calc(100vw - 16px);height:calc(100vh - 24px);border-radius:16px}.ai-compose{padding:8px}.ai-compose textarea{font-size:14px}}
+
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -143,10 +190,15 @@ footer{background:#15182a;color:white;padding:28px;text-align:center;line-height
 <section id="courses">
   <div class="section-title"><h2>Explore Our Courses</h2><p>Choose a course and start learning today.</p></div>
   <div class="courses">
-    <div class="course"><div class="tag">FREE COURSE</div><h3>Quantitative Aptitude</h3><p>Mathematics for college and competitive exams.</p><div class="price">Free</div><button class="primary enroll">Explore Course</button></div>
-    <div class="course"><div class="tag">POPULAR COURSE</div><h3>Python Programming</h3><p>Learn Python programming from beginner to advanced level.</p><div class="price">₹499</div><button class="primary enroll">Explore Course</button></div>
-    <div class="course"><div class="tag">FREE COURSE</div><h3>Computer Science</h3><p>Programming, DBMS, operating systems and networking basics.</p><div class="price">Free</div><button class="primary enroll">Explore Course</button></div>
+    <div class="course"><div class="tag">FREE COURSE</div><h3>Quantitative Aptitude</h3><p>Mathematics fundamentals, formulas and solved examples.</p><div class="price">Free</div><button class="primary open-course" data-course="quant">Open Course & Notes</button></div>
+    <div class="course"><div class="tag paid-tag">PAID COURSE</div><h3>Python Programming</h3><p>Learn Python from basics to functions, OOP and projects.</p><div class="price">₹500</div><div class="course-actions"><button class="primary open-course" data-course="python">View Chapters & Preview</button><a class="buy-course" href="https://razorpay.me/@vipinkumarupadhyay?amount=bd6mwPoVV2sRePhB8DGUcw%3D%3D" target="_blank" rel="noopener noreferrer">Buy Now — Pay ₹500</a></div></div>
+    <div class="course"><div class="tag">FREE COURSE</div><h3>Computer Science</h3><p>DBMS, operating systems, networks and core CS concepts.</p><div class="price">Free</div><button class="primary open-course" data-course="cs">Open Course & Notes</button></div>
+    <div class="course"><div class="tag">FREE STARTER COURSE</div><h3>Data Structures</h3><p>Arrays, linked lists, stacks, queues, trees and graphs.</p><div class="price">Free</div><button class="primary open-course" data-course="ds">Open Course & Notes</button></div>
+    <div class="course"><div class="tag">FREE NOTES</div><h3>Reasoning</h3><p>Series, analogy, coding-decoding, direction and relations.</p><div class="price">Free</div><button class="primary open-course" data-course="reasoning">Open Reasoning Notes</button></div>
+    <div class="course"><div class="tag">FREE NOTES</div><h3>English</h3><p>Grammar, vocabulary, comprehension and practice basics.</p><div class="price">Free</div><button class="primary open-course" data-course="english">Open English Notes</button></div>
+    <div class="course"><div class="tag">FREE NOTES</div><h3>General Studies & GK</h3><p>History, Polity, Geography, Economy, Science and Static GK.</p><div class="price">Free</div><button class="primary open-course" data-course="gsgk">Open GS/GK Notes</button></div>
   </div>
+  <p class="payment-note">All paid courses on LearnSetu have a fixed price of ₹500 each. After payment, keep your Razorpay receipt. Course access is provided after payment verification.</p>
 </section>
 
 <section id="tests" class="test-section">
@@ -189,6 +241,8 @@ footer{background:#15182a;color:white;padding:28px;text-align:center;line-height
   </div>
 </section>
 
+<section id="ai-doubt" class="ai-doubt-section"><div class="ai-doubt-card"><h2>🤖 LearnSetu AI — 24×7 Doubt Solver</h2><p>Ask questions about Maths, English, Reasoning, SSC, Railway, B.Tech and more. Get help in Hindi or English.</p><button class="ai-section-button" id="openAiFromSection">💬 Ask Your Doubt Now</button></div></section>
+
 <section><div class="cta"><h2>Start Your Learning Journey</h2><p>Create your free account with LearnSetu.</p><button class="light" onclick="openAuth('signup')">Create Free Account</button></div></section>
 
 <footer>
@@ -197,6 +251,13 @@ footer{background:#15182a;color:white;padding:28px;text-align:center;line-height
   <p>WhatsApp: <a style="color:white" href="https://wa.me/919140457180">9140457180</a> | <a style="color:white" href="https://wa.me/919236149221">9236149221</a></p>
   <p>© 2026 LearnSetu. All rights reserved.</p>
 </footer>
+
+<div class="modal course-reader" id="courseModal"><div class="modal-box">
+  <button class="close" id="closeCourse">✕</button><span class="eyebrow">LEARNSETU COURSE ROOM</span><h2 id="courseTitle">Course Notes</h2><p id="courseSubtitle" class="small-note">Select a chapter to start learning.</p>
+  <div class="course-reader-layout"><aside class="course-chapters" id="courseChapters" aria-label="Course chapters"></aside><article class="lesson-content" id="lessonContent" aria-live="polite"></article></div>
+  <div class="lesson-nav"><button class="light" id="prevLesson">← Previous</button><button class="primary" id="nextLesson">Next Chapter →</button></div>
+  <p class="course-reader-note" id="courseAccessNote">Study notes are provided for learning and revision.</p>
+</div></div>
 
 <div class="modal" id="authModal"><div class="modal-box">
   <button class="close" id="closeModal">✕</button><h2 id="modalTitle">Create Account</h2><p id="modalDescription">Join LearnSetu and start learning.</p>
@@ -227,9 +288,10 @@ footer{background:#15182a;color:white;padding:28px;text-align:center;line-height
 </div></div>
 
 
-<section id="ai-doubt" style="padding:30px 7%;scroll-margin-top:90px"><div class="cta" style="background:linear-gradient(120deg,#5145cd,#7569e8)"><h2>🤖 LearnSetu AI — 24×7 Doubt Solver</h2><p>Ask questions about Maths, English, Reasoning, SSC, Railway, B.Tech and more.</p><button class="light" id="openAiFromSection">Start asking doubts</button></div></section>
+
 <button class="ai-launch" id="aiLaunch" type="button">🤖 Ask LearnSetu AI</button>
-<div class="ai-panel" id="aiPanel" role="dialog" aria-label="LearnSetu AI chat" aria-modal="false"><div class="ai-head"><div><strong>LearnSetu AI</strong><p>Powered by Google Gemini</p></div><button type="button" id="aiClose" aria-label="Close chat">✕</button></div><div class="ai-messages" id="aiMessages"><div class="ai-bubble bot">Namaste! 👋 Main LearnSetu AI hoon. Apna doubt Hindi ya English mein poochhiye.</div></div><div class="ai-status" id="aiStatus">AI replies may take a few seconds. Please do not share passwords or private information.</div><form class="ai-compose" id="aiForm"><textarea id="aiInput" rows="2" maxlength="10000" placeholder="Apna sawal yahan likhein..." required></textarea><button id="aiSend" type="submit">Send</button></form></div>
+<div class="ai-backdrop" id="aiBackdrop"></div>
+<div class="ai-panel" id="aiPanel" role="dialog" aria-label="LearnSetu AI chat" aria-modal="true"><div class="ai-head"><div><strong>✨ LearnSetu AI Study Assistant</strong><p>Ask anything • Hindi & English • Voice enabled</p></div><button type="button" id="aiClose" aria-label="Close chat">✕</button></div><div class="ai-messages" id="aiMessages"><div class="ai-bubble bot">Namaste! 👋 Main LearnSetu AI hoon. Aap type karke ya mic se bolkar Maths, English, Reasoning, GS/GK, Coding, SSC, Railway aur kisi bhi subject ka sawal pooch sakte hain.</div></div><div class="ai-status" id="aiStatus">AI replies may take a few seconds. Do not share passwords or private information.</div><div class="ai-tools"><button type="button" id="aiListenToggle">🔊 Voice replies: On</button><button type="button" id="aiStopVoice">⏹ Stop voice</button><small id="aiVoiceHint">Mic needs browser permission</small></div><form class="ai-compose" id="aiForm"><button class="ai-voice-btn" type="button" id="aiMic" title="Speak your question">🎙️</button><textarea id="aiInput" rows="2" maxlength="10000" placeholder="Type your question or tap the mic..." required></textarea><button id="aiSend" type="submit">Send</button></form></div>
 
 <script type="module">
 import { supabase } from './superbase.js';
@@ -497,9 +559,128 @@ $('logoutBtn').addEventListener('click',async()=>{
  $('accountModal').style.display='none';await updateAccount();
 });
 supabase.auth.onAuthStateChange(()=>{updateAccount()});
-document.querySelectorAll('.enroll').forEach(button=>button.addEventListener('click',()=>{
- setAuthMethod('email');openAuth('login');showMessage('Please log in to access course enrollment. Enrollment is not connected yet.');
-}));
+$('courseModal').addEventListener('click',e=>{if(e.target===$('courseModal'))$('courseModal').style.display='none'});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('courseModal').style.display='none'}});
+// Built-in starter notes: these are learning notes, not verified official PYQs.
+const courseLibrary={
+ quant:{title:'Quantitative Aptitude',subtitle:'Free starter course • Mathematics for competitive exams',paid:false,chapters:[
+  {title:'1. Percentage',html:`<h3>Percentage</h3><p>Percentage means “per hundred”. The symbol is %.</p><h4>Formula</h4><pre>Percentage = (Part ÷ Whole) × 100
+x% of y = (x ÷ 100) × y</pre><h4>Solved example</h4><p>25% of 240 = (25/100) × 240 = <b>60</b>.</p><h4>Remember</h4><ul><li>10% = one tenth</li><li>25% = one fourth</li><li>50% = one half</li><li>75% = three fourths</li></ul><p>Practice: Find 15% of 400. Answer: 60.</p>`},
+  {title:'2. Profit and Loss',html:`<h3>Profit and Loss</h3><p>Cost Price (CP) is the buying price. Selling Price (SP) is the selling price.</p><pre>Profit = SP − CP
+Loss = CP − SP
+Profit % = (Profit ÷ CP) × 100
+Loss % = (Loss ÷ CP) × 100</pre><p>Example: CP ₹500, SP ₹600. Profit = ₹100 and profit percentage = 100/500 × 100 = <b>20%</b>.</p>`},
+  {title:'3. Average',html:`<h3>Average</h3><pre>Average = Sum of observations ÷ Number of observations</pre><p>Example: Average of 10, 20 and 30 = (10+20+30)/3 = <b>20</b>.</p><p>If the average of 5 numbers is 12, their total is 5 × 12 = 60.</p>`}
+ ]},
+ python:{title:'Python Programming',subtitle:'Paid course • ₹500 • Chapter preview available',paid:true,chapters:[
+  {title:'1. Introduction to Python (Preview)',html:`<h3>Introduction to Python</h3><p>Python is a high-level, general-purpose programming language known for readable syntax. It is used in automation, web development, data analysis, AI and scripting.</p><h4>Your first program</h4><pre>print("Hello, LearnSetu!")</pre><h4>Key features</h4><ul><li>Simple and readable syntax</li><li>Interpreted and dynamically typed</li><li>Large standard library and package ecosystem</li><li>Supports procedural and object-oriented programming</li></ul><p><b>Try it:</b> Change the text inside print() and run the program in a Python editor.</p>`},
+  {title:'2. Variables and Data Types',html:`<h3>Variables and Data Types</h3><p>Variables are names that refer to values. Python does not require a separate type declaration.</p><pre>name = "Vipin"       # str
+age = 20             # int
+price = 99.5         # float
+is_student = True    # bool
+print(type(age))</pre><p>Common types: int, float, str, bool, list, tuple, set and dict.</p>`},
+  {title:'3. Operators and Conditions',html:`<h3>Operators and Conditions</h3><pre>a = 10
+b = 3
+print(a + b, a // b, a % b)
+
+if a > b:
+    print("a is greater")
+else:
+    print("b is greater or equal")</pre><p>Operators include arithmetic, comparison, logical and assignment operators. Indentation defines a block in Python.</p>`},
+  {title:'4. Loops and Functions',html:`<h3>Loops and Functions</h3><pre>for number in range(1, 4):
+    print(number)
+
+def add(x, y):
+    return x + y
+
+print(add(5, 7))</pre><p>Use for when iterating over a sequence or range. Use while when repetition depends on a condition. Functions package reusable logic.</p>`},
+  {title:'5. Collections',html:`<h3>Lists, Tuples, Sets and Dictionaries</h3><pre>marks = [75, 80, 92]       # list
+point = (4, 5)             # tuple
+unique = {1, 2, 2, 3}      # set
+student = {"name": "Asha", "age": 19}  # dict</pre><p>Lists are ordered and mutable; tuples are ordered and immutable; sets store unique values; dictionaries store key-value pairs.</p>`},
+  {title:'6. OOP, Files and Projects',html:`<h3>OOP, File Handling and Projects</h3><pre>class Student:
+    def __init__(self, name):
+        self.name = name
+
+    def greet(self):
+        return "Hello " + self.name
+
+s = Student("Asha")
+print(s.greet())</pre><p>OOP uses classes and objects. File handling commonly uses <code>with open(...)</code>. Project ideas: calculator, quiz app and expense tracker.</p>`}
+ ]},
+ ds:{title:'Data Structures',subtitle:'Free starter course • Core CSE concepts',paid:false,chapters:[
+  {title:'1. Introduction and Complexity',html:`<h3>Introduction to Data Structures</h3><p>A data structure organises data so operations such as access, insertion, deletion and search can be performed efficiently.</p><h4>Common structures</h4><ul><li>Linear: array, linked list, stack, queue</li><li>Non-linear: tree, graph</li></ul><p>Big-O describes how running time or memory grows with input size. Examples: O(1), O(log n), O(n), O(n log n), O(n²).</p>`},
+  {title:'2. Arrays and Strings',html:`<h3>Arrays and Strings</h3><p>An array stores elements in indexed positions. Access by index is typically O(1); searching an unsorted array is O(n).</p><pre>arr = [10, 20, 30, 40]
+print(arr[0])   # 10
+print(arr[2])   # 30</pre><p>Strings are sequences of characters. Common operations include traversal, comparison, slicing and searching.</p>`},
+  {title:'3. Linked Lists',html:`<h3>Linked Lists</h3><p>A linked list contains nodes. Each node stores data and a reference to the next node (and sometimes the previous node).</p><ul><li>Singly linked list: next pointer</li><li>Doubly linked list: previous and next pointers</li><li>Circular list: last node links back to the first</li></ul><p>Insertion at the head is O(1); searching is O(n).</p>`},
+  {title:'4. Stack and Queue',html:`<h3>Stack and Queue</h3><p><b>Stack:</b> LIFO (Last In, First Out). Operations: push, pop, peek.</p><p><b>Queue:</b> FIFO (First In, First Out). Operations: enqueue and dequeue.</p><p>Applications: function calls and undo use stacks; scheduling and buffering use queues.</p>`},
+  {title:'5. Searching and Sorting',html:`<h3>Searching and Sorting</h3><p>Linear search checks items one by one: O(n). Binary search repeatedly halves a <b>sorted</b> search range: O(log n).</p><ul><li>Bubble sort: O(n²) average/worst</li><li>Selection sort: O(n²)</li><li>Insertion sort: O(n²) average/worst</li><li>Merge sort: O(n log n)</li><li>Quick sort: O(n log n) average, O(n²) worst</li></ul>`},
+  {title:'6. Trees and Graphs',html:`<h3>Trees and Graphs</h3><p>A tree is a hierarchical structure of nodes connected by edges. A binary tree has at most two children per node. A Binary Search Tree orders smaller keys left and larger keys right.</p><p>A graph contains vertices and edges. It may be directed/undirected and weighted/unweighted. Common traversals: BFS and DFS.</p>`}
+ ]},
+ cs:{title:'Computer Science',subtitle:'Free starter course • Core computer science notes',paid:false,chapters:[
+  {title:'1. DBMS Basics',html:`<h3>Database Management Systems</h3><p>A DBMS stores, organises and retrieves data. A relational database stores data in tables.</p><ul><li>Primary key: uniquely identifies a row</li><li>Foreign key: refers to a key in another table</li><li>SQL: language for querying relational databases</li></ul><pre>SELECT name FROM students WHERE marks >= 60;</pre><p>Normalization reduces redundancy and update anomalies.</p>`},
+  {title:'2. Operating Systems',html:`<h3>Operating Systems</h3><p>An OS manages hardware and provides services to programs.</p><ul><li>Process: program in execution</li><li>Thread: execution unit within a process</li><li>Scheduling: selects which process runs</li><li>Memory management: allocates and tracks memory</li><li>Deadlock: processes wait indefinitely for resources</li></ul>`},
+  {title:'3. Computer Networks',html:`<h3>Computer Networks</h3><p>A network connects devices to exchange data. The OSI model has seven layers: Physical, Data Link, Network, Transport, Session, Presentation and Application.</p><p>TCP is connection-oriented and reliable. UDP is connectionless with lower overhead. IP handles addressing and routing.</p>`},
+  {title:'4. Software Engineering',html:`<h3>Software Engineering</h3><p>Software engineering applies systematic methods to build and maintain software.</p><ul><li>Requirements analysis</li><li>Design</li><li>Implementation</li><li>Testing</li><li>Deployment and maintenance</li></ul><p>Testing helps identify defects; version control tracks changes to source code.</p>`}
+ ]}
+ ,
+ reasoning:{title:'Reasoning',subtitle:'Free starter notes • Competitive exam reasoning basics',paid:false,chapters:[
+ {title:'1. Analogy and Classification',html:`<h3>Analogy and Classification</h3><p>Analogy checks a similar relationship between two pairs. Example: Book : Read :: Food : Eat.</p><p>Classification asks you to find the item that does not belong to a group. Check category, use, shape, number pattern or spelling.</p><h4>Practice tip</h4><p>Identify the exact relationship first; do not choose only by a surface similarity.</p>`},
+ {title:'2. Number and Alphabet Series',html:`<h3>Series</h3><p>Find the rule between consecutive terms: addition, subtraction, multiplication, division, squares, cubes or alternating patterns.</p><pre>2, 4, 8, 16, ?  →  32
+A, C, E, G, ?  →  I</pre><p>For alphabet questions use A=1, B=2, ... Z=26.</p>`},
+ {title:'3. Coding-Decoding',html:`<h3>Coding-Decoding</h3><p>Letters may be shifted forward/backward, reversed, or replaced by their alphabet positions.</p><pre>CAT → DBU (each letter +1)
+A=1, B=2, C=3 ...</pre><p>Compare every letter position and test the same rule on the full word.</p>`},
+ {title:'4. Direction and Blood Relations',html:`<h3>Direction Sense</h3><p>North is up, South down, East right and West left on a standard diagram. Draw turns and distances rather than solving mentally.</p><h4>Blood relations</h4><p>Make a small family tree. Track gender and generation carefully; do not assume a relation not stated in the question.</p>`},
+ {title:'5. Ranking, Order and Syllogism',html:`<h3>Ranking and Syllogism</h3><p>For ranking: total = rank from left + rank from right − 1 when both refer to the same line.</p><p>For syllogism, use Venn diagrams for all/some/no statements. A conclusion must follow from the statements, not from outside knowledge.</p>`}
+ ]},
+ english:{title:'English Language',subtitle:'Free starter notes • Grammar and vocabulary basics',paid:false,chapters:[
+ {title:'1. Parts of Speech',html:`<h3>Parts of Speech</h3><ul><li>Noun: name of person, place, thing or idea.</li><li>Pronoun: used in place of a noun.</li><li>Verb: action or state.</li><li>Adjective: describes a noun.</li><li>Adverb: modifies a verb, adjective or adverb.</li><li>Preposition: shows relationship; conjunction joins; interjection expresses emotion.</li></ul>`},
+ {title:'2. Tenses',html:`<h3>Tenses</h3><p>Time is present, past or future. Each has simple, continuous, perfect and perfect continuous forms.</p><pre>Present simple: She studies.
+Past simple: She studied.
+Future simple: She will study.
+Present continuous: She is studying.</pre><p>Match the verb form with the time and context.</p>`},
+ {title:'3. Subject-Verb Agreement',html:`<h3>Subject-Verb Agreement</h3><p>A singular subject generally takes a singular verb; a plural subject takes a plural verb.</p><pre>He plays cricket.
+They play cricket.
+The list of items is ready.</pre><p>Find the main subject; phrases between subject and verb do not usually change agreement.</p>`},
+ {title:'4. Articles, Prepositions and Voice',html:`<h3>Articles and Prepositions</h3><p>Use a/an for non-specific singular countable nouns; use the for a specific or already identified noun. Prepositions show time, place and relation.</p><h4>Active and passive</h4><p>Active: The teacher explains the lesson. Passive: The lesson is explained by the teacher.</p>`},
+ {title:'5. Vocabulary and Comprehension',html:`<h3>Vocabulary and Reading</h3><p>Build vocabulary through synonyms, antonyms, one-word substitutions and idioms in context. For comprehension, read the question, locate evidence in the passage and avoid assumptions.</p><p>Revise spelling and commonly confused words regularly.</p>`}
+ ]},
+ gsgk:{title:'General Studies & General Knowledge',subtitle:'Free foundation notes • Basic GS/GK for SSC, Railway and other exams',paid:false,chapters:[
+ {title:'1. Ancient and Medieval History',html:`<h3>History: Ancient and Medieval India</h3><ul><li>Indus Valley Civilization: planned cities, drainage, trade and craft.</li><li>Vedic period: early and later Vedic society and literature.</li><li>Maurya Empire: Chandragupta Maurya; Ashoka promoted Dhamma.</li><li>Gupta period: major developments in literature, mathematics, art and science.</li><li>Delhi Sultanate and Mughal period: major dynasties, administration, architecture and culture.</li></ul><p>Study timelines, rulers, capitals, books and important monuments.</p>`},
+ {title:'2. Modern Indian History',html:`<h3>Modern Indian History</h3><ul><li>European trading companies and expansion of British power.</li><li>Revolt of 1857 and its major centres and leaders.</li><li>Indian National Congress founded in 1885.</li><li>Swadeshi movement, Home Rule movement and Gandhian mass movements.</li><li>Important milestones: 1919, 1930, 1942 and Independence in 1947.</li></ul><p>Revise events in chronological order and connect causes with outcomes.</p>`},
+ {title:'3. Indian Polity and Constitution',html:`<h3>Indian Polity</h3><ul><li>Constitution adopted on 26 November 1949 and came into effect on 26 January 1950.</li><li>India is a sovereign, socialist, secular, democratic republic.</li><li>Fundamental Rights: Part III; Directive Principles: Part IV; Fundamental Duties: Part IVA.</li><li>Parliament consists of the President, Lok Sabha and Rajya Sabha.</li><li>Know the roles of President, Prime Minister, Governor, Chief Minister, Supreme Court and Election Commission.</li></ul><p>Learn important Articles, Schedules, amendments and constitutional bodies.</p>`},
+ {title:'4. Geography of India and World',html:`<h3>Geography Basics</h3><ul><li>Earth's rotation causes day and night; revolution with axial tilt causes seasons.</li><li>India has Himalayan mountains, Northern Plains, Peninsular Plateau, coastal plains, desert and islands.</li><li>Major rivers: Ganga, Brahmaputra, Indus system, Godavari, Krishna, Narmada and Kaveri.</li><li>Climate is strongly influenced by monsoon winds.</li><li>Revise states, capitals, neighbouring countries, crops, soils, minerals and national parks.</li></ul>`},
+ {title:'5. Indian Economy',html:`<h3>Economics Basics</h3><ul><li>GDP measures the value of final goods and services produced within a country during a period.</li><li>Inflation is a sustained rise in the general price level.</li><li>RBI is India's central bank; it conducts monetary policy.</li><li>Fiscal policy concerns government taxation and spending.</li><li>Learn budget, taxation, banking, financial inclusion, unemployment and poverty basics.</li></ul><p>Distinguish repo rate, CRR, SLR, direct and indirect taxes.</p>`},
+ {title:'6. General Science',html:`<h3>General Science</h3><h4>Physics</h4><p>Force changes motion; work = force × displacement; power = work/time. SI units include metre, kilogram, second, newton and joule.</p><h4>Chemistry</h4><p>Elements contain one kind of atom; compounds contain elements chemically combined. Acids have pH below 7 and bases above 7.</p><h4>Biology</h4><p>Cells are the basic units of life. Learn human body systems, nutrition, diseases, vitamins, plants and reproduction.</p>`},
+ {title:'7. Static GK and Important Facts',html:`<h3>Static GK</h3><p>Prepare national symbols, important days, books and authors, awards, sports cups, dances, festivals, UNESCO sites, organisations and their headquarters, firsts in India, important dams and power projects.</p><p>Use a verified, updated reference for changing office-holders and records.</p>`},
+ {title:'8. Current Affairs: How to Prepare',html:`<h3>Current Affairs</h3><p>Current affairs change frequently, so these notes explain a study method rather than claim to be live updates.</p><ul><li>Revise the last 6–12 months before the exam, based on its notice and pattern.</li><li>Cover national and international events, government schemes, economy, science and technology, environment, sports and awards.</li><li>Write event, date/month, organisation/person and why it matters.</li><li>Cross-check important facts with official government or organisation sources.</li></ul><p>Make weekly one-page revision sheets and practise MCQs.</p>`}
+ ]}
+};
+let activeCourse=null,activeLesson=0;
+function renderLesson(index){
+ if(!activeCourse)return;
+ const course=courseLibrary[activeCourse];
+ activeLesson=Math.max(0,Math.min(index,course.chapters.length-1));
+ const locked=course.paid && activeLesson>0;
+ document.querySelectorAll('#courseChapters button').forEach((b,i)=>b.classList.toggle('active',i===activeLesson));
+ if(locked){
+  $('lessonContent').innerHTML=`<h3>🔒 This chapter is part of the paid course</h3><p><b>${course.chapters[activeLesson].title}</b></p><p>Python Programming का पूरा Notes और सभी Chapters ₹500 के Paid Course में शामिल हैं। अभी पहला chapter preview के लिए खुला है।</p><a class="buy-course" style="margin-top:18px" href="https://razorpay.me/@vipinkumarupadhyay?amount=bd6mwPoVV2sRePhB8DGUcw%3D%3D" target="_blank" rel="noopener noreferrer">Buy Python Course — ₹500</a><p class="small-note">Payment link खुलने से भुगतान होता है; course access अभी payment verification के बाद manually enable करना होगा।</p>`;
+ }else{$('lessonContent').innerHTML=course.chapters[activeLesson].html;}
+ $('prevLesson').disabled=activeLesson===0;$('nextLesson').disabled=activeLesson===course.chapters.length-1;
+}
+function openCourse(courseId){
+ const course=courseLibrary[courseId];if(!course)return;
+ activeCourse=courseId;activeLesson=0;$('courseTitle').textContent=course.title;$('courseSubtitle').textContent=course.subtitle;
+ $('courseChapters').innerHTML='';
+ course.chapters.forEach((chapter,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(course.paid&&i>0?'🔒 ':'')+chapter.title;b.addEventListener('click',()=>renderLesson(i));$('courseChapters').appendChild(b)});
+ $('courseAccessNote').textContent=course.paid?'Paid course preview: first chapter only. Full access requires payment verification.':'Free foundation notes. Revise each chapter and practise the examples.';
+ renderLesson(0);$('courseModal').style.display='block';
+}
+document.querySelectorAll('.open-course').forEach(button=>button.addEventListener('click',()=>openCourse(button.dataset.course)));
+$('closeCourse').addEventListener('click',()=>$('courseModal').style.display='none');
+$('prevLesson').addEventListener('click',()=>renderLesson(activeLesson-1));
+$('nextLesson').addEventListener('click',()=>renderLesson(activeLesson+1));
 
 function startTest(test){
  activeTest=test;currentQuestion=0;answers={};secondsLeft=600;
@@ -551,16 +732,22 @@ $('closeTest').addEventListener('click',()=>{clearInterval(timerHandle);$('testM
  if(e.target===$(id)){if(id==='testModal')clearInterval(timerHandle);$(id).style.display='none'}
 }));
 
-// Gemini-powered LearnSetu AI chat. The API key stays in Supabase Edge Function secrets.
-const aiPanel=$('aiPanel'),aiMessages=$('aiMessages'),aiInput=$('aiInput'),aiStatus=$('aiStatus'),aiSend=$('aiSend');
-let aiHistory=[];
-function openAi(){aiPanel.classList.add('open');aiInput.focus()}
-function closeAi(){aiPanel.classList.remove('open')}
+// Gemini-powered LearnSetu AI with browser speech recognition and speech synthesis.
+const aiPanel=$('aiPanel'),aiMessages=$('aiMessages'),aiInput=$('aiInput'),aiStatus=$('aiStatus'),aiSend=$('aiSend'),aiBackdrop=$('aiBackdrop');
+let aiHistory=[],voiceReplies=true,recognition=null,isListening=false;
+function openAi(){aiBackdrop.classList.add('open');aiPanel.classList.add('open');aiInput.focus();document.body.style.overflow='hidden'}
+function closeAi(){aiPanel.classList.remove('open');aiBackdrop.classList.remove('open');document.body.style.overflow='';if(recognition&&isListening)recognition.stop()}
 function addAiMessage(text,who){const bubble=document.createElement('div');bubble.className='ai-bubble '+who;bubble.textContent=text;aiMessages.appendChild(bubble);aiMessages.scrollTop=aiMessages.scrollHeight;return bubble}
-$('aiLaunch').addEventListener('click',openAi);$('openAiFromSection').addEventListener('click',openAi);$('aiClose').addEventListener('click',closeAi);
-$('aiForm').addEventListener('submit',async(e)=>{e.preventDefault();const message=aiInput.value.trim();if(!message)return;addAiMessage(message,'user');aiInput.value='';aiInput.disabled=true;aiSend.disabled=true;aiStatus.textContent='LearnSetu AI is thinking...';const waiting=addAiMessage('Soch raha hoon...','bot');try{const {data,error}=await supabase.functions.invoke('learnsetu-ai',{body:{message,history:aiHistory}});if(error)throw error;if(!data||!data.answer)throw new Error(data?.error||'AI se jawab nahi mila.');waiting.textContent=data.answer;aiHistory.push({role:'user',text:message},{role:'model',text:data.answer});if(aiHistory.length>12)aiHistory=aiHistory.slice(-12);aiStatus.textContent='Reply received. Ask your next question.';}catch(err){waiting.textContent='Maaf kijiye, abhi AI se connection nahi ho paaya. Kripya dobara try karein.\n\nDetails: '+(err?.message||'Unknown error');aiStatus.textContent='Connection issue. Check that learnsetu-ai is deployed and available.';}aiInput.disabled=false;aiSend.disabled=false;aiInput.focus();aiMessages.scrollTop=aiMessages.scrollHeight;});
+function speakAnswer(text){if(!voiceReplies||!('speechSynthesis' in window))return;window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang=/[\u0900-\u097F]/.test(text)?'hi-IN':'en-IN';utterance.rate=1;window.speechSynthesis.speak(utterance)}
+function setupSpeech(){const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SpeechRecognition){$('aiVoiceHint').textContent='Voice input not supported in this browser';$('aiMic').disabled=true;return}recognition=new SpeechRecognition();recognition.lang='hi-IN';recognition.interimResults=true;recognition.continuous=false;recognition.onstart=()=>{isListening=true;$('aiMic').classList.add('listening');$('aiMic').textContent='🔴';$('aiVoiceHint').textContent='Listening... speak now'};recognition.onresult=e=>{let text='';for(let i=e.resultIndex;i<e.results.length;i++)text+=e.results[i][0].transcript;if(text)aiInput.value=text};recognition.onerror=e=>{$('aiVoiceHint').textContent='Mic error: '+e.error+' — check browser permission'};recognition.onend=()=>{isListening=false;$('aiMic').classList.remove('listening');$('aiMic').textContent='🎙️';if(aiInput.value.trim())$('aiVoiceHint').textContent='Voice captured. Press Send.';else $('aiVoiceHint').textContent='Tap mic and speak'};}
+setupSpeech();
+$('aiMic').addEventListener('click',()=>{if(!recognition)return;if(isListening){recognition.stop();return}try{aiInput.value='';recognition.start()}catch(e){$('aiVoiceHint').textContent='Please try the mic again.'}});
+$('aiListenToggle').addEventListener('click',()=>{voiceReplies=!voiceReplies;$('aiListenToggle').textContent=voiceReplies?'🔊 Voice replies: On':'🔇 Voice replies: Off';if(!voiceReplies&&'speechSynthesis'in window)window.speechSynthesis.cancel()});
+$('aiStopVoice').addEventListener('click',()=>{if('speechSynthesis'in window)window.speechSynthesis.cancel()});
+$('aiLaunch').addEventListener('click',openAi);$('openAiFromSection').addEventListener('click',openAi);$('aiClose').addEventListener('click',closeAi);aiBackdrop.addEventListener('click',closeAi);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&aiPanel.classList.contains('open'))closeAi()});
+$('aiForm').addEventListener('submit',async(e)=>{e.preventDefault();const message=aiInput.value.trim();if(!message)return;if(recognition&&isListening)recognition.stop();addAiMessage(message,'user');aiInput.value='';aiInput.disabled=true;aiSend.disabled=true;$('aiMic').disabled=true;aiStatus.textContent='LearnSetu AI is thinking...';const waiting=addAiMessage('Soch raha hoon...','bot');try{const {data,error}=await supabase.functions.invoke('learnsetu-ai',{body:{message,history:aiHistory}});if(error)throw error;if(!data||!data.answer)throw new Error(data?.error||'AI se jawab nahi mila.');waiting.textContent=data.answer;aiHistory.push({role:'user',text:message},{role:'model',text:data.answer});if(aiHistory.length>12)aiHistory=aiHistory.slice(-12);aiStatus.textContent='Reply received. Ask your next question.';speakAnswer(data.answer);}catch(err){waiting.textContent='Maaf kijiye, abhi AI se connection nahi ho paaya. Kripya dobara try karein.\n\nDetails: '+(err?.message||'Unknown error');aiStatus.textContent='Connection issue. Check that learnsetu-ai is deployed and available.';}aiInput.disabled=false;aiSend.disabled=false;$('aiMic').disabled=!recognition;aiInput.focus();aiMessages.scrollTop=aiMessages.scrollHeight;});
 aiInput.addEventListener('keydown',(e)=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('aiForm').requestSubmit()}});
-
 updateAccount();
 </script>
 </body>
