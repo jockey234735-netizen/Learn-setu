@@ -53,113 +53,177 @@ footer{background:#15182a;color:white;padding:28px;text-align:center;line-height
 .result{background:#f0efff;padding:18px;border-radius:12px;margin-top:16px}
 .hidden{display:none!important}
 @media(max-width:720px){header{padding:13px 4%}nav{order:3;width:100%;overflow:auto}nav a{white-space:nowrap;font-size:13px}.hero{padding:55px 5%}section{padding:38px 5%}}
-</style>
+
+/* LearnSetu flexible dashboard layout */
+.site-header{padding:12px 4%;gap:18px}
+.logo{text-decoration:none;white-space:nowrap;letter-spacing:-.7px}
+.logo span{color:#f59e0b}
+.site-header nav{flex:1;justify-content:center;align-items:center;gap:clamp(10px,1.8vw,24px)}
+.site-header nav a{font-size:14px;white-space:nowrap}
+.header-actions{display:flex;gap:7px;align-items:center;white-space:nowrap}
+.menu-toggle{display:none}
+.welcome-strip{padding:35px 6% 28px;background:#fff}
+.welcome-strip>div:first-child{text-align:center;margin-bottom:20px}
+.welcome-strip h2{font-size:26px;margin:5px 0}
+.welcome-strip p{color:var(--muted)}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--purple)}
+.folder-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;max-width:1250px;margin:auto}
+.folder-card{background:#f8f8ff;border:1px solid #e8e7fb;border-radius:14px;padding:16px 10px;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:126px;color:var(--ink);transition:.18s}
+.folder-card:hover,.folder-card.selected{border-color:var(--purple);background:#f0efff;transform:translateY(-2px)}
+.folder-card span{font-size:25px}.folder-card strong{font-size:15px}.folder-card small{font-size:10px;color:var(--muted);text-align:center;line-height:1.35}
+.test-section{padding-top:34px}
+.compact-title{margin-bottom:18px}
+.test-toolbar{display:flex;gap:8px;max-width:680px;margin:0 auto 12px}
+.test-toolbar input{flex:1;min-width:0;padding:13px 15px;border:1px solid #d8dbea;border-radius:10px;font-size:15px}
+.test-toolbar button{min-width:72px}
+.test-section .filters{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:10px 0}
+.test-section .filters button{padding:9px 13px;margin:0}
+.active-folder-note{text-align:center;color:var(--muted);font-size:13px;margin:12px 0 18px}
+.test-card{border:1px solid #eeeef5;display:flex;flex-direction:column;min-height:170px}
+.test-card p{font-size:13px}
+.test-card button{margin-top:auto}
+.test-card .tag{font-size:10px}
+.quicklinks-section{scroll-margin-top:85px}
+@media(max-width:1050px){.folder-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.site-header nav{gap:10px}.site-header nav a{font-size:13px}}
+@media(max-width:720px){
+ .site-header{padding:10px 4%;display:grid;grid-template-columns:1fr auto;gap:9px}
+ .logo{font-size:23px}
+ .menu-toggle{display:inline-block;padding:9px 12px}
+ .site-header nav{display:none;grid-column:1/-1;order:3;width:100%;padding:8px 0 4px;justify-content:flex-start;overflow-x:auto}
+ .site-header nav.open{display:flex}
+ .site-header nav a{background:#f5f4ff;padding:9px 11px;border-radius:8px}
+ .header-actions{grid-column:1/-1;display:flex;justify-content:flex-end}
+ .header-actions button{padding:9px 12px;font-size:12px}
+ .welcome-strip{padding:28px 4% 22px}
+ .welcome-strip h2{font-size:22px}
+ .folder-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .folder-card{min-height:112px;padding:12px 7px}
+ .test-section{padding:30px 4%}
+ .test-toolbar{gap:6px}
+ .test-toolbar input{font-size:14px}
+ .test-section .filters{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:5px}
+ .test-section .filters button{white-space:nowrap}
+}
+@media(min-width:721px) and (max-width:900px){.site-header nav{order:3;grid-column:1/-1}.site-header{display:flex;flex-wrap:wrap}}
+\n</style>
 </head>
 <body>
-<header>
-  <div class="logo">LearnSetu</div>
-  <nav>
-    <a href="#home">Home</a><a href="#courses">Courses</a><a href="#tests">Online Test</a>
-    <a href="#quicklinks">Useful Links</a><a href="#features">Features</a>
-  </nav>
-  <div>
-    <button class="light" id="loginBtn">Log in</button>
-    <button class="primary" id="signupBtn">Join Free</button>
-    <button class="primary" id="accountBtn">My Account</button>
-  </div>
+<header class="site-header">
+  <a class="logo" href="#home" aria-label="LearnSetu Home">LearnSetu<span>.</span></a>
+  <button class="menu-toggle light" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰ Menu</button>
+  <nav id="mainNav">
+    <a href="#home">Home</a><a href="#examFolders">Exam Folders</a><a href="#tests">Mock Tests</a><a href="#courses">Courses</a><a href="#quicklinks">Useful Links</a>
+  </nav>
+  <div class="header-actions">
+    <button class="light" id="loginBtn">Log in</button>
+    <button class="primary" id="signupBtn">Join Free</button>
+    <button class="primary" id="accountBtn">My Account</button>
+  </div>
 </header>
 
 <div class="hero" id="home">
-  <h1>Learn Today. <span>Lead Tomorrow.</span></h1>
-  <p>Learn new skills, prepare for college and competitive exams, and practise with online tests on LearnSetu.</p>
-  <button class="primary" onclick="openAuth('signup')">Start Learning</button>
-  <button class="light" onclick="document.querySelector('#tests').scrollIntoView({behavior:'smooth'})">Explore Mock Tests</button>
+  <h1>Learn Today. <span>Lead Tomorrow.</span></h1>
+  <p>Learn new skills, prepare for college and competitive exams, and practise with online tests on LearnSetu.</p>
+  <button class="primary" onclick="openAuth('signup')">Start Learning</button>
+  <button class="light" onclick="document.querySelector('#tests').scrollIntoView({behavior:'smooth'})">Explore Mock Tests</button>
 </div>
 
-<div class="stats">
-  <div class="stat"><h2>50</h2><p>Practice Test Sets</p></div>
-  <div class="stat"><h2>Anytime</h2><p>Learn at your pace</p></div>
-  <div class="stat"><h2>Online</h2><p>Learn from anywhere</p></div>
-</div>
-
-<section id="courses">
-  <div class="section-title"><h2>Explore Our Courses</h2><p>Choose a course and start learning today.</p></div>
-  <div class="courses">
-    <div class="course"><div class="tag">FREE COURSE</div><h3>Quantitative Aptitude</h3><p>Mathematics for college and competitive exams.</p><div class="price">Free</div><button class="primary enroll">Explore Course</button></div>
-    <div class="course"><div class="tag">POPULAR COURSE</div><h3>Python Programming</h3><p>Learn Python programming from beginner to advanced level.</p><div class="price">₹499</div><button class="primary enroll">Explore Course</button></div>
-    <div class="course"><div class="tag">FREE COURSE</div><h3>Computer Science</h3><p>Programming, DBMS, operating systems and networking basics.</p><div class="price">Free</div><button class="primary enroll">Explore Course</button></div>
-  </div>
+<section class="welcome-strip" id="examFolders">
+  <div><span class="eyebrow">YOUR STUDY SPACE</span><h2>What do you want to prepare for?</h2><p>Choose a folder. Your subjects and practice tests are organised inside.</p></div>
+  <div class="folder-grid" id="folderGrid">
+    <button class="folder-card" data-folder="SSC"><span>📝</span><strong>SSC</strong><small>CHSL · CGL · MTS · GD · CPO</small></button>
+    <button class="folder-card" data-folder="Railway"><span>🚆</span><strong>Railway</strong><small>RRB Group D · NTPC · ALP</small></button>
+    <button class="folder-card" data-folder="B.Tech"><span>💻</span><strong>B.Tech</strong><small>CSE · IT · ECE · Civil · Mechanical</small></button>
+    <button class="folder-card" data-folder="College"><span>🎓</span><strong>College</strong><small>MBA · MCA · BBA · B.Com · Diploma</small></button>
+    <button class="folder-card" data-folder="Polytechnic"><span>🛠️</span><strong>Polytechnic</strong><small>All diploma branches</small></button>
+    <button class="folder-card" data-folder="Subject"><span>📚</span><strong>Subjects</strong><small>Maths · English · GS · Reasoning</small></button>
+  </div>
 </section>
 
-<section id="tests">
-  <div class="section-title"><h2>Online Test & Mock Test Portal</h2><p>Choose an exam category, open a test and check your score instantly.</p></div>
-  <div class="search-row"><input id="testSearch" type="search" placeholder="Search test: SSC, Maths, B.Tech, Polytechnic..."></div>
-  <div class="filters" id="testFilters">
-    <button class="primary filter" data-filter="all">All Tests</button>
-    <button class="light filter" data-filter="SSC">SSC</button>
-    <button class="light filter" data-filter="B.Tech">B.Tech</button>
-    <button class="light filter" data-filter="Polytechnic">Polytechnic</button>
-    <button class="light filter" data-filter="Subject">Subjects</button>
-  </div>
-  <div class="test-grid" id="testGrid"></div>
-  <p class="small-note" style="text-align:center;margin-top:18px">These are starter practice tests with sample questions, not verified official previous-year papers. Review and expand the question bank before advertising a test as an official PYQ paper.</p>
+<section id="courses">
+  <div class="section-title"><h2>Explore Our Courses</h2><p>Choose a course and start learning today.</p></div>
+  <div class="courses">
+    <div class="course"><div class="tag">FREE COURSE</div><h3>Quantitative Aptitude</h3><p>Mathematics for college and competitive exams.</p><div class="price">Free</div><button class="primary enroll">Explore Course</button></div>
+    <div class="course"><div class="tag">POPULAR COURSE</div><h3>Python Programming</h3><p>Learn Python programming from beginner to advanced level.</p><div class="price">₹499</div><button class="primary enroll">Explore Course</button></div>
+    <div class="course"><div class="tag">FREE COURSE</div><h3>Computer Science</h3><p>Programming, DBMS, operating systems and networking basics.</p><div class="price">Free</div><button class="primary enroll">Explore Course</button></div>
+  </div>
+</section>
+
+<section id="tests" class="test-section">
+  <div class="section-title compact-title"><span class="eyebrow">PRACTICE ZONE</span><h2>Find your test quickly</h2><p>Open a folder or search by exam, course, branch or subject.</p></div>
+  <div class="test-toolbar">
+    <input id="testSearch" type="search" placeholder="Search e.g. SSC CHSL, MBA, CSE, Maths..." aria-label="Search tests">
+    <button class="light" id="clearSearch">Clear</button>
+  </div>
+  <div class="filters" id="testFilters">
+    <button class="primary filter" data-filter="all">All</button>
+    <button class="light filter" data-filter="SSC">SSC</button>
+    <button class="light filter" data-filter="Railway">Railway</button>
+    <button class="light filter" data-filter="B.Tech">B.Tech</button>
+    <button class="light filter" data-filter="College">College</button>
+    <button class="light filter" data-filter="Polytechnic">Polytechnic</button>
+    <button class="light filter" data-filter="Subject">Subjects</button>
+  </div>
+  <div class="active-folder-note" id="activeFolderNote">Showing all available practice sets</div>
+  <div class="test-grid" id="testGrid"></div>
+  <p class="small-note" style="text-align:center;margin-top:18px">Practice sets currently use starter/sample questions. They are not verified official previous-year papers. Official PYQ labels should only be used after each paper is checked against a reliable source.</p>
 </section>
 
 <section id="quicklinks">
-  <div class="section-title"><h2>Useful Education & AI Websites</h2><p>Open these services in a new tab.</p></div>
-  <div class="quick-grid">
-    <div class="quick-card"><div class="quick-icon">📢</div><div><h3>Sarkari Result</h3><p>Government jobs, admit cards and results.</p><a href="https://www.sarkariresult.com/" target="_blank" rel="noopener">Visit Sarkari Result ↗</a></div></div>
-    <div class="quick-card"><div class="quick-icon">🔎</div><div><h3>Google</h3><p>Search for information and study resources.</p><a href="https://www.google.com/" target="_blank" rel="noopener">Visit Google ↗</a></div></div>
-    <div class="quick-card"><div class="quick-icon">🤖</div><div><h3>ChatGPT</h3><p>AI assistant for learning and explanations.</p><a href="https://chatgpt.com/" target="_blank" rel="noopener">Visit ChatGPT ↗</a></div></div>
-    <div class="quick-card"><div class="quick-icon">✨</div><div><h3>Google Gemini</h3><p>Google's AI assistant.</p><a href="https://gemini.google.com/" target="_blank" rel="noopener">Visit Gemini ↗</a></div></div>
-  </div>
+  <div class="section-title"><h2>Useful Education & AI Websites</h2><p>Open these services in a new tab.</p></div>
+  <div class="quick-grid">
+    <div class="quick-card"><div class="quick-icon">📢</div><div><h3>Sarkari Result</h3><p>Government jobs, admit cards and results.</p><a href="https://www.sarkariresult.com/" target="_blank" rel="noopener">Visit Sarkari Result ↗</a></div></div>
+    <div class="quick-card"><div class="quick-icon">🔎</div><div><h3>Google</h3><p>Search for information and study resources.</p><a href="https://www.google.com/" target="_blank" rel="noopener">Visit Google ↗</a></div></div>
+    <div class="quick-card"><div class="quick-icon">🤖</div><div><h3>ChatGPT</h3><p>AI assistant for learning and explanations.</p><a href="https://chatgpt.com/" target="_blank" rel="noopener">Visit ChatGPT ↗</a></div></div>
+    <div class="quick-card"><div class="quick-icon">✨</div><div><h3>Google Gemini</h3><p>Google's AI assistant.</p><a href="https://gemini.google.com/" target="_blank" rel="noopener">Visit Gemini ↗</a></div></div>
+  </div>
 </section>
 
 <section id="features">
-  <div class="section-title"><h2>Why LearnSetu?</h2><p>A simple platform for your learning journey.</p></div>
-  <div class="features">
-    <div class="feature"><h3>📚 Quality Learning</h3><p>Learn important concepts with structured courses.</p></div>
-    <div class="feature"><h3>🎯 Exam Preparation</h3><p>Prepare for school, college and competitive exams.</p></div>
-    <div class="feature"><h3>💻 Learn Online</h3><p>Access your learning platform from your device.</p></div>
-    <div class="feature"><h3>📊 Instant Results</h3><p>See your score, percentage and answer review after a test.</p></div>
-  </div>
+  <div class="section-title"><h2>Why LearnSetu?</h2><p>A simple platform for your learning journey.</p></div>
+  <div class="features">
+    <div class="feature"><h3>📚 Quality Learning</h3><p>Learn important concepts with structured courses.</p></div>
+    <div class="feature"><h3>🎯 Exam Preparation</h3><p>Prepare for school, college and competitive exams.</p></div>
+    <div class="feature"><h3>💻 Learn Online</h3><p>Access your learning platform from your device.</p></div>
+    <div class="feature"><h3>📊 Instant Results</h3><p>See your score, percentage and answer review after a test.</p></div>
+  </div>
 </section>
 
 <section><div class="cta"><h2>Start Your Learning Journey</h2><p>Create your free account with LearnSetu.</p><button class="light" onclick="openAuth('signup')">Create Free Account</button></div></section>
 
 <footer>
-  <h2>LearnSetu</h2><p>Learn, Grow, Succeed.</p>
-  <p>Website Owner: Vipin Kumar Upadhyay</p>
-  <p>WhatsApp: <a style="color:white" href="https://wa.me/919140457180">9140457180</a> | <a style="color:white" href="https://wa.me/919236149221">9236149221</a></p>
-  <p>© 2026 LearnSetu. All rights reserved.</p>
+  <h2>LearnSetu</h2><p>Learn, Grow, Succeed.</p>
+  <p>Website Owner: Vipin Kumar Upadhyay</p>
+  <p>WhatsApp: <a style="color:white" href="https://wa.me/919140457180">9140457180</a> | <a style="color:white" href="https://wa.me/919236149221">9236149221</a></p>
+  <p>© 2026 LearnSetu. All rights reserved.</p>
 </footer>
 
 <div class="modal" id="authModal"><div class="modal-box">
-  <button class="close" id="closeModal">✕</button><h2 id="modalTitle">Create Account</h2><p id="modalDescription">Join LearnSetu and start learning.</p>
-  <div class="auth-tabs"><button type="button" id="emailTab" class="active">Email</button><button type="button" id="phoneTab">Mobile OTP</button></div>
-  <div class="auth-fields active" id="emailFields">
-    <input id="fullName" type="text" placeholder="Full Name"><input id="email" type="email" placeholder="Email Address"><input id="password" type="password" placeholder="Password">
-    <button class="primary" id="emailSubmit">Create Account</button>
-  </div>
-  <div class="auth-fields" id="phoneFields">
-    <input id="phoneName" type="text" placeholder="Full Name (for new account)"><input id="phone" type="tel" placeholder="Mobile Number (+91XXXXXXXXXX)" autocomplete="tel">
-    <button class="primary" id="sendOtpBtn">Send OTP</button>
-    <div id="otpArea" style="display:none"><input id="otp" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP"><button class="primary" id="verifyOtpBtn">Verify OTP & Login</button><button class="light" id="resendOtpBtn">Resend OTP</button></div>
-    <p class="small-note">Enter mobile number with country code, e.g. +919876543210. SMS provider must be configured in Supabase.</p>
-  </div>
-  <button class="light" id="switchAuth">Already have an account? Log in</button><p class="message" id="authMessage"></p>
+  <button class="close" id="closeModal">✕</button><h2 id="modalTitle">Create Account</h2><p id="modalDescription">Join LearnSetu and start learning.</p>
+  <div class="auth-tabs"><button type="button" id="emailTab" class="active">Email</button><button type="button" id="phoneTab">Mobile OTP</button></div>
+  <div class="auth-fields active" id="emailFields">
+    <input id="fullName" type="text" placeholder="Full Name"><input id="email" type="email" placeholder="Email Address"><input id="password" type="password" placeholder="Password">
+    <button class="primary" id="emailSubmit">Create Account</button>
+  </div>
+  <div class="auth-fields" id="phoneFields">
+    <input id="phoneName" type="text" placeholder="Full Name (for new account)"><input id="phone" type="tel" placeholder="Mobile Number (+91XXXXXXXXXX)" autocomplete="tel">
+    <button class="primary" id="sendOtpBtn">Send OTP</button>
+    <div id="otpArea" style="display:none"><input id="otp" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP"><button class="primary" id="verifyOtpBtn">Verify OTP & Login</button><button class="light" id="resendOtpBtn">Resend OTP</button></div>
+    <p class="small-note">Enter mobile number with country code, e.g. +919876543210. SMS provider must be configured in Supabase.</p>
+  </div>
+  <button class="light" id="switchAuth">Already have an account? Log in</button><p class="message" id="authMessage"></p>
 </div></div>
 
 <div class="modal" id="accountModal"><div class="modal-box">
-  <button class="close" id="closeAccount">✕</button><h2>My Account</h2><p id="userEmail"></p><p class="message">Welcome to LearnSetu!</p><button class="primary" id="logoutBtn">Log Out</button>
+  <button class="close" id="closeAccount">✕</button><h2>My Account</h2><p id="userEmail"></p><p class="message">Welcome to LearnSetu!</p><button class="primary" id="logoutBtn">Log Out</button>
 </div></div>
 
 <div class="modal" id="testModal"><div class="modal-box">
-  <button class="close" id="closeTest">✕</button><h2 id="quizTitle">Practice Test</h2>
-  <div class="quiz-top"><strong id="questionCounter">Question 1</strong><strong>Time: <span id="timer">10:00</span></strong></div>
-  <div id="quizArea"><div class="question" id="questionText"></div><div id="options"></div>
-    <div class="quiz-actions"><button class="light" id="prevQuestion">Previous</button><button class="primary" id="nextQuestion">Next</button><button class="primary hidden" id="submitTest">Submit Test</button></div>
-  </div><div id="quizResult" class="result hidden"></div>
+  <button class="close" id="closeTest">✕</button><h2 id="quizTitle">Practice Test</h2>
+  <div class="quiz-top"><strong id="questionCounter">Question 1</strong><strong>Time: <span id="timer">10:00</span></strong></div>
+  <div id="quizArea"><div class="question" id="questionText"></div><div id="options"></div>
+    <div class="quiz-actions"><button class="light" id="prevQuestion">Previous</button><button class="primary" id="nextQuestion">Next</button><button class="primary hidden" id="submitTest">Submit Test</button></div>
+  </div><div id="quizResult" class="result hidden"></div>
 </div></div>
 
 <script type="module">
@@ -168,113 +232,137 @@ const $ = id => document.getElementById(id);
 let mode='signup',pendingPhone='',activeTest=null,currentQuestion=0,answers={},timerHandle=null,secondsLeft=600;
 const banks={
  SSC:[
-  ['25% of 240 is:',['40','50','60','80'],2,'25% of 240 = 60.'],
-  ['If CP is ₹500 and SP is ₹600, profit percentage is:',['10%','15%','20%','25%'],2,'Profit is 100; 100/500 × 100 = 20%.'],
-  ['Average of 10, 20 and 30 is:',['15','20','25','30'],1,'(10 + 20 + 30)/3 = 20.'],
-  ['Choose the correctly spelt word:',['Enviroment','Environment','Envirnoment','Environmant'],1,'Environment is the correct spelling.'],
-  ['Synonym of “Rapid” is:',['Slow','Quick','Weak','Late'],1,'Rapid means quick or fast.'],
-  ['The Constitution of India came into effect on:',['15 Aug 1947','26 Jan 1950','26 Nov 1949','2 Oct 1950'],1,'It came into effect on 26 January 1950.'],
-  ['Which is the largest planet in our solar system?',['Earth','Mars','Jupiter','Venus'],2,'Jupiter is the largest planet.'],
-  ['Find the next number: 2, 4, 8, 16, __',['18','24','30','32'],3,'Each term is multiplied by 2.'],
-  ['A train covers 120 km in 2 hours. Its speed is:',['40 km/h','50 km/h','60 km/h','70 km/h'],2,'Speed = distance/time = 60 km/h.'],
-  ['Antonym of “Ancient” is:',['Old','Modern','Historic','Past'],1,'Modern is the opposite of ancient.']
+  ['25% of 240 is:',['40','50','60','80'],2,'25% of 240 = 60.'],
+  ['If CP is ₹500 and SP is ₹600, profit percentage is:',['10%','15%','20%','25%'],2,'Profit is 100; 100/500 × 100 = 20%.'],
+  ['Average of 10, 20 and 30 is:',['15','20','25','30'],1,'(10 + 20 + 30)/3 = 20.'],
+  ['Choose the correctly spelt word:',['Enviroment','Environment','Envirnoment','Environmant'],1,'Environment is the correct spelling.'],
+  ['Synonym of “Rapid” is:',['Slow','Quick','Weak','Late'],1,'Rapid means quick or fast.'],
+  ['The Constitution of India came into effect on:',['15 Aug 1947','26 Jan 1950','26 Nov 1949','2 Oct 1950'],1,'It came into effect on 26 January 1950.'],
+  ['Which is the largest planet in our solar system?',['Earth','Mars','Jupiter','Venus'],2,'Jupiter is the largest planet.'],
+  ['Find the next number: 2, 4, 8, 16, __',['18','24','30','32'],3,'Each term is multiplied by 2.'],
+  ['A train covers 120 km in 2 hours. Its speed is:',['40 km/h','50 km/h','60 km/h','70 km/h'],2,'Speed = distance/time = 60 km/h.'],
+  ['Antonym of “Ancient” is:',['Old','Modern','Historic','Past'],1,'Modern is the opposite of ancient.']
  ],
  'B.Tech':[
-  ['Which data structure follows FIFO?',['Stack','Queue','Tree','Graph'],1,'Queue follows First In, First Out.'],
-  ['Which language is primarily used for styling web pages?',['HTML','CSS','SQL','C'],1,'CSS styles the presentation of web pages.'],
-  ['What does CPU stand for?',['Central Processing Unit','Computer Personal Unit','Central Program Utility','Control Processing User'],0,'CPU stands for Central Processing Unit.'],
-  ['Which is a valid SQL command to retrieve data?',['GET','OPEN','SELECT','FETCH ALL'],2,'SELECT retrieves rows from a database.'],
-  ['Binary representation of decimal 2 is:',['01','10','11','100'],1,'Decimal 2 is binary 10.'],
-  ['Which memory is volatile?',['ROM','Hard disk','RAM','DVD'],2,'RAM generally loses its contents when power is off.'],
-  ['Time complexity of binary search on a sorted array is:',['O(n)','O(log n)','O(n²)','O(1) always'],1,'Binary search halves the search interval each step.'],
-  ['Which protocol is used for secure web browsing?',['FTP','HTTP','HTTPS','SMTP'],2,'HTTPS secures HTTP using encryption.'],
-  ['In OOP, bundling data and methods is called:',['Inheritance','Encapsulation','Polymorphism','Compilation'],1,'Encapsulation combines data and related methods.'],
-  ['Which gate gives output 1 only when both inputs are 1?',['OR','NOT','XOR','AND'],3,'An AND gate outputs 1 only if both inputs are 1.']
+  ['Which data structure follows FIFO?',['Stack','Queue','Tree','Graph'],1,'Queue follows First In, First Out.'],
+  ['Which language is primarily used for styling web pages?',['HTML','CSS','SQL','C'],1,'CSS styles the presentation of web pages.'],
+  ['What does CPU stand for?',['Central Processing Unit','Computer Personal Unit','Central Program Utility','Control Processing User'],0,'CPU stands for Central Processing Unit.'],
+  ['Which is a valid SQL command to retrieve data?',['GET','OPEN','SELECT','FETCH ALL'],2,'SELECT retrieves rows from a database.'],
+  ['Binary representation of decimal 2 is:',['01','10','11','100'],1,'Decimal 2 is binary 10.'],
+  ['Which memory is volatile?',['ROM','Hard disk','RAM','DVD'],2,'RAM generally loses its contents when power is off.'],
+  ['Time complexity of binary search on a sorted array is:',['O(n)','O(log n)','O(n²)','O(1) always'],1,'Binary search halves the search interval each step.'],
+  ['Which protocol is used for secure web browsing?',['FTP','HTTP','HTTPS','SMTP'],2,'HTTPS secures HTTP using encryption.'],
+  ['In OOP, bundling data and methods is called:',['Inheritance','Encapsulation','Polymorphism','Compilation'],1,'Encapsulation combines data and related methods.'],
+  ['Which gate gives output 1 only when both inputs are 1?',['OR','NOT','XOR','AND'],3,'An AND gate outputs 1 only if both inputs are 1.']
  ],
  Polytechnic:[
-  ['The SI unit of electric current is:',['Volt','Ampere','Ohm','Watt'],1,'Electric current is measured in amperes.'],
-  ['The SI unit of force is:',['Joule','Pascal','Newton','Watt'],2,'Force is measured in newtons.'],
-  ['Ohm’s law is:',['V=IR','P=VI','F=ma','E=mc²'],0,'Ohm’s law states V = I × R.'],
-  ['A vernier caliper is used to measure:',['Temperature','Small lengths/diameters','Current','Pressure'],1,'It measures dimensions precisely.'],
-  ['The unit of power is:',['Joule','Watt','Newton','Ampere'],1,'Power is measured in watts.'],
-  ['Which material is a good electrical conductor?',['Rubber','Glass','Copper','Wood'],2,'Copper is a good conductor.'],
-  ['The full form of AC is:',['Active Current','Alternating Current','Applied Charge','Automatic Circuit'],1,'AC means Alternating Current.'],
-  ['Which device converts electrical energy into mechanical energy?',['Generator','Motor','Transformer','Rectifier'],1,'An electric motor converts electrical energy into mechanical energy.'],
-  ['The SI unit of pressure is:',['Pascal','Watt','Tesla','Coulomb'],0,'Pressure is measured in pascals.'],
-  ['Which instrument measures temperature?',['Barometer','Ammeter','Thermometer','Voltmeter'],2,'A thermometer measures temperature.']
+  ['The SI unit of electric current is:',['Volt','Ampere','Ohm','Watt'],1,'Electric current is measured in amperes.'],
+  ['The SI unit of force is:',['Joule','Pascal','Newton','Watt'],2,'Force is measured in newtons.'],
+  ['Ohm’s law is:',['V=IR','P=VI','F=ma','E=mc²'],0,'Ohm’s law states V = I × R.'],
+  ['A vernier caliper is used to measure:',['Temperature','Small lengths/diameters','Current','Pressure'],1,'It measures dimensions precisely.'],
+  ['The unit of power is:',['Joule','Watt','Newton','Ampere'],1,'Power is measured in watts.'],
+  ['Which material is a good electrical conductor?',['Rubber','Glass','Copper','Wood'],2,'Copper is a good conductor.'],
+  ['The full form of AC is:',['Active Current','Alternating Current','Applied Charge','Automatic Circuit'],1,'AC means Alternating Current.'],
+  ['Which device converts electrical energy into mechanical energy?',['Generator','Motor','Transformer','Rectifier'],1,'An electric motor converts electrical energy into mechanical energy.'],
+  ['The SI unit of pressure is:',['Pascal','Watt','Tesla','Coulomb'],0,'Pressure is measured in pascals.'],
+  ['Which instrument measures temperature?',['Barometer','Ammeter','Thermometer','Voltmeter'],2,'A thermometer measures temperature.']
  ],
  Maths:[
-  ['15% of 200 equals:',['15','20','30','40'],2,'0.15 × 200 = 30.'],
-  ['The value of 12 × 8 is:',['86','96','108',' દ'],1,'12 × 8 = 96.'],
-  ['The square of 13 is:',['139','159','169','179'],2,'13 × 13 = 169.'],
-  ['If x + 7 = 15, x equals:',['6','7','8','9'],2,'x = 15 − 7 = 8.'],
-  ['LCM of 4 and 6 is:',['8','10','12','24'],2,'12 is the smallest common multiple.'],
-  ['A 100 m long train crosses a pole in 5 seconds. Speed is:',['10 m/s','15 m/s','20 m/s','25 m/s'],2,'Speed = 100/5 = 20 m/s.'],
-  ['Simplify 3/4 + 1/4:',['1/2','1','3/8','2'],1,'3/4 + 1/4 = 1.'],
-  ['Perimeter of a square of side 5 cm:',['10 cm','15 cm','20 cm','25 cm'],2,'Perimeter = 4 × 5 = 20 cm.'],
-  ['If the ratio is 2:3 and total is 25, first part is:',['5','10','15','20'],1,'2/5 × 25 = 10.'],
-  ['The average of 4, 6, 8 is:',['5','6','7','8'],1,'(4+6+8)/3 = 6.']
+  ['15% of 200 equals:',['15','20','30','40'],2,'0.15 × 200 = 30.'],
+  ['The value of 12 × 8 is:',['86','96','108',' દ'],1,'12 × 8 = 96.'],
+  ['The square of 13 is:',['139','159','169','179'],2,'13 × 13 = 169.'],
+  ['If x + 7 = 15, x equals:',['6','7','8','9'],2,'x = 15 − 7 = 8.'],
+  ['LCM of 4 and 6 is:',['8','10','12','24'],2,'12 is the smallest common multiple.'],
+  ['A 100 m long train crosses a pole in 5 seconds. Speed is:',['10 m/s','15 m/s','20 m/s','25 m/s'],2,'Speed = 100/5 = 20 m/s.'],
+  ['Simplify 3/4 + 1/4:',['1/2','1','3/8','2'],1,'3/4 + 1/4 = 1.'],
+  ['Perimeter of a square of side 5 cm:',['10 cm','15 cm','20 cm','25 cm'],2,'Perimeter = 4 × 5 = 20 cm.'],
+  ['If the ratio is 2:3 and total is 25, first part is:',['5','10','15','20'],1,'2/5 × 25 = 10.'],
+  ['The average of 4, 6, 8 is:',['5','6','7','8'],1,'(4+6+8)/3 = 6.']
  ],
  English:[
-  ['Choose the correct article: “___ apple a day”',['A','An','The','No article'],1,'Use “an” before a vowel sound.'],
-  ['Plural of “child” is:',['Childs','Childes','Children','Childrens'],2,'The plural is children.'],
-  ['Past tense of “go” is:',['Goed','Gone','Went','Going'],2,'The simple past tense is went.'],
-  ['Synonym of “Begin” is:',['End','Start','Close','Stop'],1,'Begin means start.'],
-  ['Antonym of “Expand” is:',['Increase','Extend','Contract','Enlarge'],2,'Contract means become smaller.'],
-  ['Choose the correct sentence:',['She go to school.','She goes to school.','She going school.','She gone school.'],1,'With she/he/it, use “goes” in the simple present.'],
-  ['A person who writes poems is a:',['Painter','Poet','Pilot','Tailor'],1,'A poet writes poems.'],
-  ['Identify the adjective: “It is a beautiful flower.”',['It','is','beautiful','flower'],2,'Beautiful describes the noun flower.'],
-  ['Meaning of “Honest” is:',['Truthful','Lazy','Angry','Careless'],0,'Honest means truthful.'],
-  ['Choose the correctly spelt word:',['Seperate','Separate','Seprate','Separete'],1,'Separate is the correct spelling.']
+  ['Choose the correct article: “___ apple a day”',['A','An','The','No article'],1,'Use “an” before a vowel sound.'],
+  ['Plural of “child” is:',['Childs','Childes','Children','Childrens'],2,'The plural is children.'],
+  ['Past tense of “go” is:',['Goed','Gone','Went','Going'],2,'The simple past tense is went.'],
+  ['Synonym of “Begin” is:',['End','Start','Close','Stop'],1,'Begin means start.'],
+  ['Antonym of “Expand” is:',['Increase','Extend','Contract','Enlarge'],2,'Contract means become smaller.'],
+  ['Choose the correct sentence:',['She go to school.','She goes to school.','She going school.','She gone school.'],1,'With she/he/it, use “goes” in the simple present.'],
+  ['A person who writes poems is a:',['Painter','Poet','Pilot','Tailor'],1,'A poet writes poems.'],
+  ['Identify the adjective: “It is a beautiful flower.”',['It','is','beautiful','flower'],2,'Beautiful describes the noun flower.'],
+  ['Meaning of “Honest” is:',['Truthful','Lazy','Angry','Careless'],0,'Honest means truthful.'],
+  ['Choose the correctly spelt word:',['Seperate','Separate','Seprate','Separete'],1,'Separate is the correct spelling.']
  ],
  GS:[
-  ['Who is known as the Father of the Indian Constitution?',['Mahatma Gandhi','B. R. Ambedkar','Jawaharlal Nehru','Sardar Patel'],1,'Dr. B. R. Ambedkar chaired the Drafting Committee.'],
-  ['The capital of Rajasthan is:',['Jodhpur','Udaipur','Jaipur','Kota'],2,'Jaipur is the capital of Rajasthan.'],
-  ['Which gas do plants absorb during photosynthesis?',['Oxygen','Nitrogen','Carbon dioxide','Hydrogen'],2,'Plants absorb carbon dioxide.'],
-  ['The largest ocean is:',['Atlantic','Indian','Arctic','Pacific'],3,'The Pacific Ocean is the largest.'],
-  ['Who was the first President of India?',['Rajendra Prasad','S. Radhakrishnan','Zakir Husain','V. V. Giri'],0,'Dr. Rajendra Prasad was the first President.'],
-  ['Which planet is called the Red Planet?',['Venus','Mars','Saturn','Mercury'],1,'Mars appears reddish due to iron oxide.'],
-  ['The currency of Japan is:',['Yuan','Won','Yen','Ringgit'],2,'Japan uses the yen.'],
-  ['Where is the Gateway of India located?',['Delhi','Mumbai','Kolkata','Chennai'],1,'The Gateway of India is in Mumbai.'],
-  ['Which is the national animal of India?',['Lion','Elephant','Bengal tiger','Leopard'],2,'The Bengal tiger is India’s national animal.'],
-  ['How many days are there in a leap year?',['364','365','366','367'],2,'A leap year has 366 days.']
+  ['Who is known as the Father of the Indian Constitution?',['Mahatma Gandhi','B. R. Ambedkar','Jawaharlal Nehru','Sardar Patel'],1,'Dr. B. R. Ambedkar chaired the Drafting Committee.'],
+  ['The capital of Rajasthan is:',['Jodhpur','Udaipur','Jaipur','Kota'],2,'Jaipur is the capital of Rajasthan.'],
+  ['Which gas do plants absorb during photosynthesis?',['Oxygen','Nitrogen','Carbon dioxide','Hydrogen'],2,'Plants absorb carbon dioxide.'],
+  ['The largest ocean is:',['Atlantic','Indian','Arctic','Pacific'],3,'The Pacific Ocean is the largest.'],
+  ['Who was the first President of India?',['Rajendra Prasad','S. Radhakrishnan','Zakir Husain','V. V. Giri'],0,'Dr. Rajendra Prasad was the first President.'],
+  ['Which planet is called the Red Planet?',['Venus','Mars','Saturn','Mercury'],1,'Mars appears reddish due to iron oxide.'],
+  ['The currency of Japan is:',['Yuan','Won','Yen','Ringgit'],2,'Japan uses the yen.'],
+  ['Where is the Gateway of India located?',['Delhi','Mumbai','Kolkata','Chennai'],1,'The Gateway of India is in Mumbai.'],
+  ['Which is the national animal of India?',['Lion','Elephant','Bengal tiger','Leopard'],2,'The Bengal tiger is India’s national animal.'],
+  ['How many days are there in a leap year?',['364','365','366','367'],2,'A leap year has 366 days.']
  ],
  Reasoning:[
-  ['Find the next number: 3, 6, 9, 12, __',['13','14','15','18'],2,'Add 3 each time.'],
-  ['Which is different?',['Apple','Mango','Carrot','Banana'],2,'Carrot is a vegetable; the others are fruits.'],
-  ['If CAT is coded as DBU, DOG is coded as:',['EPH','CNG','EOG','FPH'],0,'Each letter moves one step forward.'],
-  ['A is taller than B; B is taller than C. Who is shortest?',['A','B','C','Cannot say'],2,'C is shorter than both A and B.'],
-  ['Find the missing number: 5, 10, 20, 40, __',['45','60','70','80'],3,'Each number is doubled.'],
-  ['Which direction is opposite to North-East.'],
-  ['Book is to Read as Food is to:',['Cook','Eat','Buy','Serve'],1,'Food is eaten.'],
-  ['How many sides does a hexagon have?',['5','6','7','8'],1,'A hexagon has six sides.'],
-  ['If today is Monday, the day after 3 days is:',['Tuesday','Wednesday','Thursday','Friday'],2,'Three days after Monday is Thursday.'],
-  ['Choose the odd number:',['2','4','7','8'],2,'7 is odd; the others are even.']
+  ['Find the next number: 3, 6, 9, 12, __',['13','14','15','18'],2,'Add 3 each time.'],
+  ['Which is different?',['Apple','Mango','Carrot','Banana'],2,'Carrot is a vegetable; the others are fruits.'],
+  ['If CAT is coded as DBU, DOG is coded as:',['EPH','CNG','EOG','FPH'],0,'Each letter moves one step forward.'],
+  ['A is taller than B; B is taller than C. Who is shortest?',['A','B','C','Cannot say'],2,'C is shorter than both A and B.'],
+  ['Find the missing number: 5, 10, 20, 40, __',['45','60','70','80'],3,'Each number is doubled.'],
+  ['Which direction is opposite to North-East?',['South-East','North-West','South-West','West'],2,'South-West is opposite North-East.'],
+  ['Book is to Read as Food is to:',['Cook','Eat','Buy','Serve'],1,'Food is eaten.'],
+  ['How many sides does a hexagon have?',['5','6','7','8'],1,'A hexagon has six sides.'],
+  ['If today is Monday, the day after 3 days is:',['Tuesday','Wednesday','Thursday','Friday'],2,'Three days after Monday is Thursday.'],
+  ['Choose the odd number:',['2','4','7','8'],2,'7 is odd; the others are even.']
  ],
  Computer:[
-  ['What does URL stand for?',['Uniform Resource Locator','Universal Record Link','User Route List','Unified Resource Line'],0,'URL means Uniform Resource Locator.'],
-  ['Which of these is an operating system?',['Python','Linux','HTML','Oracle'],1,'Linux is an operating system.'],
-  ['Which key is commonly used to refresh a webpage?',['F1','F2','F5','F12'],2,'F5 commonly refreshes a webpage.'],
-  ['1 byte equals:',['4 bits','8 bits','16 bits','32 bits'],1,'One byte contains 8 bits.'],
-  ['Which is an input device?',['Monitor','Printer','Keyboard','Speaker'],2,'A keyboard is an input device.'],
-  ['What does WWW stand for?',['World Wide Web','Wide World Web','Web World Window','World Web Wire'],0,'WWW means World Wide Web.'],
-  ['Which one is a database language?',['SQL','CSS','JPEG','HTTP'],0,'SQL is used to manage relational databases.'],
-  ['Which storage is generally non-volatile?',['RAM','Cache','SSD','Register'],2,'SSD retains data without power.'],
-  ['Which symbol commonly begins a formula in a spreadsheet?',['#','=', '@','&'],1,'Spreadsheet formulas commonly start with =.'],
-  ['Which is a web browser?',['Linux','Chrome','MySQL','Python'],1,'Chrome is a web browser.']
+  ['What does URL stand for?',['Uniform Resource Locator','Universal Record Link','User Route List','Unified Resource Line'],0,'URL means Uniform Resource Locator.'],
+  ['Which of these is an operating system?',['Python','Linux','HTML','Oracle'],1,'Linux is an operating system.'],
+  ['Which key is commonly used to refresh a webpage?',['F1','F2','F5','F12'],2,'F5 commonly refreshes a webpage.'],
+  ['1 byte equals:',['4 bits','8 bits','16 bits','32 bits'],1,'One byte contains 8 bits.'],
+  ['Which is an input device?',['Monitor','Printer','Keyboard','Speaker'],2,'A keyboard is an input device.'],
+  ['What does WWW stand for?',['World Wide Web','Wide World Web','Web World Window','World Web Wire'],0,'WWW means World Wide Web.'],
+  ['Which one is a database language?',['SQL','CSS','JPEG','HTTP'],0,'SQL is used to manage relational databases.'],
+  ['Which storage is generally non-volatile?',['RAM','Cache','SSD','Register'],2,'SSD retains data without power.'],
+  ['Which symbol commonly begins a formula in a spreadsheet?',['#','=', '@','&'],1,'Spreadsheet formulas commonly start with =.'],
+  ['Which is a web browser?',['Linux','Chrome','MySQL','Python'],1,'Chrome is a web browser.']
  ]
 };
+banks.Railway=[
+ ['RRB exams commonly test which of these areas?',['Only drawing','Maths, reasoning and general awareness','Only literature','Only coding'],1,'Railway recruitment exams commonly include maths, reasoning and general awareness.'],
+ ['A train travels 180 km in 3 hours. Its average speed is:',['50 km/h','60 km/h','70 km/h','80 km/h'],1,'Speed = 180 ÷ 3 = 60 km/h.'],
+ ['What is 20% of 350?',['50','60','70','80'],2,'20% of 350 = 70.'],
+ ['The full form of RRB is:',['Railway Recruitment Board','Road Research Bureau','Regional Rail Base','Rail Route Board'],0,'RRB stands for Railway Recruitment Board.'],
+ ['Find the next number: 4, 8, 12, 16, __',['18','20','22','24'],1,'Add 4 each time.'],
+ ['Which gas is essential for human respiration?',['Carbon dioxide','Oxygen','Hydrogen','Helium'],1,'Humans use oxygen for respiration.'],
+ ['A person faces East and turns left. Which direction now?',['North','South','West','East'],0,'A left turn from East points North.'],
+ ['The SI unit of work is:',['Watt','Newton','Joule','Pascal'],2,'Work is measured in joules.'],
+ ['Choose the antonym of “Increase”:',['Grow','Expand','Decrease','Raise'],2,'Decrease is the opposite of increase.'],
+ ['The capital of Uttar Pradesh is:',['Prayagraj','Kanpur','Lucknow','Varanasi'],2,'Lucknow is the capital of Uttar Pradesh.']
+];
+banks.College=[
+ ['MBA stands for:',['Master of Business Administration','Master of Banking Accounts','Modern Business Analysis','Management Basic Award'],0,'MBA stands for Master of Business Administration.'],
+ ['MCA stands for:',['Master of Computer Applications','Management of Computer Accounts','Master of Civil Administration','Modern Computing Award'],0,'MCA stands for Master of Computer Applications.'],
+ ['BBA is mainly associated with:',['Business administration','Pharmacy','Civil engineering','Agriculture'],0,'BBA focuses on business and management.'],
+ ['B.Com is primarily related to:',['Commerce','Medicine','Architecture','Mechanical design'],0,'B.Com is a commerce degree.'],
+ ['D.Pharm is a diploma in:',['Pharmacy','Physiotherapy','Physics','Public finance'],0,'D.Pharm is Diploma in Pharmacy.'],
+ ['B.Pharm is a degree in:',['Pharmacy','Business','Computer science','Law'],0,'B.Pharm is Bachelor of Pharmacy.'],
+ ['Which financial statement shows assets and liabilities?',['Cash memo','Balance sheet','Invoice','Purchase order'],1,'A balance sheet reports assets, liabilities and equity.'],
+ ['In management, planning is generally considered:',['A core management function','A tax','A computer language','A marketing product'],0,'Planning is a core function of management.'],
+ ['Which one is a common programming language taught in computer courses?',['Python','HTML only','JPEG','SMTP'],0,'Python is a programming language.'],
+ ['The full form of GDP is:',['Gross Domestic Product','General Domestic Price','Global Development Plan','Gross Demand Product'],0,'GDP means Gross Domestic Product.']
+];
 const testDefinitions=[
  ['SSC CHSL Mock Test 1','SSC'],['SSC CHSL Mock Test 2','SSC'],['SSC CHSL Mock Test 3','SSC'],['SSC CHSL Mock Test 4','SSC'],['SSC CHSL Mock Test 5','SSC'],
- ['SSC CGL Mock Test 1','SSC'],['SSC CGL Mock Test 2','SSC'],['SSC CGL Mock Test 3','SSC'],['SSC MTS Mock Test 1','SSC'],['SSC MTS Mock Test 2','SSC'],
- ['SSC GD Mock Test 1','SSC'],['SSC GD Mock Test 2','SSC'],['SSC CPO Mock Test 1','SSC'],['SSC CPO Mock Test 2','SSC'],['SSC Maths Practice 1','SSC'],
+ ['SSC CGL Mock Test 1','SSC'],['SSC CGL Mock Test 2','SSC'],['SSC CGL Mock Test 3','SSC'],['SSC MTS Mock Test 1','SSC'],['SSC GD Mock Test 1','SSC'],
+ ['Railway Group D Mock Test 1','Railway'],['Railway Group D Mock Test 2','Railway'],['RRB NTPC Mock Test 1','Railway'],['RRB NTPC Mock Test 2','Railway'],['RRB ALP Practice Test 1','Railway'],
+ ['Railway Maths & Reasoning 1','Railway'],['Railway General Awareness 1','Railway'],['Railway Science Practice 1','Railway'],['Railway Mixed Test 1','Railway'],['Railway Mixed Test 2','Railway'],
  ['B.Tech CSE Fundamentals 1','B.Tech'],['B.Tech CSE Fundamentals 2','B.Tech'],['B.Tech Data Structures 1','B.Tech'],['B.Tech DBMS Basics 1','B.Tech'],['B.Tech Operating Systems 1','B.Tech'],
  ['B.Tech Computer Networks 1','B.Tech'],['B.Tech Programming Basics 1','B.Tech'],['B.Tech Digital Logic 1','B.Tech'],['B.Tech Software Engineering 1','B.Tech'],['B.Tech Technical Aptitude 1','B.Tech'],
- ['Polytechnic Electrical Basics 1','Polytechnic'],['Polytechnic Electrical Basics 2','Polytechnic'],['Polytechnic Mechanical Basics 1','Polytechnic'],['Polytechnic Civil Basics 1','Polytechnic'],['Polytechnic Engineering Science 1','Polytechnic'],
- ['Polytechnic Workshop Basics 1','Polytechnic'],['Polytechnic Applied Physics 1','Polytechnic'],['Polytechnic Applied Maths 1','Polytechnic'],['Polytechnic Electronics 1','Polytechnic'],['Polytechnic Computer Basics 1','Polytechnic'],
- ['Maths Practice Test 1','Subject'],['Maths Practice Test 2','Subject'],['English Practice Test 1','Subject'],['English Practice Test 2','Subject'],['General Studies Test 1','Subject'],
- ['General Studies Test 2','Subject'],['Reasoning Practice Test 1','Subject'],['Reasoning Practice Test 2','Subject'],['Computer Awareness Test 1','Subject'],['Computer Awareness Test 2','Subject'],
- ['Mixed Aptitude Test 1','Subject'],['Mixed Aptitude Test 2','Subject'],['English Grammar Test 1','Subject'],['Arithmetic Practice Test 1','Subject'],['General Science Test 1','Subject']
+ ['College MBA Entrance Practice 1','College'],['College MCA Entrance Practice 1','College'],['College BBA Basics Test 1','College'],['College B.Com Accounts Test 1','College'],['College D.Pharm Basics Test 1','College'],
+ ['College B.Pharm Basics Test 1','College'],['College Management Fundamentals 1','College'],['College Commerce Fundamentals 1','College'],['College Computer Applications 1','College'],['College General Aptitude 1','College'],
+ ['Polytechnic Electrical Basics 1','Polytechnic'],['Polytechnic Mechanical Basics 1','Polytechnic'],['Polytechnic Civil Basics 1','Polytechnic'],['Polytechnic Applied Physics 1','Polytechnic'],['Polytechnic Applied Maths 1','Polytechnic'],
+ ['Maths Practice Test 1','Subject'],['English Practice Test 1','Subject'],['General Studies Test 1','Subject'],['Reasoning Practice Test 1','Subject'],['Computer Awareness Test 1','Subject']
 ];
 const bankFor=cat=>cat==='Subject'?null:banks[cat];
 function renderTests(){
@@ -282,23 +370,40 @@ function renderTests(){
  const term=$('testSearch').value.trim().toLowerCase();
  $('testGrid').innerHTML='';
  testDefinitions.forEach((item,i)=>{
-  const [name,cat]=item;
-  if(filter!=='all'&&filter!==cat)return;
-  if(term&&!name.toLowerCase().includes(term)&&!cat.toLowerCase().includes(term))return;
-  const bank=cat==='Subject'?(name.includes('Maths')?banks.Maths:name.includes('English')?banks.English:name.includes('Studies')||name.includes('Science')?banks.GS:name.includes('Reasoning')?banks.Reasoning:name.includes('Computer')?banks.Computer:[...banks.Maths,...banks.English,...banks.GS]):banks[cat];
-  const card=document.createElement('article');card.className='test-card';
-  card.innerHTML=`<div class="tag">${cat} • PRACTICE</div><h3>${name}</h3><p>${Math.min(10,bank.length)} sample questions • 10 minutes</p><button class="primary">Start Test</button>`;
-  card.querySelector('button').addEventListener('click',()=>startTest({name,questions:bank.slice(0,10)}));
-  $('testGrid').appendChild(card);
+  const [name,cat]=item;
+  if(filter!=='all'&&filter!==cat)return;
+  if(term&&!name.toLowerCase().includes(term)&&!cat.toLowerCase().includes(term))return;
+  const bank=cat==='Subject'?(name.includes('Maths')?banks.Maths:name.includes('English')?banks.English:name.includes('Studies')||name.includes('Science')?banks.GS:name.includes('Reasoning')?banks.Reasoning:name.includes('Computer')?banks.Computer:[...banks.Maths,...banks.English,...banks.GS]):banks[cat];
+  const card=document.createElement('article');card.className='test-card';
+  card.innerHTML=`<div class="tag">${cat} • PRACTICE</div><h3>${name}</h3><p>${Math.min(10,bank.length)} sample questions • 10 minutes</p><button class="primary">Start Test</button>`;
+  card.querySelector('button').addEventListener('click',()=>startTest({name,questions:bank.slice(0,10)}));
+  $('testGrid').appendChild(card);
  });
 }
 document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
  document.querySelectorAll('.filter').forEach(b=>b.className='light filter');
- btn.className='primary filter';renderTests();
+ btn.className='primary filter';$('activeFolderNote').textContent=btn.dataset.filter==='all'?'Showing all available practice sets':'Showing '+btn.dataset.filter+' folder tests';document.querySelectorAll('.folder-card').forEach(tile=>tile.classList.toggle('selected',tile.dataset.folder===btn.dataset.filter));renderTests();
 }));
 $('testSearch').addEventListener('input',renderTests);
 renderTests();
-
+document.querySelectorAll('.folder-card').forEach(card=>card.addEventListener('click',()=>{
+ const category=card.dataset.folder;
+ document.querySelectorAll('.filter').forEach(btn=>{
+  btn.className=btn.dataset.filter===category?'primary filter':'light filter';
+ });
+ document.querySelectorAll('.folder-card').forEach(tile=>tile.classList.toggle('selected',tile===card));
+ $('activeFolderNote').textContent='Showing '+category+' folder tests';
+ renderTests();
+ $('tests').scrollIntoView({behavior:'smooth',block:'start'});
+}));
+$('clearSearch').addEventListener('click',()=>{$('testSearch').value='';renderTests()});
+$('menuToggle').addEventListener('click',()=>{
+ const nav=$('mainNav');const opened=nav.classList.toggle('open');
+ $('menuToggle').setAttribute('aria-expanded',String(opened));
+});
+document.querySelectorAll('#mainNav a').forEach(link=>link.addEventListener('click',()=>{
+ $('mainNav').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false');
+}));
 function showMessage(message){$('authMessage').textContent=message}
 window.openAuth=function(selectedMode){setMode(selectedMode);$('authModal').style.display='block'};
 function setMode(selectedMode){
@@ -326,7 +431,6 @@ $('accountBtn').addEventListener('click',()=>$('accountModal').style.display='bl
 $('closeModal').addEventListener('click',()=>$('authModal').style.display='none');
 $('closeAccount').addEventListener('click',()=>$('accountModal').style.display='none');
 $('switchAuth').addEventListener('click',()=>setMode(mode==='signup'?'login':'signup'));
-
 $('emailSubmit').addEventListener('click',async()=>{
  const email=$('email').value.trim(),password=$('password').value,fullName=$('fullName').value.trim();
  if(!email||!password){showMessage('Please enter your email and password.');return}
@@ -334,12 +438,12 @@ $('emailSubmit').addEventListener('click',async()=>{
  if(password.length<6){showMessage('Password must be at least 6 characters.');return}
  $('emailSubmit').disabled=true;showMessage('Please wait...');
  try{
-  let result;
-  if(mode==='signup')result=await supabase.auth.signUp({email,password,options:{data:{full_name:fullName}}});
-  else result=await supabase.auth.signInWithPassword({email,password});
-  if(result.error)throw result.error;
-  if(mode==='signup'&&!result.data.session)showMessage('Account created! Please confirm your email, then log in.');
-  else{$('authModal').style.display='none';await updateAccount()}
+  let result;
+  if(mode==='signup')result=await supabase.auth.signUp({email,password,options:{data:{full_name:fullName}}});
+  else result=await supabase.auth.signInWithPassword({email,password});
+  if(result.error)throw result.error;
+  if(mode==='signup'&&!result.data.session)showMessage('Account created! Please confirm your email, then log in.');
+  else{$('authModal').style.display='none';await updateAccount()}
  }catch(error){showMessage(error.message||'Something went wrong.')}
  finally{$('emailSubmit').disabled=false}
 });
@@ -349,9 +453,9 @@ async function sendPhoneOtp(){
  if(mode==='signup'&&!fullName){showMessage('Please enter your full name.');return}
  $('sendOtpBtn').disabled=true;showMessage('Sending OTP...');
  try{
-  const result=await supabase.auth.signInWithOtp({phone,options:{shouldCreateUser:mode==='signup',data:mode==='signup'?{full_name:fullName}:undefined}});
-  if(result.error)throw result.error;
-  pendingPhone=phone;$('otpArea').style.display='block';showMessage('OTP sent. Check your phone.');
+  const result=await supabase.auth.signInWithOtp({phone,options:{shouldCreateUser:mode==='signup',data:mode==='signup'?{full_name:fullName}:undefined}});
+  if(result.error)throw result.error;
+  pendingPhone=phone;$('otpArea').style.display='block';showMessage('OTP sent. Check your phone.');
  }catch(error){showMessage(error.message||'Unable to send OTP.')}
  finally{$('sendOtpBtn').disabled=false}
 }
@@ -363,21 +467,21 @@ $('verifyOtpBtn').addEventListener('click',async()=>{
  if(!/^\d{6}$/.test(token)){showMessage('Enter the 6-digit OTP.');return}
  $('verifyOtpBtn').disabled=true;showMessage('Verifying OTP...');
  try{
-  const {data,error}=await supabase.auth.verifyOtp({phone:pendingPhone,token,type:'sms'});
-  if(error)throw error;
-  if(!data.session)throw new Error('No login session returned. Please try again.');
-  $('authModal').style.display='none';await updateAccount();
+  const {data,error}=await supabase.auth.verifyOtp({phone:pendingPhone,token,type:'sms'});
+  if(error)throw error;
+  if(!data.session)throw new Error('No login session returned. Please try again.');
+  $('authModal').style.display='none';await updateAccount();
  }catch(error){showMessage(error.message||'Invalid OTP.')}
  finally{$('verifyOtpBtn').disabled=false}
 });
 async function updateAccount(){
  try{
-  const {data:{session},error}=await supabase.auth.getSession();if(error)throw error;
-  const loggedIn=!!session;
-  $('loginBtn').style.display=loggedIn?'none':'inline-block';
-  $('signupBtn').style.display=loggedIn?'none':'inline-block';
-  $('accountBtn').style.display=loggedIn?'inline-block':'none';
-  if(loggedIn)$('userEmail').textContent='Logged in as: '+(session.user.email||session.user.phone||'User');
+  const {data:{session},error}=await supabase.auth.getSession();if(error)throw error;
+  const loggedIn=!!session;
+  $('loginBtn').style.display=loggedIn?'none':'inline-block';
+  $('signupBtn').style.display=loggedIn?'none':'inline-block';
+  $('accountBtn').style.display=loggedIn?'inline-block':'none';
+  if(loggedIn)$('userEmail').textContent='Logged in as: '+(session.user.email||session.user.phone||'User');
  }catch(error){console.error('Account status error:',error)}
 }
 $('logoutBtn').addEventListener('click',async()=>{
@@ -388,13 +492,12 @@ supabase.auth.onAuthStateChange(()=>{updateAccount()});
 document.querySelectorAll('.enroll').forEach(button=>button.addEventListener('click',()=>{
  setAuthMethod('email');openAuth('login');showMessage('Please log in to access course enrollment. Enrollment is not connected yet.');
 }));
-
 function startTest(test){
  activeTest=test;currentQuestion=0;answers={};secondsLeft=600;
  $('quizTitle').textContent=test.name;$('quizArea').classList.remove('hidden');$('quizResult').classList.add('hidden');
  $('testModal').style.display='block';renderQuestion();updateTimer();
  clearInterval(timerHandle);timerHandle=setInterval(()=>{
-  secondsLeft--;updateTimer();if(secondsLeft<=0)finishTest();
+  secondsLeft--;updateTimer();if(secondsLeft<=0)finishTest();
  },1000);
 }
 function updateTimer(){
@@ -406,10 +509,10 @@ function renderQuestion(){
  $('questionCounter').textContent=`Question ${currentQuestion+1} of ${activeTest.questions.length}`;
  $('questionText').textContent=q[0];$('options').innerHTML='';
  q[1].forEach((option,index)=>{
-  const label=document.createElement('label');label.className='option';
-  const radio=document.createElement('input');radio.type='radio';radio.name='answer';radio.value=index;radio.checked=answers[currentQuestion]===index;
-  radio.addEventListener('change',()=>answers[currentQuestion]=index);
-  label.append(radio,document.createTextNode(option));$('options').appendChild(label);
+  const label=document.createElement('label');label.className='option';
+  const radio=document.createElement('input');radio.type='radio';radio.name='answer';radio.value=index;radio.checked=answers[currentQuestion]===index;
+  radio.addEventListener('change',()=>answers[currentQuestion]=index);
+  label.append(radio,document.createTextNode(option));$('options').appendChild(label);
  });
  $('prevQuestion').disabled=currentQuestion===0;
  $('nextQuestion').classList.toggle('hidden',currentQuestion===activeTest.questions.length-1);
@@ -426,10 +529,10 @@ function finishTest(){
  $('quizResult').innerHTML=`<h3>Test Completed!</h3><p style="font-size:25px;font-weight:bold;margin:8px 0">${score} / ${total} (${percent}%)</p><p>Correct: ${score} | Incorrect or skipped: ${total-score}</p><hr style="margin:14px 0;border:0;border-top:1px solid #ddd"><h3>Answer Review</h3><div id="reviewList"></div><button class="primary" id="retryTest" style="margin-top:16px">Try Again</button>`;
  const review=$('reviewList');
  activeTest.questions.forEach((q,i)=>{
-  const item=document.createElement('div');item.style.margin='12px 0';
-  const chosen=answers[i]===undefined?'Not answered':q[1][answers[i]];
-  item.innerHTML=`<strong>${i+1}. ${escapeHtml(q[0])}</strong><p>Your answer: ${escapeHtml(String(chosen))}</p><p>Correct answer: ${escapeHtml(q[1][q[2]])}</p><p style="color:#586174">${escapeHtml(q[3])}</p>`;
-  review.appendChild(item);
+  const item=document.createElement('div');item.style.margin='12px 0';
+  const chosen=answers[i]===undefined?'Not answered':q[1][answers[i]];
+  item.innerHTML=`<strong>${i+1}. ${escapeHtml(q[0])}</strong><p>Your answer: ${escapeHtml(String(chosen))}</p><p>Correct answer: ${escapeHtml(q[1][q[2]])}</p><p style="color:#586174">${escapeHtml(q[3])}</p>`;
+  review.appendChild(item);
  });
  $('retryTest').addEventListener('click',()=>startTest(activeTest));
 }
