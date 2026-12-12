@@ -3,374 +3,442 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="LearnSetu - Learn, Grow, Succeed. Online courses for students and professionals.">
-<title>LearnSetu - Learn, Grow, Succeed</title>
-
+<meta name="description" content="LearnSetu - Learn, Grow, Succeed">
+<title>LearnSetu | Learn, Grow, Succeed</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#f7f8ff;color:#20233a;line-height:1.6}
-a{text-decoration:none;color:inherit}
-header{background:#fff;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px #0001}
-nav{max-width:1150px;margin:auto;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:26px;font-weight:800;color:#5b4bdb}
-.navlinks{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.navlinks a{font-weight:600;font-size:14px}
-.btn{display:inline-block;border:0;border-radius:9px;padding:12px 20px;background:#5b4bdb;color:white;font-weight:bold;cursor:pointer}
-.btn:hover{opacity:.88}
-.btn-light{background:#fff;color:#5b4bdb}
-.container{max-width:1150px;margin:auto;padding:55px 20px}
-.hero{background:linear-gradient(120deg,#21165f,#6555df);color:#fff;padding:85px 20px}
-.hero-inner{max-width:1150px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr;gap:35px;align-items:center}
-.hero h1{font-size:46px;line-height:1.15;margin-bottom:18px}
-.hero p{font-size:18px;margin-bottom:25px;color:#e5e2ff}
-.hero img{width:100%;height:310px;object-fit:cover;border-radius:22px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px}
-.stat{background:#ffffff20;padding:15px;border-radius:12px;text-align:center}
-.stat strong{font-size:25px;display:block}
-.section-title{text-align:center;margin-bottom:30px}
-.section-title h2{font-size:32px;color:#29235c}
-.section-title p{color:#777}
-.filters{text-align:center;margin-bottom:25px}
-.filters button{margin:5px;border:1px solid #ddd;background:#fff;padding:9px 18px;border-radius:20px;cursor:pointer}
-.filters button.active{background:#5b4bdb;color:white}
-.course-grid,.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.course-card,.feature-card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 5px 22px #25245b12}
-.course-card img{width:100%;height:190px;object-fit:cover}
-.course-content{padding:20px}
-.course-content h3{margin-bottom:8px}
-.course-content p{color:#777;font-size:14px;margin-bottom:15px}
-.price{color:#5b4bdb;font-weight:bold;margin-bottom:12px}
-.feature-card{padding:25px;text-align:center}
-.feature-icon{font-size:35px;margin-bottom:10px}
-.feature-card p{color:#777;font-size:14px}
-.cta{background:linear-gradient(120deg,#5b4bdb,#302477);color:#fff;text-align:center;border-radius:20px;padding:45px 20px}
-.cta h2{font-size:30px;margin-bottom:12px}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
-.contact-card{background:white;border-radius:16px;padding:25px;box-shadow:0 5px 22px #25245b12}
-.contact-card h3{margin-bottom:15px;color:#302477}
-.contact-line{padding:12px 0;border-bottom:1px solid #eee}
-.contact-line a{color:#5142c5;font-weight:bold}
-.whatsapp-link{display:inline-flex;align-items:center;gap:9px;background:#25D366;color:#fff;padding:12px 17px;border-radius:10px;font-weight:bold;margin:8px 5px 0 0}
-.wa-icon{width:23px;height:23px;fill:currentColor}
-footer{background:#17152f;color:white;padding:40px 20px;text-align:center}
-footer a{color:#d5d0ff;margin:0 9px}
-footer p{margin:8px 0;color:#ccc}
-.owner{color:#dedaff;font-size:20px;font-weight:bold}
-.floating-wa{position:fixed;right:18px;bottom:20px;background:#25D366;color:white;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 15px #0003;z-index:200}
-.floating-wa svg{width:32px;height:32px;fill:white}
-.modal{display:none;position:fixed;inset:0;background:#0009;z-index:300;align-items:center;justify-content:center;padding:15px}
-.modal-box{background:white;padding:25px;border-radius:16px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
-.modal-box h2{margin-bottom:15px}
-.modal-box input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px}
-.modal-box button{margin-top:10px}
-.close{float:right;cursor:pointer;font-size:24px}
-.message{margin-top:12px;font-size:14px;color:#5142c5}
-.faq-item{background:#fff;padding:18px;margin:10px 0;border-radius:10px;box-shadow:0 3px 12px #00000009}
-.faq-item summary{font-weight:bold;cursor:pointer}
-@media(max-width:750px){
-.hero-inner{grid-template-columns:1fr}
-.hero h1{font-size:36px}
-.course-grid,.feature-grid,.contact-grid{grid-template-columns:1fr}
-.navlinks{gap:10px}
-.navlinks a{font-size:13px}
-.stats{grid-template-columns:repeat(3,1fr)}
-.container{padding:40px 16px}
-}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--purple:#5145cd;--ink:#182033;--muted:#697386;--bg:#f7f8fc}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:14px;box-shadow:0 2px 12px #0001;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:800;color:var(--purple)}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:#444;text-decoration:none;font-weight:600}
+nav a:hover{color:var(--purple)}
+button{border:0;padding:11px 16px;border-radius:9px;cursor:pointer;font-weight:bold}
+button:disabled{opacity:.6;cursor:not-allowed}
+.primary{background:var(--purple);color:white}.light{background:#eeeaff;color:var(--purple)}
+.hero{padding:70px 7%;background:linear-gradient(120deg,#eeedff,#f9faff);text-align:center}
+.hero h1{font-size:clamp(32px,5vw,48px);margin-bottom:15px}.hero h1 span{color:var(--purple)}
+.hero p{font-size:18px;color:#626b7d;margin:0 auto 23px;max-width:720px}
+section{padding:48px 7%}.section-title{text-align:center;margin-bottom:25px}
+.section-title h2{font-size:30px;margin-bottom:7px}.section-title p{color:var(--muted)}
+.stats{display:flex;justify-content:center;gap:55px;flex-wrap:wrap;padding:28px}
+.stat{text-align:center}.stat h2{color:var(--purple);font-size:27px}.stat p{color:var(--muted)}
+.courses,.features,.test-grid,.quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.course,.feature,.test-card,.quick-card{background:white;padding:21px;border-radius:14px;box-shadow:0 4px 18px #0000000c}
+.tag{color:var(--purple);font-weight:bold;font-size:12px;text-transform:uppercase}
+.course h3,.test-card h3{margin:10px 0}.course p,.feature p,.test-card p,.quick-card p{color:var(--muted)}
+.price{font-size:19px;font-weight:bold;margin:14px 0}.course button,.test-card button{width:100%;margin-top:13px}
+.filters{text-align:center;margin-bottom:20px}.filters button{margin:4px}
+.search-row{max-width:600px;margin:0 auto 20px}.search-row input,.modal-box input{width:100%;padding:12px;border:1px solid #d8dbea;border-radius:8px;font-size:15px}
+.quick-card{display:flex;align-items:center;gap:13px}.quick-icon{font-size:27px}
+.quick-card a{color:var(--purple);font-weight:bold;text-decoration:none}
+.feature h3{margin-bottom:8px}
+.cta{background:var(--purple);color:white;text-align:center;border-radius:18px;padding:40px 20px}.cta p{margin:10px 0 18px}
+footer{background:#15182a;color:white;padding:28px;text-align:center;line-height:1.9}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:20;padding:18px;overflow:auto}
+.modal-box{background:white;max-width:480px;margin:5vh auto;padding:25px;border-radius:16px}
+.modal-box h2{margin:12px 0}.modal-box input{margin:7px 0}
+.modal-box button{width:100%;margin-top:9px}.close{float:right;width:auto!important;background:#eee;padding:7px 12px}
+.message{margin-top:12px;color:var(--purple);line-height:1.5}
+#accountBtn{display:none}.auth-tabs{display:flex;gap:8px;margin:17px 0}
+.auth-tabs button{width:50%;margin:0}.auth-tabs button.active{background:var(--purple);color:white}
+.auth-tabs button:not(.active){background:#eeeaff;color:var(--purple)}
+.auth-fields{display:none}.auth-fields.active{display:block}
+.small-note{font-size:12px;color:var(--muted);margin-top:8px}
+#testModal .modal-box{max-width:760px}.quiz-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0}
+.question{font-size:19px;font-weight:bold;margin:22px 0 15px}
+.option{display:block;background:#f4f5fb;padding:12px;border-radius:9px;margin:9px 0;cursor:pointer}
+.option input{margin-right:9px}.quiz-actions{display:flex;gap:9px;justify-content:space-between;flex-wrap:wrap;margin-top:20px}
+.result{background:#f0efff;padding:18px;border-radius:12px;margin-top:16px}
+.hidden{display:none!important}
+@media(max-width:720px){header{padding:13px 4%}nav{order:3;width:100%;overflow:auto}nav a{white-space:nowrap;font-size:13px}.hero{padding:55px 5%}section{padding:38px 5%}}
 </style>
 </head>
-
 <body>
-
 <header>
-<nav>
-<a href="#home" class="logo">LearnSetu</a>
-<div class="navlinks">
-<a href="#home">Home</a>
-<a href="#courses">Courses</a>
-<a href="#features">Features</a>
-<a href="#contact">Contact</a>
-<button class="btn" onclick="openAuth()">Login / Join Free</button>
-</div>
-</nav>
+  <div class="logo">LearnSetu</div>
+  <nav>
+    <a href="#home">Home</a><a href="#courses">Courses</a><a href="#tests">Online Test</a>
+    <a href="#quicklinks">Useful Links</a><a href="#features">Features</a>
+  </nav>
+  <div>
+    <button class="light" id="loginBtn">Log in</button>
+    <button class="primary" id="signupBtn">Join Free</button>
+    <button class="primary" id="accountBtn">My Account</button>
+  </div>
 </header>
 
-<section class="hero" id="home">
-<div class="hero-inner">
-<div>
-<h1>Learn Today.<br>Lead Tomorrow.</h1>
-<p>LearnSetu - Your learning partner. Learn new skills, prepare for exams and build your future.</p>
-<button class="btn btn-light" onclick="document.getElementById('courses').scrollIntoView()">Explore Courses</button>
+<div class="hero" id="home">
+  <h1>Learn Today. <span>Lead Tomorrow.</span></h1>
+  <p>Learn new skills, prepare for college and competitive exams, and practise with online tests on LearnSetu.</p>
+  <button class="primary" onclick="openAuth('signup')">Start Learning</button>
+  <button class="light" onclick="document.querySelector('#tests').scrollIntoView({behavior:'smooth'})">Explore Mock Tests</button>
+</div>
+
 <div class="stats">
-<div class="stat"><strong>100%</strong>Learning Focus</div>
-<div class="stat"><strong>24/7</strong>Access</div>
-<div class="stat"><strong>Free</strong>Resources</div>
+  <div class="stat"><h2>50</h2><p>Practice Test Sets</p></div>
+  <div class="stat"><h2>Anytime</h2><p>Learn at your pace</p></div>
+  <div class="stat"><h2>Online</h2><p>Learn from anywhere</p></div>
 </div>
-</div>
-<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=85" alt="Students learning together">
-</div>
+
+<section id="courses">
+  <div class="section-title"><h2>Explore Our Courses</h2><p>Choose a course and start learning today.</p></div>
+  <div class="courses">
+    <div class="course"><div class="tag">FREE COURSE</div><h3>Quantitative Aptitude</h3><p>Mathematics for college and competitive exams.</p><div class="price">Free</div><button class="primary enroll">Explore Course</button></div>
+    <div class="course"><div class="tag">POPULAR COURSE</div><h3>Python Programming</h3><p>Learn Python programming from beginner to advanced level.</p><div class="price">₹499</div><button class="primary enroll">Explore Course</button></div>
+    <div class="course"><div class="tag">FREE COURSE</div><h3>Computer Science</h3><p>Programming, DBMS, operating systems and networking basics.</p><div class="price">Free</div><button class="primary enroll">Explore Course</button></div>
+  </div>
 </section>
 
-<section class="container" id="courses">
-<div class="section-title">
-<h2>Explore Our Courses</h2>
-<p>Choose a course and start learning today.</p>
-</div>
-
-<div class="filters">
-<button class="active" onclick="filterCourses('all',this)">All Courses</button>
-<button onclick="filterCourses('free',this)">Free Courses</button>
-<button onclick="filterCourses('paid',this)">Paid Courses</button>
-</div>
-
-<div class="course-grid">
-<div class="course-card" data-type="free">
-<img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=800&q=80" alt="Mathematics">
-<div class="course-content">
-<h3>Quantitative Aptitude</h3>
-<p>Learn mathematics, calculation tricks and competitive exam concepts.</p>
-<div class="price">FREE</div>
-<button class="btn" onclick="enroll()">Start Learning</button>
-</div>
-</div>
-
-<div class="course-card" data-type="paid">
-<img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=80" alt="Programming">
-<div class="course-content">
-<h3>Python Programming</h3>
-<p>Start coding with Python and build your programming skills.</p>
-<div class="price">₹499</div>
-<button class="btn" onclick="enroll()">Enroll Now</button>
-</div>
-</div>
-
-<div class="course-card" data-type="free">
-<img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80" alt="Mathematics course">
-<div class="course-content">
-<h3>Mathematics</h3>
-<p>Understand important mathematical concepts with practice.</p>
-<div class="price">FREE</div>
-<button class="btn" onclick="enroll()">Start Learning</button>
-</div>
-</div>
-</div>
+<section id="tests">
+  <div class="section-title"><h2>Online Test & Mock Test Portal</h2><p>Choose an exam category, open a test and check your score instantly.</p></div>
+  <div class="search-row"><input id="testSearch" type="search" placeholder="Search test: SSC, Maths, B.Tech, Polytechnic..."></div>
+  <div class="filters" id="testFilters">
+    <button class="primary filter" data-filter="all">All Tests</button>
+    <button class="light filter" data-filter="SSC">SSC</button>
+    <button class="light filter" data-filter="B.Tech">B.Tech</button>
+    <button class="light filter" data-filter="Polytechnic">Polytechnic</button>
+    <button class="light filter" data-filter="Subject">Subjects</button>
+  </div>
+  <div class="test-grid" id="testGrid"></div>
+  <p class="small-note" style="text-align:center;margin-top:18px">These are starter practice tests with sample questions, not verified official previous-year papers. Review and expand the question bank before advertising a test as an official PYQ paper.</p>
 </section>
 
-<section class="container" id="features">
-<div class="section-title">
-<h2>Why Choose LearnSetu?</h2>
-<p>Smart learning for a better future.</p>
-</div>
-<div class="feature-grid">
-<div class="feature-card"><div class="feature-icon">🎓</div><h3>Quality Learning</h3><p>Learn important concepts in a simple way.</p></div>
-<div class="feature-card"><div class="feature-icon">📱</div><h3>Mobile Friendly</h3><p>Learn from your mobile or computer anytime.</p></div>
-<div class="feature-card"><div class="feature-icon">🚀</div><h3>Career Growth</h3><p>Build knowledge and improve your skills.</p></div>
-<div class="feature-card"><div class="feature-icon">📝</div><h3>Exam Preparation</h3><p>Prepare with useful learning resources.</p></div>
-<div class="feature-card"><div class="feature-icon">💡</div><h3>Easy Learning</h3><p>Simple and student-friendly learning experience.</p></div>
-<div class="feature-card"><div class="feature-icon">🤝</div><h3>Student Support</h3><p>Contact our team whenever you need help.</p></div>
-</div>
+<section id="quicklinks">
+  <div class="section-title"><h2>Useful Education & AI Websites</h2><p>Open these services in a new tab.</p></div>
+  <div class="quick-grid">
+    <div class="quick-card"><div class="quick-icon">📢</div><div><h3>Sarkari Result</h3><p>Government jobs, admit cards and results.</p><a href="https://www.sarkariresult.com/" target="_blank" rel="noopener">Visit Sarkari Result ↗</a></div></div>
+    <div class="quick-card"><div class="quick-icon">🔎</div><div><h3>Google</h3><p>Search for information and study resources.</p><a href="https://www.google.com/" target="_blank" rel="noopener">Visit Google ↗</a></div></div>
+    <div class="quick-card"><div class="quick-icon">🤖</div><div><h3>ChatGPT</h3><p>AI assistant for learning and explanations.</p><a href="https://chatgpt.com/" target="_blank" rel="noopener">Visit ChatGPT ↗</a></div></div>
+    <div class="quick-card"><div class="quick-icon">✨</div><div><h3>Google Gemini</h3><p>Google's AI assistant.</p><a href="https://gemini.google.com/" target="_blank" rel="noopener">Visit Gemini ↗</a></div></div>
+  </div>
 </section>
 
-<section class="container">
-<div class="cta">
-<h2>Start Your Learning Journey</h2>
-<p>Join LearnSetu and take your first step towards success.</p>
-<br>
-<button class="btn btn-light" onclick="openAuth()">Join LearnSetu</button>
-</div>
+<section id="features">
+  <div class="section-title"><h2>Why LearnSetu?</h2><p>A simple platform for your learning journey.</p></div>
+  <div class="features">
+    <div class="feature"><h3>📚 Quality Learning</h3><p>Learn important concepts with structured courses.</p></div>
+    <div class="feature"><h3>🎯 Exam Preparation</h3><p>Prepare for school, college and competitive exams.</p></div>
+    <div class="feature"><h3>💻 Learn Online</h3><p>Access your learning platform from your device.</p></div>
+    <div class="feature"><h3>📊 Instant Results</h3><p>See your score, percentage and answer review after a test.</p></div>
+  </div>
 </section>
 
-<section class="container" id="faq">
-<div class="section-title"><h2>Frequently Asked Questions</h2></div>
-<details class="faq-item">
-<summary>What is LearnSetu?</summary>
-<p>LearnSetu is an online learning platform for students and learners.</p>
-</details>
-<details class="faq-item">
-<summary>How can I create an account?</summary>
-<p>Click on Login / Join Free and register using your email address.</p>
-</details>
-<details class="faq-item">
-<summary>How can I contact LearnSetu?</summary>
-<p>You can call or WhatsApp us using the contact numbers on this website.</p>
-</details>
-</section>
-
-<section class="container" id="contact">
-<div class="section-title">
-<h2>Contact LearnSetu</h2>
-<p>We are here to help you.</p>
-</div>
-<div class="contact-grid">
-<div class="contact-card">
-<h3>Get in Touch</h3>
-<div class="contact-line">📞 Mobile 1: <a href="tel:+919140457180">9140457180</a></div>
-<div class="contact-line">📞 Mobile 2: <a href="tel:+919236149221">9236149221</a></div>
-<p style="margin-top:18px;font-weight:bold">Chat with us on WhatsApp:</p>
-<a class="whatsapp-link" href="https://wa.me/919140457180" target="_blank" rel="noopener">
-<svg class="wa-icon" viewBox="0 0 32 32"><path d="M16 .5A15.4 15.4 0 0 0 2.8 23.8L.7 31.5l7.9-2.1A15.5 15.5 0 1 0 16 .5zm0 28.1c-2.4 0-4.7-.6-6.7-1.9l-.5-.3-4.7 1.2 1.3-4.6-.3-.5A12.7 12.7 0 1 1 16 28.6zm7-9.5c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.2-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.5-.3.4-1.2 1.2-1.2 3s1.3 3.5 1.5 3.8c.2.2 2.5 3.9 6.1 5.4.9.4 1.6.6 2.1.7.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>
-WhatsApp 9140457180</a>
-<br>
-<a class="whatsapp-link" href="https://wa.me/919236149221" target="_blank" rel="noopener">
-<svg class="wa-icon" viewBox="0 0 32 32"><path d="M16 .5A15.4 15.4 0 0 0 2.8 23.8L.7 31.5l7.9-2.1A15.5 15.5 0 1 0 16 .5zm0 28.1c-2.4 0-4.7-.6-6.7-1.9l-.5-.3-4.7 1.2 1.3-4.6-.3-.5A12.7 12.7 0 1 1 16 28.6zm7-9.5c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.2-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.5-.3.4-1.2 1.2-1.2 3s1.3 3.5 1.5 3.8c.2.2 2.5 3.9 6.1 5.4.9.4 1.6.6 2.1.7.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>
-WhatsApp 9236149221</a>
-</div>
-
-<div class="contact-card">
-<h3>Contact Information</h3>
-<p><strong>Platform:</strong> LearnSetu</p>
-<p><strong>Owner & Founder:</strong> Vipin Kumar Upadhyay</p>
-<p><strong>Support:</strong> Call or WhatsApp on the numbers provided.</p>
-<p><strong>Website:</strong> LearnSetu Online Learning Platform</p>
-</div>
-</div>
-</section>
+<section><div class="cta"><h2>Start Your Learning Journey</h2><p>Create your free account with LearnSetu.</p><button class="light" onclick="openAuth('signup')">Create Free Account</button></div></section>
 
 <footer>
-<h2>LearnSetu</h2>
-<p>Learn, Grow, Succeed.</p>
-<p>Owned & Founded by</p>
-<div class="owner">Vipin Kumar Upadhyay</div>
-<p style="margin:15px 0">
-<a href="#home">Home</a>
-<a href="#courses">Courses</a>
-<a href="#contact">Contact Us</a>
-<a href="#faq">FAQ</a>
-</p>
-<p>© 2026 LearnSetu. All rights reserved.</p>
+  <h2>LearnSetu</h2><p>Learn, Grow, Succeed.</p>
+  <p>Website Owner: Vipin Kumar Upadhyay</p>
+  <p>WhatsApp: <a style="color:white" href="https://wa.me/919140457180">9140457180</a> | <a style="color:white" href="https://wa.me/919236149221">9236149221</a></p>
+  <p>© 2026 LearnSetu. All rights reserved.</p>
 </footer>
 
-<a class="floating-wa" href="https://wa.me/919140457180" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-<svg viewBox="0 0 32 32"><path d="M16 .5A15.4 15.4 0 0 0 2.8 23.8L.7 31.5l7.9-2.1A15.5 15.5 0 1 0 16 .5zm0 28.1c-2.4 0-4.7-.6-6.7-1.9l-.5-.3-4.7 1.2 1.3-4.6-.3-.5A12.7 12.7 0 1 1 16 28.6zm7-9.5c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.2-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.5-.3.4-1.2 1.2-1.2 3s1.3 3.5 1.5 3.8c.2.2 2.5 3.9 6.1 5.4.9.4 1.6.6 2.1.7.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>
-</a>
+<div class="modal" id="authModal"><div class="modal-box">
+  <button class="close" id="closeModal">✕</button><h2 id="modalTitle">Create Account</h2><p id="modalDescription">Join LearnSetu and start learning.</p>
+  <div class="auth-tabs"><button type="button" id="emailTab" class="active">Email</button><button type="button" id="phoneTab">Mobile OTP</button></div>
+  <div class="auth-fields active" id="emailFields">
+    <input id="fullName" type="text" placeholder="Full Name"><input id="email" type="email" placeholder="Email Address"><input id="password" type="password" placeholder="Password">
+    <button class="primary" id="emailSubmit">Create Account</button>
+  </div>
+  <div class="auth-fields" id="phoneFields">
+    <input id="phoneName" type="text" placeholder="Full Name (for new account)"><input id="phone" type="tel" placeholder="Mobile Number (+91XXXXXXXXXX)" autocomplete="tel">
+    <button class="primary" id="sendOtpBtn">Send OTP</button>
+    <div id="otpArea" style="display:none"><input id="otp" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP"><button class="primary" id="verifyOtpBtn">Verify OTP & Login</button><button class="light" id="resendOtpBtn">Resend OTP</button></div>
+    <p class="small-note">Enter mobile number with country code, e.g. +919876543210. SMS provider must be configured in Supabase.</p>
+  </div>
+  <button class="light" id="switchAuth">Already have an account? Log in</button><p class="message" id="authMessage"></p>
+</div></div>
 
-<div class="modal" id="authModal">
-<div class="modal-box">
-<span class="close" onclick="closeAuth()">×</span>
-<h2 id="authTitle">Create Account</h2>
-<form id="authForm">
-<input id="fullName" type="text" placeholder="Full Name">
-<input id="email" type="email" placeholder="Email Address" required>
-<input id="password" type="password" placeholder="Password" required minlength="6">
-<button class="btn" style="width:100%" type="submit" id="authSubmit">Create Account</button>
-</form>
-<p class="message" id="authMessage"></p>
-<p style="margin-top:15px;font-size:14px">
-<span id="switchText">Already have an account?</span>
-<a href="#" onclick="toggleAuthMode();return false" style="color:#5142c5;font-weight:bold" id="switchLink">Login</a>
-</p>
-</div>
-</div>
+<div class="modal" id="accountModal"><div class="modal-box">
+  <button class="close" id="closeAccount">✕</button><h2>My Account</h2><p id="userEmail"></p><p class="message">Welcome to LearnSetu!</p><button class="primary" id="logoutBtn">Log Out</button>
+</div></div>
 
-<div class="modal" id="accountModal">
-<div class="modal-box">
-<span class="close" onclick="closeAccount()">×</span>
-<h2>My Account</h2>
-<p id="accountInfo">Loading...</p>
-<button class="btn" onclick="logout()">Logout</button>
-</div>
-</div>
+<div class="modal" id="testModal"><div class="modal-box">
+  <button class="close" id="closeTest">✕</button><h2 id="quizTitle">Practice Test</h2>
+  <div class="quiz-top"><strong id="questionCounter">Question 1</strong><strong>Time: <span id="timer">10:00</span></strong></div>
+  <div id="quizArea"><div class="question" id="questionText"></div><div id="options"></div>
+    <div class="quiz-actions"><button class="light" id="prevQuestion">Previous</button><button class="primary" id="nextQuestion">Next</button><button class="primary hidden" id="submitTest">Submit Test</button></div>
+  </div><div id="quizResult" class="result hidden"></div>
+</div></div>
 
-<script>
-let authMode = "signup";
-let supabaseClient = null;
-
-function openAuth(){
-document.getElementById("authModal").style.display="flex";
+<script type="module">
+import { supabase } from './superbase.js';
+const $ = id => document.getElementById(id);
+let mode='signup',pendingPhone='',activeTest=null,currentQuestion=0,answers={},timerHandle=null,secondsLeft=600;
+const banks={
+ SSC:[
+  ['25% of 240 is:',['40','50','60','80'],2,'25% of 240 = 60.'],
+  ['If CP is ₹500 and SP is ₹600, profit percentage is:',['10%','15%','20%','25%'],2,'Profit is 100; 100/500 × 100 = 20%.'],
+  ['Average of 10, 20 and 30 is:',['15','20','25','30'],1,'(10 + 20 + 30)/3 = 20.'],
+  ['Choose the correctly spelt word:',['Enviroment','Environment','Envirnoment','Environmant'],1,'Environment is the correct spelling.'],
+  ['Synonym of “Rapid” is:',['Slow','Quick','Weak','Late'],1,'Rapid means quick or fast.'],
+  ['The Constitution of India came into effect on:',['15 Aug 1947','26 Jan 1950','26 Nov 1949','2 Oct 1950'],1,'It came into effect on 26 January 1950.'],
+  ['Which is the largest planet in our solar system?',['Earth','Mars','Jupiter','Venus'],2,'Jupiter is the largest planet.'],
+  ['Find the next number: 2, 4, 8, 16, __',['18','24','30','32'],3,'Each term is multiplied by 2.'],
+  ['A train covers 120 km in 2 hours. Its speed is:',['40 km/h','50 km/h','60 km/h','70 km/h'],2,'Speed = distance/time = 60 km/h.'],
+  ['Antonym of “Ancient” is:',['Old','Modern','Historic','Past'],1,'Modern is the opposite of ancient.']
+ ],
+ 'B.Tech':[
+  ['Which data structure follows FIFO?',['Stack','Queue','Tree','Graph'],1,'Queue follows First In, First Out.'],
+  ['Which language is primarily used for styling web pages?',['HTML','CSS','SQL','C'],1,'CSS styles the presentation of web pages.'],
+  ['What does CPU stand for?',['Central Processing Unit','Computer Personal Unit','Central Program Utility','Control Processing User'],0,'CPU stands for Central Processing Unit.'],
+  ['Which is a valid SQL command to retrieve data?',['GET','OPEN','SELECT','FETCH ALL'],2,'SELECT retrieves rows from a database.'],
+  ['Binary representation of decimal 2 is:',['01','10','11','100'],1,'Decimal 2 is binary 10.'],
+  ['Which memory is volatile?',['ROM','Hard disk','RAM','DVD'],2,'RAM generally loses its contents when power is off.'],
+  ['Time complexity of binary search on a sorted array is:',['O(n)','O(log n)','O(n²)','O(1) always'],1,'Binary search halves the search interval each step.'],
+  ['Which protocol is used for secure web browsing?',['FTP','HTTP','HTTPS','SMTP'],2,'HTTPS secures HTTP using encryption.'],
+  ['In OOP, bundling data and methods is called:',['Inheritance','Encapsulation','Polymorphism','Compilation'],1,'Encapsulation combines data and related methods.'],
+  ['Which gate gives output 1 only when both inputs are 1?',['OR','NOT','XOR','AND'],3,'An AND gate outputs 1 only if both inputs are 1.']
+ ],
+ Polytechnic:[
+  ['The SI unit of electric current is:',['Volt','Ampere','Ohm','Watt'],1,'Electric current is measured in amperes.'],
+  ['The SI unit of force is:',['Joule','Pascal','Newton','Watt'],2,'Force is measured in newtons.'],
+  ['Ohm’s law is:',['V=IR','P=VI','F=ma','E=mc²'],0,'Ohm’s law states V = I × R.'],
+  ['A vernier caliper is used to measure:',['Temperature','Small lengths/diameters','Current','Pressure'],1,'It measures dimensions precisely.'],
+  ['The unit of power is:',['Joule','Watt','Newton','Ampere'],1,'Power is measured in watts.'],
+  ['Which material is a good electrical conductor?',['Rubber','Glass','Copper','Wood'],2,'Copper is a good conductor.'],
+  ['The full form of AC is:',['Active Current','Alternating Current','Applied Charge','Automatic Circuit'],1,'AC means Alternating Current.'],
+  ['Which device converts electrical energy into mechanical energy?',['Generator','Motor','Transformer','Rectifier'],1,'An electric motor converts electrical energy into mechanical energy.'],
+  ['The SI unit of pressure is:',['Pascal','Watt','Tesla','Coulomb'],0,'Pressure is measured in pascals.'],
+  ['Which instrument measures temperature?',['Barometer','Ammeter','Thermometer','Voltmeter'],2,'A thermometer measures temperature.']
+ ],
+ Maths:[
+  ['15% of 200 equals:',['15','20','30','40'],2,'0.15 × 200 = 30.'],
+  ['The value of 12 × 8 is:',['86','96','108',' દ'],1,'12 × 8 = 96.'],
+  ['The square of 13 is:',['139','159','169','179'],2,'13 × 13 = 169.'],
+  ['If x + 7 = 15, x equals:',['6','7','8','9'],2,'x = 15 − 7 = 8.'],
+  ['LCM of 4 and 6 is:',['8','10','12','24'],2,'12 is the smallest common multiple.'],
+  ['A 100 m long train crosses a pole in 5 seconds. Speed is:',['10 m/s','15 m/s','20 m/s','25 m/s'],2,'Speed = 100/5 = 20 m/s.'],
+  ['Simplify 3/4 + 1/4:',['1/2','1','3/8','2'],1,'3/4 + 1/4 = 1.'],
+  ['Perimeter of a square of side 5 cm:',['10 cm','15 cm','20 cm','25 cm'],2,'Perimeter = 4 × 5 = 20 cm.'],
+  ['If the ratio is 2:3 and total is 25, first part is:',['5','10','15','20'],1,'2/5 × 25 = 10.'],
+  ['The average of 4, 6, 8 is:',['5','6','7','8'],1,'(4+6+8)/3 = 6.']
+ ],
+ English:[
+  ['Choose the correct article: “___ apple a day”',['A','An','The','No article'],1,'Use “an” before a vowel sound.'],
+  ['Plural of “child” is:',['Childs','Childes','Children','Childrens'],2,'The plural is children.'],
+  ['Past tense of “go” is:',['Goed','Gone','Went','Going'],2,'The simple past tense is went.'],
+  ['Synonym of “Begin” is:',['End','Start','Close','Stop'],1,'Begin means start.'],
+  ['Antonym of “Expand” is:',['Increase','Extend','Contract','Enlarge'],2,'Contract means become smaller.'],
+  ['Choose the correct sentence:',['She go to school.','She goes to school.','She going school.','She gone school.'],1,'With she/he/it, use “goes” in the simple present.'],
+  ['A person who writes poems is a:',['Painter','Poet','Pilot','Tailor'],1,'A poet writes poems.'],
+  ['Identify the adjective: “It is a beautiful flower.”',['It','is','beautiful','flower'],2,'Beautiful describes the noun flower.'],
+  ['Meaning of “Honest” is:',['Truthful','Lazy','Angry','Careless'],0,'Honest means truthful.'],
+  ['Choose the correctly spelt word:',['Seperate','Separate','Seprate','Separete'],1,'Separate is the correct spelling.']
+ ],
+ GS:[
+  ['Who is known as the Father of the Indian Constitution?',['Mahatma Gandhi','B. R. Ambedkar','Jawaharlal Nehru','Sardar Patel'],1,'Dr. B. R. Ambedkar chaired the Drafting Committee.'],
+  ['The capital of Rajasthan is:',['Jodhpur','Udaipur','Jaipur','Kota'],2,'Jaipur is the capital of Rajasthan.'],
+  ['Which gas do plants absorb during photosynthesis?',['Oxygen','Nitrogen','Carbon dioxide','Hydrogen'],2,'Plants absorb carbon dioxide.'],
+  ['The largest ocean is:',['Atlantic','Indian','Arctic','Pacific'],3,'The Pacific Ocean is the largest.'],
+  ['Who was the first President of India?',['Rajendra Prasad','S. Radhakrishnan','Zakir Husain','V. V. Giri'],0,'Dr. Rajendra Prasad was the first President.'],
+  ['Which planet is called the Red Planet?',['Venus','Mars','Saturn','Mercury'],1,'Mars appears reddish due to iron oxide.'],
+  ['The currency of Japan is:',['Yuan','Won','Yen','Ringgit'],2,'Japan uses the yen.'],
+  ['Where is the Gateway of India located?',['Delhi','Mumbai','Kolkata','Chennai'],1,'The Gateway of India is in Mumbai.'],
+  ['Which is the national animal of India?',['Lion','Elephant','Bengal tiger','Leopard'],2,'The Bengal tiger is India’s national animal.'],
+  ['How many days are there in a leap year?',['364','365','366','367'],2,'A leap year has 366 days.']
+ ],
+ Reasoning:[
+  ['Find the next number: 3, 6, 9, 12, __',['13','14','15','18'],2,'Add 3 each time.'],
+  ['Which is different?',['Apple','Mango','Carrot','Banana'],2,'Carrot is a vegetable; the others are fruits.'],
+  ['If CAT is coded as DBU, DOG is coded as:',['EPH','CNG','EOG','FPH'],0,'Each letter moves one step forward.'],
+  ['A is taller than B; B is taller than C. Who is shortest?',['A','B','C','Cannot say'],2,'C is shorter than both A and B.'],
+  ['Find the missing number: 5, 10, 20, 40, __',['45','60','70','80'],3,'Each number is doubled.'],
+  ['Which direction is opposite to North-East.'],
+  ['Book is to Read as Food is to:',['Cook','Eat','Buy','Serve'],1,'Food is eaten.'],
+  ['How many sides does a hexagon have?',['5','6','7','8'],1,'A hexagon has six sides.'],
+  ['If today is Monday, the day after 3 days is:',['Tuesday','Wednesday','Thursday','Friday'],2,'Three days after Monday is Thursday.'],
+  ['Choose the odd number:',['2','4','7','8'],2,'7 is odd; the others are even.']
+ ],
+ Computer:[
+  ['What does URL stand for?',['Uniform Resource Locator','Universal Record Link','User Route List','Unified Resource Line'],0,'URL means Uniform Resource Locator.'],
+  ['Which of these is an operating system?',['Python','Linux','HTML','Oracle'],1,'Linux is an operating system.'],
+  ['Which key is commonly used to refresh a webpage?',['F1','F2','F5','F12'],2,'F5 commonly refreshes a webpage.'],
+  ['1 byte equals:',['4 bits','8 bits','16 bits','32 bits'],1,'One byte contains 8 bits.'],
+  ['Which is an input device?',['Monitor','Printer','Keyboard','Speaker'],2,'A keyboard is an input device.'],
+  ['What does WWW stand for?',['World Wide Web','Wide World Web','Web World Window','World Web Wire'],0,'WWW means World Wide Web.'],
+  ['Which one is a database language?',['SQL','CSS','JPEG','HTTP'],0,'SQL is used to manage relational databases.'],
+  ['Which storage is generally non-volatile?',['RAM','Cache','SSD','Register'],2,'SSD retains data without power.'],
+  ['Which symbol commonly begins a formula in a spreadsheet?',['#','=', '@','&'],1,'Spreadsheet formulas commonly start with =.'],
+  ['Which is a web browser?',['Linux','Chrome','MySQL','Python'],1,'Chrome is a web browser.']
+ ]
+};
+const testDefinitions=[
+ ['SSC CHSL Mock Test 1','SSC'],['SSC CHSL Mock Test 2','SSC'],['SSC CHSL Mock Test 3','SSC'],['SSC CHSL Mock Test 4','SSC'],['SSC CHSL Mock Test 5','SSC'],
+ ['SSC CGL Mock Test 1','SSC'],['SSC CGL Mock Test 2','SSC'],['SSC CGL Mock Test 3','SSC'],['SSC MTS Mock Test 1','SSC'],['SSC MTS Mock Test 2','SSC'],
+ ['SSC GD Mock Test 1','SSC'],['SSC GD Mock Test 2','SSC'],['SSC CPO Mock Test 1','SSC'],['SSC CPO Mock Test 2','SSC'],['SSC Maths Practice 1','SSC'],
+ ['B.Tech CSE Fundamentals 1','B.Tech'],['B.Tech CSE Fundamentals 2','B.Tech'],['B.Tech Data Structures 1','B.Tech'],['B.Tech DBMS Basics 1','B.Tech'],['B.Tech Operating Systems 1','B.Tech'],
+ ['B.Tech Computer Networks 1','B.Tech'],['B.Tech Programming Basics 1','B.Tech'],['B.Tech Digital Logic 1','B.Tech'],['B.Tech Software Engineering 1','B.Tech'],['B.Tech Technical Aptitude 1','B.Tech'],
+ ['Polytechnic Electrical Basics 1','Polytechnic'],['Polytechnic Electrical Basics 2','Polytechnic'],['Polytechnic Mechanical Basics 1','Polytechnic'],['Polytechnic Civil Basics 1','Polytechnic'],['Polytechnic Engineering Science 1','Polytechnic'],
+ ['Polytechnic Workshop Basics 1','Polytechnic'],['Polytechnic Applied Physics 1','Polytechnic'],['Polytechnic Applied Maths 1','Polytechnic'],['Polytechnic Electronics 1','Polytechnic'],['Polytechnic Computer Basics 1','Polytechnic'],
+ ['Maths Practice Test 1','Subject'],['Maths Practice Test 2','Subject'],['English Practice Test 1','Subject'],['English Practice Test 2','Subject'],['General Studies Test 1','Subject'],
+ ['General Studies Test 2','Subject'],['Reasoning Practice Test 1','Subject'],['Reasoning Practice Test 2','Subject'],['Computer Awareness Test 1','Subject'],['Computer Awareness Test 2','Subject'],
+ ['Mixed Aptitude Test 1','Subject'],['Mixed Aptitude Test 2','Subject'],['English Grammar Test 1','Subject'],['Arithmetic Practice Test 1','Subject'],['General Science Test 1','Subject']
+];
+const bankFor=cat=>cat==='Subject'?null:banks[cat];
+function renderTests(){
+ const filter=document.querySelector('.filter.primary')?.dataset.filter||'all';
+ const term=$('testSearch').value.trim().toLowerCase();
+ $('testGrid').innerHTML='';
+ testDefinitions.forEach((item,i)=>{
+  const [name,cat]=item;
+  if(filter!=='all'&&filter!==cat)return;
+  if(term&&!name.toLowerCase().includes(term)&&!cat.toLowerCase().includes(term))return;
+  const bank=cat==='Subject'?(name.includes('Maths')?banks.Maths:name.includes('English')?banks.English:name.includes('Studies')||name.includes('Science')?banks.GS:name.includes('Reasoning')?banks.Reasoning:name.includes('Computer')?banks.Computer:[...banks.Maths,...banks.English,...banks.GS]):banks[cat];
+  const card=document.createElement('article');card.className='test-card';
+  card.innerHTML=`<div class="tag">${cat} • PRACTICE</div><h3>${name}</h3><p>${Math.min(10,bank.length)} sample questions • 10 minutes</p><button class="primary">Start Test</button>`;
+  card.querySelector('button').addEventListener('click',()=>startTest({name,questions:bank.slice(0,10)}));
+  $('testGrid').appendChild(card);
+ });
 }
-function closeAuth(){
-document.getElementById("authModal").style.display="none";
-}
-function closeAccount(){
-document.getElementById("accountModal").style.display="none";
-}
-function toggleAuthMode(){
-authMode = authMode === "signup" ? "login" : "signup";
-document.getElementById("authTitle").textContent = authMode === "signup" ? "Create Account" : "Login";
-document.getElementById("authSubmit").textContent = authMode === "signup" ? "Create Account" : "Login";
-document.getElementById("fullName").style.display = authMode === "signup" ? "block" : "none";
-document.getElementById("switchText").textContent = authMode === "signup" ? "Already have an account?" : "Don't have an account?";
-document.getElementById("switchLink").textContent = authMode === "signup" ? "Login" : "Sign Up";
-document.getElementById("authMessage").textContent = "";
-}
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.filter').forEach(b=>b.className='light filter');
+ btn.className='primary filter';renderTests();
+}));
+$('testSearch').addEventListener('input',renderTests);
+renderTests();
 
-function filterCourses(type,button){
-document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-document.querySelectorAll(".course-card").forEach(card=>{
-card.style.display = type==="all" || card.dataset.type===type ? "block" : "none";
+function showMessage(message){$('authMessage').textContent=message}
+window.openAuth=function(selectedMode){setMode(selectedMode);$('authModal').style.display='block'};
+function setMode(selectedMode){
+ mode=selectedMode;
+ $('modalTitle').textContent=mode==='signup'?'Create Account':'Welcome Back';
+ $('modalDescription').textContent=mode==='signup'?'Join LearnSetu and start learning.':'Login to your LearnSetu account.';
+ $('fullName').style.display=mode==='signup'?'block':'none';
+ $('phoneName').style.display=mode==='signup'?'block':'none';
+ $('emailSubmit').textContent=mode==='signup'?'Create Account':'Log In';
+ $('sendOtpBtn').textContent=mode==='signup'?'Send OTP & Create Account':'Send OTP';
+ $('switchAuth').textContent=mode==='signup'?'Already have an account? Log in':'New here? Create an account';
+ $('otpArea').style.display='none';$('otp').value='';pendingPhone='';showMessage('');
+}
+function setAuthMethod(method){
+ $('emailFields').classList.toggle('active',method==='email');
+ $('phoneFields').classList.toggle('active',method==='phone');
+ $('emailTab').classList.toggle('active',method==='email');
+ $('phoneTab').classList.toggle('active',method==='phone');showMessage('');
+}
+$('emailTab').addEventListener('click',()=>setAuthMethod('email'));
+$('phoneTab').addEventListener('click',()=>setAuthMethod('phone'));
+$('loginBtn').addEventListener('click',()=>{setAuthMethod('email');openAuth('login')});
+$('signupBtn').addEventListener('click',()=>{setAuthMethod('email');openAuth('signup')});
+$('accountBtn').addEventListener('click',()=>$('accountModal').style.display='block');
+$('closeModal').addEventListener('click',()=>$('authModal').style.display='none');
+$('closeAccount').addEventListener('click',()=>$('accountModal').style.display='none');
+$('switchAuth').addEventListener('click',()=>setMode(mode==='signup'?'login':'signup'));
+
+$('emailSubmit').addEventListener('click',async()=>{
+ const email=$('email').value.trim(),password=$('password').value,fullName=$('fullName').value.trim();
+ if(!email||!password){showMessage('Please enter your email and password.');return}
+ if(mode==='signup'&&!fullName){showMessage('Please enter your full name.');return}
+ if(password.length<6){showMessage('Password must be at least 6 characters.');return}
+ $('emailSubmit').disabled=true;showMessage('Please wait...');
+ try{
+  let result;
+  if(mode==='signup')result=await supabase.auth.signUp({email,password,options:{data:{full_name:fullName}}});
+  else result=await supabase.auth.signInWithPassword({email,password});
+  if(result.error)throw result.error;
+  if(mode==='signup'&&!result.data.session)showMessage('Account created! Please confirm your email, then log in.');
+  else{$('authModal').style.display='none';await updateAccount()}
+ }catch(error){showMessage(error.message||'Something went wrong.')}
+ finally{$('emailSubmit').disabled=false}
 });
+async function sendPhoneOtp(){
+ const phone=$('phone').value.trim(),fullName=$('phoneName').value.trim();
+ if(!/^\+[1-9]\d{7,14}$/.test(phone)){showMessage('Enter a valid number with country code, e.g. +919876543210');return}
+ if(mode==='signup'&&!fullName){showMessage('Please enter your full name.');return}
+ $('sendOtpBtn').disabled=true;showMessage('Sending OTP...');
+ try{
+  const result=await supabase.auth.signInWithOtp({phone,options:{shouldCreateUser:mode==='signup',data:mode==='signup'?{full_name:fullName}:undefined}});
+  if(result.error)throw result.error;
+  pendingPhone=phone;$('otpArea').style.display='block';showMessage('OTP sent. Check your phone.');
+ }catch(error){showMessage(error.message||'Unable to send OTP.')}
+ finally{$('sendOtpBtn').disabled=false}
 }
-
-function enroll(){
-openAuth();
-}
-
-async function logout(){
-if(!supabaseClient)return;
-const {error}=await supabaseClient.auth.signOut();
-if(error){alert(error.message);return;}
-closeAccount();
-alert("You have been logged out.");
-}
-
-document.getElementById("authForm").addEventListener("submit",async function(e){
-e.preventDefault();
-if(!supabaseClient){
-document.getElementById("authMessage").textContent="Supabase connection is not ready. Please check superbase.js.";
-return;
-}
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
-const fullName=document.getElementById("fullName").value.trim();
-const msg=document.getElementById("authMessage");
-const submit=document.getElementById("authSubmit");
-submit.disabled=true;
-msg.textContent="Please wait...";
-try{
-if(authMode==="signup"){
-const {data,error}=await supabaseClient.auth.signUp({
-email,password,
-options:{data:{full_name:fullName}}
+$('sendOtpBtn').addEventListener('click',sendPhoneOtp);
+$('resendOtpBtn').addEventListener('click',sendPhoneOtp);
+$('verifyOtpBtn').addEventListener('click',async()=>{
+ const token=$('otp').value.trim();
+ if(!pendingPhone){showMessage('Please request OTP first.');return}
+ if(!/^\d{6}$/.test(token)){showMessage('Enter the 6-digit OTP.');return}
+ $('verifyOtpBtn').disabled=true;showMessage('Verifying OTP...');
+ try{
+  const {data,error}=await supabase.auth.verifyOtp({phone:pendingPhone,token,type:'sms'});
+  if(error)throw error;
+  if(!data.session)throw new Error('No login session returned. Please try again.');
+  $('authModal').style.display='none';await updateAccount();
+ }catch(error){showMessage(error.message||'Invalid OTP.')}
+ finally{$('verifyOtpBtn').disabled=false}
 });
-if(error)throw error;
-msg.textContent=data.session ? "Account created successfully!" : "Account created. Please check your email for confirmation.";
-}else{
-const {error}=await supabaseClient.auth.signInWithPassword({email,password});
-if(error)throw error;
-msg.textContent="Login successful!";
-closeAuth();
+async function updateAccount(){
+ try{
+  const {data:{session},error}=await supabase.auth.getSession();if(error)throw error;
+  const loggedIn=!!session;
+  $('loginBtn').style.display=loggedIn?'none':'inline-block';
+  $('signupBtn').style.display=loggedIn?'none':'inline-block';
+  $('accountBtn').style.display=loggedIn?'inline-block':'none';
+  if(loggedIn)$('userEmail').textContent='Logged in as: '+(session.user.email||session.user.phone||'User');
+ }catch(error){console.error('Account status error:',error)}
 }
-}catch(error){
-msg.textContent=error.message || "Something went wrong.";
-}finally{
-submit.disabled=false;
-}
+$('logoutBtn').addEventListener('click',async()=>{
+ const {error}=await supabase.auth.signOut();if(error){alert(error.message);return}
+ $('accountModal').style.display='none';await updateAccount();
 });
+supabase.auth.onAuthStateChange(()=>{updateAccount()});
+document.querySelectorAll('.enroll').forEach(button=>button.addEventListener('click',()=>{
+ setAuthMethod('email');openAuth('login');showMessage('Please log in to access course enrollment. Enrollment is not connected yet.');
+}));
 
-async function showAccount(user){
-document.getElementById("accountInfo").textContent =
-"Email: "+(user.email || "Not available")+
-" | Name: "+(user.user_metadata?.full_name || "Student");
-document.getElementById("accountModal").style.display="flex";
+function startTest(test){
+ activeTest=test;currentQuestion=0;answers={};secondsLeft=600;
+ $('quizTitle').textContent=test.name;$('quizArea').classList.remove('hidden');$('quizResult').classList.add('hidden');
+ $('testModal').style.display='block';renderQuestion();updateTimer();
+ clearInterval(timerHandle);timerHandle=setInterval(()=>{
+  secondsLeft--;updateTimer();if(secondsLeft<=0)finishTest();
+ },1000);
 }
-
-(async function(){
-try{
-const module=await import("./superbase.js");
-supabaseClient=module.supabase;
-const {data:{session}}=await supabaseClient.auth.getSession();
-if(session)console.log("LearnSetu user session active.");
-supabaseClient.auth.onAuthStateChange((event,session)=>{
-if(event==="SIGNED_IN" && session){
-console.log("User signed in.");
+function updateTimer(){
+ const m=String(Math.floor(secondsLeft/60)).padStart(2,'0'),s=String(secondsLeft%60).padStart(2,'0');
+ $('timer').textContent=m+':'+s;
 }
-});
-}catch(error){
-console.error("Supabase connection error:",error);
+function renderQuestion(){
+ const q=activeTest.questions[currentQuestion];
+ $('questionCounter').textContent=`Question ${currentQuestion+1} of ${activeTest.questions.length}`;
+ $('questionText').textContent=q[0];$('options').innerHTML='';
+ q[1].forEach((option,index)=>{
+  const label=document.createElement('label');label.className='option';
+  const radio=document.createElement('input');radio.type='radio';radio.name='answer';radio.value=index;radio.checked=answers[currentQuestion]===index;
+  radio.addEventListener('change',()=>answers[currentQuestion]=index);
+  label.append(radio,document.createTextNode(option));$('options').appendChild(label);
+ });
+ $('prevQuestion').disabled=currentQuestion===0;
+ $('nextQuestion').classList.toggle('hidden',currentQuestion===activeTest.questions.length-1);
+ $('submitTest').classList.toggle('hidden',currentQuestion!==activeTest.questions.length-1);
 }
-})();
+$('prevQuestion').addEventListener('click',()=>{if(currentQuestion>0){currentQuestion--;renderQuestion()}});
+$('nextQuestion').addEventListener('click',()=>{if(currentQuestion<activeTest.questions.length-1){currentQuestion++;renderQuestion()}});
+$('submitTest').addEventListener('click',()=>finishTest());
+function finishTest(){
+ if(!activeTest)return;clearInterval(timerHandle);
+ let score=0;activeTest.questions.forEach((q,i)=>{if(answers[i]===q[2])score++});
+ const total=activeTest.questions.length,percent=Math.round(score/total*100);
+ $('quizArea').classList.add('hidden');$('quizResult').classList.remove('hidden');
+ $('quizResult').innerHTML=`<h3>Test Completed!</h3><p style="font-size:25px;font-weight:bold;margin:8px 0">${score} / ${total} (${percent}%)</p><p>Correct: ${score} | Incorrect or skipped: ${total-score}</p><hr style="margin:14px 0;border:0;border-top:1px solid #ddd"><h3>Answer Review</h3><div id="reviewList"></div><button class="primary" id="retryTest" style="margin-top:16px">Try Again</button>`;
+ const review=$('reviewList');
+ activeTest.questions.forEach((q,i)=>{
+  const item=document.createElement('div');item.style.margin='12px 0';
+  const chosen=answers[i]===undefined?'Not answered':q[1][answers[i]];
+  item.innerHTML=`<strong>${i+1}. ${escapeHtml(q[0])}</strong><p>Your answer: ${escapeHtml(String(chosen))}</p><p>Correct answer: ${escapeHtml(q[1][q[2]])}</p><p style="color:#586174">${escapeHtml(q[3])}</p>`;
+  review.appendChild(item);
+ });
+ $('retryTest').addEventListener('click',()=>startTest(activeTest));
+}
+function escapeHtml(value){return value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('closeTest').addEventListener('click',()=>{clearInterval(timerHandle);$('testModal').style.display='none'});
+['authModal','accountModal','testModal'].forEach(id=>$(id).addEventListener('click',e=>{
+ if(e.target===$(id)){if(id==='testModal')clearInterval(timerHandle);$(id).style.display='none'}
+}));
+updateAccount();
 </script>
-
 </body>
 </html>
