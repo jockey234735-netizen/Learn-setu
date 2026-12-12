@@ -266,9 +266,6 @@ html{overflow-y:auto;scroll-behavior:smooth}body{min-height:100%;overflow-x:hidd
 @keyframes dockSway{0%,100%{transform:translateX(0) translateY(0)}25%{transform:translateX(-4px) translateY(-2px)}50%{transform:translateX(0) translateY(-4px)}75%{transform:translateX(4px) translateY(-2px)}}
 .ls-social-rail a{animation:dockSway 3.8s ease-in-out infinite,softBlink 2.8s ease-in-out infinite;}
 @keyframes softBlink{0%,100%{box-shadow:0 5px 18px #17104418,0 0 0 0 #7667ff00}50%{box-shadow:0 7px 22px #5145cd25,0 0 0 3px #7667ff18}}
-.digital-notes-section{padding:42px 5%;scroll-margin-top:90px}.digital-notes-card{max-width:980px;margin:auto;padding:22px;border:1px solid var(--border,#e5e7eb);border-radius:22px;background:var(--card,#fff);box-shadow:0 12px 35px #25204a0d}.digital-notes-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.digital-notes-toolbar input{flex:1;min-width:220px}.digital-notes-card textarea{width:100%;min-height:220px;resize:vertical;padding:16px;border:1px solid var(--border,#ddd);border-radius:14px;background:var(--surface,#fff);color:inherit;font:inherit;line-height:1.65}.saved-digital-notes{margin-top:20px}.digital-notes-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}.digital-note-item{padding:12px;border:1px solid var(--border,#e5e7eb);border-radius:13px;background:var(--surface,#fafafa)}.digital-note-item button{margin:5px 5px 0 0}.digital-note-item strong{display:block;overflow-wrap:anywhere}@media(max-width:600px){.digital-notes-section{padding:28px 14px}.digital-notes-card{padding:14px}.digital-notes-toolbar>*{width:100%}}
-
-
 /* Calm interface: disable blinking/pulsing/moving animations on clickable buttons and social dock links. */
 button, a[role="button"], .ls-social-rail a, .ls-voice-dock button {
   animation: none !important;
@@ -280,7 +277,7 @@ button, a[role="button"], .ls-social-rail a, .ls-voice-dock button {
   <a class="logo" href="#home" aria-label="LearnSetu Home">LearnSetu<span>.</span></a>
   <button class="menu-toggle light" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰ Menu</button>
   <nav id="mainNav">
-    <a href="#home">Home</a><a href="#examFolders">Exam Folders</a><a href="#notes">Notes</a><a href="#digital-notes">Digital Notes</a><a href="#tests">LearnSetu Mock Tests</a><a href="#courses">Courses</a><a href="#quicklinks">Useful Links</a><a href="#ai-doubt">AI Doubt Solver</a>
+    <a href="#home">Home</a><a href="#examFolders">Exam Folders</a><a href="#notes">Notes</a><a href="#notes">Digital Notes</a><a href="#tests">LearnSetu Mock Tests</a><a href="#courses">Courses</a><a href="#quicklinks">Useful Links</a><a href="#ai-doubt">AI Doubt Solver</a>
   </nav>
   <div class="header-actions">
     <button class="light" id="loginBtn">Log in</button>
@@ -289,9 +286,9 @@ button, a[role="button"], .ls-social-rail a, .ls-voice-dock button {
   </div>
 </header>
 <div class="global-search-wrap" id="globalSearchWrap">
- <div class="global-search"><span class="search-symbol">⌕</span><input id="globalSearch" type="search" placeholder="Search notes, courses, mock tests, folders, useful links..." autocomplete="off" aria-label="Search all LearnSetu"><button id="globalMic" type="button" title="Search by voice" aria-label="Voice search">🎙️</button><button id="globalSearchClear" type="button" title="Clear search">✕</button></div>
+ <form class="global-search" id="globalSearchForm" role="search"><span class="search-symbol" aria-hidden="true">⌕</span><input id="globalSearch" type="search" placeholder="Search anything: notes, chapters, courses, tests, subjects..." autocomplete="off" aria-label="Search all LearnSetu"><button id="globalSearchButton" type="submit" title="Search" aria-label="Search">🔍</button><button id="globalMic" type="button" title="Search by voice" aria-label="Voice search">🎙️</button><button id="globalSearchClear" type="button" title="Clear search">✕</button></form>
  <div id="globalSearchResults" class="global-search-results" hidden></div>
- <p class="search-hint">Type or tap 🎙️ and speak — search across all LearnSetu content.</p>
+ <p class="search-hint">Type and press Enter, click 🔍, or tap 🎙️ to search all LearnSetu content.</p>
 </div>
 
 <div class="hero" id="home">
@@ -339,16 +336,6 @@ button, a[role="button"], .ls-social-rail a, .ls-voice-dock button {
     <article class="course visual-course" data-course-type="paid"><div class="course-cover"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85" alt="Power BI analytics"><span class="cover-label premium-label">PREMIUM SKILL</span><span class="cover-icon">📈</span></div><div class="visual-course-body"><div class="course-meta"><span class="paid-chip">PREMIUM COURSE</span><span>📉 Analytics</span></div><h3>Power BI & Data Analytics</h3><p>Data cleaning, modelling, DAX basics, visual reports and dashboards.</p><div class="course-bottom"><strong class="paid-price">₹500 <small>one-time</small></strong><button class="primary open-course" data-course="powerbi">View Preview <span>→</span></button></div></div><a class="buy-course" href="https://razorpay.me/@vipinkumarupadhyay?amount=bd6mwPoVV2sRePhB8DGUcw%3D%3D" target="_blank" rel="noopener noreferrer">Unlock Full Course — ₹500</a></article>
     <article class="course visual-course" data-course-type="paid"><div class="course-cover"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=85" alt="Cyber security technology"><span class="cover-label premium-label">PREMIUM SKILL</span><span class="cover-icon">🛡️</span></div><div class="visual-course-body"><div class="course-meta"><span class="paid-chip">PREMIUM COURSE</span><span>🛡️ Technology</span></div><h3>Cyber Security Basics</h3><p>Security principles, safe networks, threat awareness and defensive practices.</p><div class="course-bottom"><strong class="paid-price">₹500 <small>one-time</small></strong><button class="primary open-course" data-course="cyber">View Preview <span>→</span></button></div></div><a class="buy-course" href="https://razorpay.me/@vipinkumarupadhyay?amount=bd6mwPoVV2sRePhB8DGUcw%3D%3D" target="_blank" rel="noopener noreferrer">Unlock Full Course — ₹500</a></article>
   <p class="payment-note">Every premium course is priced at ₹500. Payment verification is required before full course access is enabled.</p>
-</section>
-
-<section id="digital-notes" class="digital-notes-section">
- <div class="section-title"><span class="eyebrow">YOUR PERSONAL STUDY SPACE</span><h2>📝 LearnSetu Digital Notes</h2><p>Apne notes likho, save karo, dobara kholo aur PDF/print ke liye download karo. Notes isi browser mein save rahenge.</p></div>
- <div class="digital-notes-card">
-  <div class="digital-notes-toolbar"><input id="digitalNoteTitle" type="text" maxlength="100" placeholder="Note ka title likhein…" aria-label="Digital note title"><button class="primary" id="saveDigitalNote" type="button">💾 Save Note</button><button class="light" id="newDigitalNote" type="button">＋ New</button></div>
-  <textarea id="digitalNoteBody" rows="9" placeholder="Yahan apne class notes, formulas, important points ya revision notes likhein…" aria-label="Digital note content"></textarea>
-  <div class="digital-notes-toolbar"><span id="digitalNoteStatus" class="small-note" aria-live="polite">Your notes are private to this browser on this device.</span><button class="light" id="downloadDigitalNote" type="button">⬇ Download .txt</button><button class="light" id="printDigitalNote" type="button">🖨 Save as PDF</button></div>
-  <div class="saved-digital-notes"><h3>📚 My Saved Digital Notes</h3><div id="digitalNotesList" class="digital-notes-list"><p class="small-note">Abhi koi note save nahi hai.</p></div></div>
- </div>
 </section>
 
 <section id="tests" class="test-section">
@@ -1021,8 +1008,6 @@ function downloadTestReport(report,questions,userAnswers){
 @keyframes dockSway{0%,100%{transform:translateX(0) translateY(0)}25%{transform:translateX(-4px) translateY(-2px)}50%{transform:translateX(0) translateY(-4px)}75%{transform:translateX(4px) translateY(-2px)}}
 .ls-social-rail a{animation:dockSway 3.8s ease-in-out infinite,softBlink 2.8s ease-in-out infinite;}
 @keyframes softBlink{0%,100%{box-shadow:0 5px 18px #17104418,0 0 0 0 #7667ff00}50%{box-shadow:0 7px 22px #5145cd25,0 0 0 3px #7667ff18}}
-.digital-notes-section{padding:42px 5%;scroll-margin-top:90px}.digital-notes-card{max-width:980px;margin:auto;padding:22px;border:1px solid var(--border,#e5e7eb);border-radius:22px;background:var(--card,#fff);box-shadow:0 12px 35px #25204a0d}.digital-notes-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.digital-notes-toolbar input{flex:1;min-width:220px}.digital-notes-card textarea{width:100%;min-height:220px;resize:vertical;padding:16px;border:1px solid var(--border,#ddd);border-radius:14px;background:var(--surface,#fff);color:inherit;font:inherit;line-height:1.65}.saved-digital-notes{margin-top:20px}.digital-notes-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}.digital-note-item{padding:12px;border:1px solid var(--border,#e5e7eb);border-radius:13px;background:var(--surface,#fafafa)}.digital-note-item button{margin:5px 5px 0 0}.digital-note-item strong{display:block;overflow-wrap:anywhere}@media(max-width:600px){.digital-notes-section{padding:28px 14px}.digital-notes-card{padding:14px}.digital-notes-toolbar>*{width:100%}}
-
 </style></head><body><h1>LearnSetu — Test Report</h1><p>${escapeHtml(report.name)} · ${escapeHtml(report.date)}</p><p class="score">Score: ${report.score}/${report.total} (${report.percent}%)</p><p>Subject: ${escapeHtml(report.subject)} · Difficulty: ${escapeHtml(report.difficulty)}</p><h2>Answer Analysis</h2><table><thead><tr><th>Question</th><th>Your Answer</th><th>Correct Answer</th><th>Explanation</th></tr></thead><tbody>${rows}</tbody></table><p>Generated by LearnSetu. Use browser Print → Save as PDF.</p><script>window.onload=()=>window.print()<\/script>
 
 
@@ -1054,11 +1039,11 @@ aiInput.addEventListener('keydown',(e)=>{if(e.key==='Enter'&&!e.shiftKey){e.prev
 
 // LearnSetu universal search: notes, courses, mock tests, folders and useful links.
 const examFolders=[['SSC','📝','CHSL, CGL, MTS, GD, CPO'],['Railway','🚆','RRB NTPC, Group D, ALP'],['B.Tech','💻','CSE, IT, ECE, engineering'],['College','🎓','MBA, MCA, BBA, B.Com'],['Polytechnic','🛠️','Diploma branches'],['Subject','📚','Maths, English, GS, Reasoning']];
-const noteCategoryFor=id=>({quant:'SSC / Railway / Maths',python:'Skills / Programming',ds:'B.Tech / Computer Science',cs:'B.Tech / Computer Science',reasoning:'SSC / Railway / Reasoning',english:'SSC / Railway / English',gsgk:'SSC / Railway / General Studies',college:'College / MBA / MCA / BBA / B.Com',polytechnic:'Polytechnic / Diploma Engineering'})[id]||'LearnSetu Notes';
+const noteCategoryFor=id=>({quant:'SSC / Railway / Maths',python:'Skills / Programming',ds:'B.Tech / Computer Science',cs:'B.Tech / Computer Science',reasoning:'SSC / Railway / Reasoning',english:'SSC / Railway / English',gsgk:'SSC / Railway / General Studies',college:'College / MBA / MCA / BBA / B.Com',polytechnic:'Polytechnic / Diploma Engineering',excel:'Skills / MS Excel',powerbi:'Skills / Power BI / Data Analytics',cyber:'Skills / Cyber Security'})[id]||'LearnSetu Notes';
 let activeNotesFolder='all';
 function noteBelongsTo(id,category){
  if(category==='all')return true;
- const map={SSC:['quant','reasoning','english','gsgk'],Railway:['quant','reasoning','english','gsgk'],'B.Tech':['ds','cs'],College:['college'],Polytechnic:['polytechnic'],Subject:['quant','reasoning','english','gsgk']};
+ const map={SSC:['quant','reasoning','english','gsgk'],Railway:['quant','reasoning','english','gsgk'],'B.Tech':['ds','cs','python'],College:['college','python','excel','powerbi','cyber'],Polytechnic:['polytechnic','quant','cs'],Subject:['quant','reasoning','english','gsgk','ds','cs','python','college','polytechnic','excel','powerbi','cyber']};
  return (map[category]||[]).includes(id);
 }
 function renderNotes(term='',category=activeNotesFolder){
@@ -1084,17 +1069,27 @@ document.querySelectorAll('.mock-folder').forEach(btn=>btn.addEventListener('cli
 }));
 // Universal live search.
 const globalSearch=$('globalSearch'),globalResults=$('globalSearchResults');
-function runGlobalSearch(raw){const q=(raw||'').trim().toLowerCase();globalResults.innerHTML='';if(!q){globalResults.hidden=true;return;}
+function runGlobalSearch(raw){
+ const q=(raw||'').trim().toLowerCase();globalResults.innerHTML='';if(!q){globalResults.hidden=true;return;}
  const results=[];const add=(icon,title,desc,action)=>results.push({icon,title,desc,action});
- examFolders.forEach(([name,icon,desc])=>{if((name+' '+desc).toLowerCase().includes(q))add(icon,name+' Folder',desc,()=>{document.querySelector(`[data-folder="${name}"]`)?.click();location.hash='#examFolders';});});
- Object.entries(courseLibrary).forEach(([id,c])=>c.chapters.forEach((ch,i)=>{if((c.title+' '+ch.title+' '+noteCategoryFor(id)+' '+ch.html.replace(/<[^>]*>/g,' ')).toLowerCase().includes(q))add('📘',ch.title,c.title+' · '+noteCategoryFor(id),()=>{openCourse(id);activeLesson=i;renderLesson(i);});}));
- testDefinitions.forEach(([name,cat])=>{if((name+' '+cat).toLowerCase().includes(q))add('🧪',name,cat+' Mock Test',()=>{const f=document.querySelector(`.filter[data-filter="${cat}"]`);f?.click();$('testSearch').value=name;renderTests();location.hash='#tests';});});
- document.querySelectorAll('.visual-course').forEach(card=>{if(card.innerText.toLowerCase().includes(q)){const b=card.querySelector('.open-course');if(b)add('🎓',card.querySelector('h3')?.innerText||'Course',card.innerText.replace(/\s+/g,' ').slice(0,100),()=>b.click());}});
- document.querySelectorAll('#quicklinks a').forEach(a=>{if((a.innerText+' '+a.href).toLowerCase().includes(q))add('🔗',a.innerText,'Useful link',()=>window.open(a.href,'_blank','noopener'));});
- const unique=results.filter((r,i)=>results.findIndex(x=>x.title===r.title&&x.desc===r.desc)===i).slice(0,35);
- if(!unique.length){globalResults.innerHTML='<p class="small-note" style="padding:12px">Kuch nahi mila. Dusra keyword try karein.</p>';}
- unique.forEach(r=>{const b=document.createElement('button');b.className='search-result';b.innerHTML=`<span>${r.icon}</span><span><b>${escapeHtml(r.title)}</b><small>${escapeHtml(r.desc)}</small></span>`;b.addEventListener('click',()=>{globalResults.hidden=true;globalSearch.value='';r.action();});globalResults.appendChild(b);});globalResults.hidden=false;
+ const terms=q.split(/\s+/).filter(Boolean);
+ const matches=text=>{const hay=String(text||'').toLowerCase();return hay.includes(q)||terms.every(t=>hay.includes(t));};
+ examFolders.forEach(([name,icon,desc])=>{if(matches(name+' '+desc+' exam preparation folder'))add(icon,name+' Folder',desc,()=>{document.querySelector(`[data-folder="${name}"]`)?.click();location.hash='#examFolders';});});
+ Object.entries(courseLibrary).forEach(([id,c])=>{
+  if(matches(c.title+' '+c.subtitle+' '+noteCategoryFor(id)+' course notes chapters'))add('🎓',c.title+' — Course',c.subtitle||noteCategoryFor(id),()=>{openCourse(id);});
+  c.chapters.forEach((ch,i)=>{const plain=(ch.html||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ');if(matches(c.title+' '+ch.title+' '+noteCategoryFor(id)+' '+plain))add('📘',ch.title,c.title+' · '+noteCategoryFor(id),()=>{openCourse(id);activeLesson=i;renderLesson(i);});});
+ });
+ testDefinitions.forEach(([name,cat])=>{if(matches(name+' '+cat+' mock test practice quiz'))add('🧪',name,cat+' Mock Test',()=>{const f=document.querySelector(`.filter[data-filter="${cat}"]`);f?.click();$('testSearch').value=name;renderTests();location.hash='#tests';});});
+ document.querySelectorAll('.visual-course').forEach(card=>{if(matches(card.innerText)){const b=card.querySelector('.open-course');if(b)add('🎓',card.querySelector('h3')?.innerText||'Course',card.innerText.replace(/\s+/g,' ').slice(0,130),()=>b.click());}});
+ document.querySelectorAll('#quicklinks a').forEach(a=>{if(matches(a.innerText+' '+a.href))add('🔗',a.innerText,'Useful link',()=>window.open(a.href,'_blank','noopener'));});
+ // Search other visible site content too, so navigation and feature labels are discoverable.
+ document.querySelectorAll('main section, body > section, .welcome-strip, .hero').forEach(sec=>{if(matches(sec.innerText)){const heading=sec.querySelector('h1,h2,h3');const title=heading?.innerText||'LearnSetu information';const id=sec.id;if(!results.some(r=>r.title===title))add('📂',title,'Open section',()=>{if(id)location.hash='#'+id;sec.scrollIntoView({behavior:'smooth',block:'start'});});}});
+ const unique=results.filter((r,i)=>results.findIndex(x=>x.title===r.title&&x.desc===r.desc)===i).slice(0,50);
+ if(!unique.length){globalResults.innerHTML='<div class="notes-empty"><b>इस शब्द का सीधा परिणाम नहीं मिला।</b><br>कोर्स का नाम, विषय, चैप्टर या छोटा keyword लिखकर देखें। उपलब्ध सभी Notes और Courses नीचे Notes Library में भी मिलेंगे।</div>';}
+ unique.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='search-result';b.innerHTML=`<span>${r.icon}</span><span><b>${escapeHtml(r.title)}</b><small>${escapeHtml(r.desc)}</small></span>`;b.addEventListener('click',()=>{globalResults.hidden=true;globalSearch.value='';r.action();});globalResults.appendChild(b);});globalResults.hidden=false;
 }
+$('globalSearchForm').addEventListener('submit',e=>{e.preventDefault();runGlobalSearch(globalSearch.value);globalSearch.focus();});
+$('globalSearchButton').addEventListener('click',e=>{e.preventDefault();runGlobalSearch(globalSearch.value);});
 globalSearch.addEventListener('input',e=>runGlobalSearch(e.target.value));$('globalSearchClear').addEventListener('click',()=>{globalSearch.value='';globalResults.hidden=true;globalSearch.focus()});
 document.addEventListener('click',e=>{if(!e.target.closest('#globalSearchWrap'))globalResults.hidden=true;});
 const SearchRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -1199,24 +1194,6 @@ updateAccount();
 })();
 
 
-// LearnSetu Digital Notes: local browser storage, edit, delete and export.
-(()=>{
- const $id=id=>document.getElementById(id);const title=$id('digitalNoteTitle'),body=$id('digitalNoteBody'),list=$id('digitalNotesList'),status=$id('digitalNoteStatus');
- if(!title||!body||!list)return;
- const KEY='learnsetu-digital-notes-v1';let notes=[];let activeId=null;
- try{notes=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(notes))notes=[];}catch(e){notes=[];}
- const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(notes));status.textContent='Saved on this browser and device.';}catch(e){status.textContent='Browser storage full or unavailable. Download your note to keep a copy.';}};
- const safe=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function render(){if(!notes.length){list.innerHTML='<p class="small-note">Abhi koi note save nahi hai.</p>';return;}list.innerHTML=notes.slice().sort((a,b)=>b.updated-a.updated).map(n=>`<article class="digital-note-item"><strong>${safe(n.title||'Untitled note')}</strong><p class="small-note">${new Date(n.updated).toLocaleString()}</p><button class="light" data-open-note="${n.id}">Open</button><button class="light" data-delete-note="${n.id}">Delete</button></article>`).join('');}
- function reset(){activeId=null;title.value='';body.value='';status.textContent='New note — write and save.';}
- $id('saveDigitalNote')?.addEventListener('click',()=>{const text=body.value.trim();if(!text){status.textContent='Pehle note mein kuch likhein.';body.focus();return;}const now=Date.now();let n=notes.find(x=>x.id===activeId);if(n){n.title=title.value.trim()||'Untitled note';n.body=text;n.updated=now;}else{n={id:String(now)+'-'+Math.random().toString(36).slice(2,7),title:title.value.trim()||'Untitled note',body:text,updated:now};notes.push(n);activeId=n.id;}persist();render();});
- $id('newDigitalNote')?.addEventListener('click',reset);
- list.addEventListener('click',e=>{const open=e.target.closest('[data-open-note]');const del=e.target.closest('[data-delete-note]');if(open){const n=notes.find(x=>x.id===open.dataset.openNote);if(n){activeId=n.id;title.value=n.title;body.value=n.body;status.textContent='Saved note opened. Edit and Save Note to update.';}}if(del){notes=notes.filter(x=>x.id!==del.dataset.deleteNote);if(activeId===del.dataset.deleteNote)reset();persist();render();}});
- function current(){return {title:title.value.trim()||'LearnSetu Digital Note',body:body.value.trim()};}
- $id('downloadDigitalNote')?.addEventListener('click',()=>{const n=current();if(!n.body){status.textContent='Download se pehle note likhein.';return;}const blob=new Blob([n.title+'\n\n'+n.body],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(n.title.replace(/[^a-z0-9-_ ]/gi,'').trim()||'learnsetu-note')+'.txt';a.click();URL.revokeObjectURL(url);});
- $id('printDigitalNote')?.addEventListener('click',()=>{const n=current();if(!n.body){status.textContent='Print se pehle note likhein.';return;}const w=window.open('','_blank');if(!w){status.textContent='Popup allow karke phir try karein.';return;}w.document.write('<!doctype html><html><head><title>'+safe(n.title)+'</title><style>body{font:16px/1.7 Arial;padding:36px;white-space:pre-wrap}h1{font-size:24px}</style></head><body><h1>'+safe(n.title)+'</h1><div>'+safe(n.body)+'</div><script>window.onload=()=>window.print()<\/script></body></html>');w.document.close();});
- render();
-})();
 
 </script>
 <!-- LearnSetu floating study voice controls: reads the open lesson and opens spoken searches -->
