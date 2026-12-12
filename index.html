@@ -3,68 +3,79 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="LearnSetu - Learn, Grow, Succeed">
-<title>LearnSetu | Learn, Grow, Succeed</title>
+<meta name="description" content="LearnSetu - Learn, Grow, Succeed. Online courses for students and professionals.">
+<title>LearnSetu - Learn, Grow, Succeed</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f7f8fc;color:#182033}
-header{background:white;padding:17px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #0001;position:sticky;top:0;z-index:5}
-.logo{font-size:26px;font-weight:800;color:#5145cd}
-nav a{margin:0 12px;text-decoration:none;color:#444;font-weight:600}
-button{border:0;padding:12px 19px;border-radius:9px;cursor:pointer;font-weight:bold}
-button:disabled{opacity:.6;cursor:not-allowed}
-.primary{background:#5145cd;color:white}
-.light{background:#eeeaff;color:#5145cd}
-.hero{padding:85px 8%;background:linear-gradient(120deg,#eeedff,#f9faff);text-align:center}
-.hero h1{font-size:48px;margin-bottom:18px}
-.hero h1 span{color:#5145cd}
-.hero p{font-size:18px;color:#626b7d;margin-bottom:25px;line-height:1.6}
-section{padding:55px 8%}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#f7f8ff;color:#20233a;line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{background:#fff;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px #0001}
+nav{max-width:1150px;margin:auto;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:26px;font-weight:800;color:#5b4bdb}
+.navlinks{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.navlinks a{font-weight:600;font-size:14px}
+.btn{display:inline-block;border:0;border-radius:9px;padding:12px 20px;background:#5b4bdb;color:white;font-weight:bold;cursor:pointer}
+.btn:hover{opacity:.88}
+.btn-light{background:#fff;color:#5b4bdb}
+.container{max-width:1150px;margin:auto;padding:55px 20px}
+.hero{background:linear-gradient(120deg,#21165f,#6555df);color:#fff;padding:85px 20px}
+.hero-inner{max-width:1150px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr;gap:35px;align-items:center}
+.hero h1{font-size:46px;line-height:1.15;margin-bottom:18px}
+.hero p{font-size:18px;margin-bottom:25px;color:#e5e2ff}
+.hero img{width:100%;height:310px;object-fit:cover;border-radius:22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px}
+.stat{background:#ffffff20;padding:15px;border-radius:12px;text-align:center}
+.stat strong{font-size:25px;display:block}
 .section-title{text-align:center;margin-bottom:30px}
-.section-title h2{font-size:32px;margin-bottom:10px}
-.section-title p{color:#697386}
-.stats{display:flex;justify-content:center;gap:55px;flex-wrap:wrap;padding:30px}
-.stat{text-align:center}
-.stat h2{color:#5145cd;font-size:30px}
-.stat p{color:#697386;margin-top:5px}
+.section-title h2{font-size:32px;color:#29235c}
+.section-title p{color:#777}
 .filters{text-align:center;margin-bottom:25px}
-.filters button{margin:5px}
-.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
-.course{background:white;padding:24px;border-radius:15px;box-shadow:0 5px 22px #0001}
-.tag{color:#5145cd;font-weight:bold;font-size:13px}
-.course h3{margin:15px 0 10px}
-.course p{color:#697386;line-height:1.5}
-.price{font-size:20px;font-weight:bold;margin:18px 0}
-.course button{width:100%}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
-.feature{background:white;padding:25px;border-radius:14px}
-.feature h3{margin-bottom:10px}
-.feature p{color:#697386;line-height:1.5}
-.cta{background:#5145cd;color:white;text-align:center;border-radius:18px;padding:45px 20px}
-.cta p{margin:12px 0 20px}
-footer{background:#15182a;color:white;padding:30px;text-align:center;line-height:1.8}
-.modal{display:none;position:fixed;inset:0;background:#0009;z-index:20;padding:20px;overflow:auto}
-.modal-box{background:white;max-width:420px;margin:7vh auto;padding:28px;border-radius:16px}
-.modal-box h2{margin:15px 0}
-.modal-box input{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
-.modal-box button{width:100%;margin-top:10px}
-.close{float:right;width:auto!important;background:#eee;padding:7px 12px}
-.message{margin-top:12px;color:#5145cd;line-height:1.5}
-#accountBtn{display:none}
-.auth-tabs{display:flex;gap:8px;margin:20px 0}
-.auth-tabs button{width:50%;margin:0}
-.auth-tabs button.active{background:#5145cd;color:white}
-.auth-tabs button:not(.active){background:#eeeaff;color:#5145cd}
-.auth-fields{display:none}
-.auth-fields.active{display:block}
-.small-note{font-size:12px;color:#697386;line-height:1.5;margin-top:8px}
-@media(max-width:650px){
-header{padding:15px 4%;flex-wrap:wrap;gap:12px}
-nav{display:none}
-.hero h1{font-size:34px}
-.hero{padding:65px 5%}
-section{padding:40px 5%}
+.filters button{margin:5px;border:1px solid #ddd;background:#fff;padding:9px 18px;border-radius:20px;cursor:pointer}
+.filters button.active{background:#5b4bdb;color:white}
+.course-grid,.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.course-card,.feature-card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 5px 22px #25245b12}
+.course-card img{width:100%;height:190px;object-fit:cover}
+.course-content{padding:20px}
+.course-content h3{margin-bottom:8px}
+.course-content p{color:#777;font-size:14px;margin-bottom:15px}
+.price{color:#5b4bdb;font-weight:bold;margin-bottom:12px}
+.feature-card{padding:25px;text-align:center}
+.feature-icon{font-size:35px;margin-bottom:10px}
+.feature-card p{color:#777;font-size:14px}
+.cta{background:linear-gradient(120deg,#5b4bdb,#302477);color:#fff;text-align:center;border-radius:20px;padding:45px 20px}
+.cta h2{font-size:30px;margin-bottom:12px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.contact-card{background:white;border-radius:16px;padding:25px;box-shadow:0 5px 22px #25245b12}
+.contact-card h3{margin-bottom:15px;color:#302477}
+.contact-line{padding:12px 0;border-bottom:1px solid #eee}
+.contact-line a{color:#5142c5;font-weight:bold}
+.whatsapp-link{display:inline-flex;align-items:center;gap:9px;background:#25D366;color:#fff;padding:12px 17px;border-radius:10px;font-weight:bold;margin:8px 5px 0 0}
+.wa-icon{width:23px;height:23px;fill:currentColor}
+footer{background:#17152f;color:white;padding:40px 20px;text-align:center}
+footer a{color:#d5d0ff;margin:0 9px}
+footer p{margin:8px 0;color:#ccc}
+.owner{color:#dedaff;font-size:20px;font-weight:bold}
+.floating-wa{position:fixed;right:18px;bottom:20px;background:#25D366;color:white;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 15px #0003;z-index:200}
+.floating-wa svg{width:32px;height:32px;fill:white}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:300;align-items:center;justify-content:center;padding:15px}
+.modal-box{background:white;padding:25px;border-radius:16px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
+.modal-box h2{margin-bottom:15px}
+.modal-box input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px}
+.modal-box button{margin-top:10px}
+.close{float:right;cursor:pointer;font-size:24px}
+.message{margin-top:12px;font-size:14px;color:#5142c5}
+.faq-item{background:#fff;padding:18px;margin:10px 0;border-radius:10px;box-shadow:0 3px 12px #00000009}
+.faq-item summary{font-weight:bold;cursor:pointer}
+@media(max-width:750px){
+.hero-inner{grid-template-columns:1fr}
+.hero h1{font-size:36px}
+.course-grid,.feature-grid,.contact-grid{grid-template-columns:1fr}
+.navlinks{gap:10px}
+.navlinks a{font-size:13px}
+.stats{grid-template-columns:repeat(3,1fr)}
+.container{padding:40px 16px}
 }
 </style>
 </head>
@@ -72,557 +83,294 @@ section{padding:40px 5%}
 <body>
 
 <header>
-<div class="logo">LearnSetu</div>
 <nav>
+<a href="#home" class="logo">LearnSetu</a>
+<div class="navlinks">
 <a href="#home">Home</a>
 <a href="#courses">Courses</a>
 <a href="#features">Features</a>
-</nav>
-<div>
-<button class="light" id="loginBtn">Log in</button>
-<button class="primary" id="signupBtn">Join Free</button>
-<button class="primary" id="accountBtn">My Account</button>
+<a href="#contact">Contact</a>
+<button class="btn" onclick="openAuth()">Login / Join Free</button>
 </div>
+</nav>
 </header>
 
-<div class="hero" id="home">
-<h1>Learn Today. <span>Lead Tomorrow.</span></h1>
-<p>Learn new skills, prepare for exams and build your future with LearnSetu.</p>
-<button class="primary" onclick="openAuth('signup')">Start Learning</button>
-</div>
-
+<section class="hero" id="home">
+<div class="hero-inner">
+<div>
+<h1>Learn Today.<br>Lead Tomorrow.</h1>
+<p>LearnSetu - Your learning partner. Learn new skills, prepare for exams and build your future.</p>
+<button class="btn btn-light" onclick="document.getElementById('courses').scrollIntoView()">Explore Courses</button>
 <div class="stats">
-<div class="stat"><h2>Courses</h2><p>Learn new skills</p></div>
-<div class="stat"><h2>Anytime</h2><p>Learn at your pace</p></div>
-<div class="stat"><h2>Online</h2><p>Learn from anywhere</p></div>
+<div class="stat"><strong>100%</strong>Learning Focus</div>
+<div class="stat"><strong>24/7</strong>Access</div>
+<div class="stat"><strong>Free</strong>Resources</div>
 </div>
+</div>
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=85" alt="Students learning together">
+</div>
+</section>
 
-<section id="courses">
+<section class="container" id="courses">
 <div class="section-title">
 <h2>Explore Our Courses</h2>
 <p>Choose a course and start learning today.</p>
 </div>
 
 <div class="filters">
-<button class="primary filter" data-filter="all">All Courses</button>
-<button class="light filter" data-filter="free">Free</button>
-<button class="light filter" data-filter="paid">Paid</button>
+<button class="active" onclick="filterCourses('all',this)">All Courses</button>
+<button onclick="filterCourses('free',this)">Free Courses</button>
+<button onclick="filterCourses('paid',this)">Paid Courses</button>
 </div>
 
-<div class="courses">
-<div class="course" data-type="free">
-<div class="tag">FREE COURSE</div>
+<div class="course-grid">
+<div class="course-card" data-type="free">
+<img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=800&q=80" alt="Mathematics">
+<div class="course-content">
 <h3>Quantitative Aptitude</h3>
-<p>Build your mathematics and competitive exam skills.</p>
-<div class="price">Free</div>
-<button class="primary enroll">Explore Course</button>
+<p>Learn mathematics, calculation tricks and competitive exam concepts.</p>
+<div class="price">FREE</div>
+<button class="btn" onclick="enroll()">Start Learning</button>
+</div>
 </div>
 
-<div class="course" data-type="paid">
-<div class="tag">POPULAR COURSE</div>
+<div class="course-card" data-type="paid">
+<img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=80" alt="Programming">
+<div class="course-content">
 <h3>Python Programming</h3>
-<p>Learn Python programming from beginner to advanced level.</p>
+<p>Start coding with Python and build your programming skills.</p>
 <div class="price">₹499</div>
-<button class="primary enroll">Explore Course</button>
+<button class="btn" onclick="enroll()">Enroll Now</button>
+</div>
 </div>
 
-<div class="course" data-type="free">
-<div class="tag">FREE COURSE</div>
+<div class="course-card" data-type="free">
+<img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80" alt="Mathematics course">
+<div class="course-content">
 <h3>Mathematics</h3>
-<p>Understand essential mathematics concepts step by step.</p>
-<div class="price">Free</div>
-<button class="primary enroll">Explore Course</button>
+<p>Understand important mathematical concepts with practice.</p>
+<div class="price">FREE</div>
+<button class="btn" onclick="enroll()">Start Learning</button>
+</div>
 </div>
 </div>
 </section>
 
-<section id="features">
+<section class="container" id="features">
 <div class="section-title">
-<h2>Why LearnSetu?</h2>
-<p>A simple platform for your learning journey.</p>
+<h2>Why Choose LearnSetu?</h2>
+<p>Smart learning for a better future.</p>
 </div>
-
-<div class="features">
-<div class="feature"><h3>📚 Quality Learning</h3><p>Learn important concepts with structured courses.</p></div>
-<div class="feature"><h3>🎯 Exam Preparation</h3><p>Prepare for school, college and competitive exams.</p></div>
-<div class="feature"><h3>💻 Learn Online</h3><p>Access your learning platform from your device.</p></div>
+<div class="feature-grid">
+<div class="feature-card"><div class="feature-icon">🎓</div><h3>Quality Learning</h3><p>Learn important concepts in a simple way.</p></div>
+<div class="feature-card"><div class="feature-icon">📱</div><h3>Mobile Friendly</h3><p>Learn from your mobile or computer anytime.</p></div>
+<div class="feature-card"><div class="feature-icon">🚀</div><h3>Career Growth</h3><p>Build knowledge and improve your skills.</p></div>
+<div class="feature-card"><div class="feature-icon">📝</div><h3>Exam Preparation</h3><p>Prepare with useful learning resources.</p></div>
+<div class="feature-card"><div class="feature-icon">💡</div><h3>Easy Learning</h3><p>Simple and student-friendly learning experience.</p></div>
+<div class="feature-card"><div class="feature-icon">🤝</div><h3>Student Support</h3><p>Contact our team whenever you need help.</p></div>
 </div>
 </section>
 
-<section>
+<section class="container">
 <div class="cta">
 <h2>Start Your Learning Journey</h2>
-<p>Create your free account with LearnSetu.</p>
-<button class="light" onclick="openAuth('signup')">Create Free Account</button>
+<p>Join LearnSetu and take your first step towards success.</p>
+<br>
+<button class="btn btn-light" onclick="openAuth()">Join LearnSetu</button>
+</div>
+</section>
+
+<section class="container" id="faq">
+<div class="section-title"><h2>Frequently Asked Questions</h2></div>
+<details class="faq-item">
+<summary>What is LearnSetu?</summary>
+<p>LearnSetu is an online learning platform for students and learners.</p>
+</details>
+<details class="faq-item">
+<summary>How can I create an account?</summary>
+<p>Click on Login / Join Free and register using your email address.</p>
+</details>
+<details class="faq-item">
+<summary>How can I contact LearnSetu?</summary>
+<p>You can call or WhatsApp us using the contact numbers on this website.</p>
+</details>
+</section>
+
+<section class="container" id="contact">
+<div class="section-title">
+<h2>Contact LearnSetu</h2>
+<p>We are here to help you.</p>
+</div>
+<div class="contact-grid">
+<div class="contact-card">
+<h3>Get in Touch</h3>
+<div class="contact-line">📞 Mobile 1: <a href="tel:+919140457180">9140457180</a></div>
+<div class="contact-line">📞 Mobile 2: <a href="tel:+919236149221">9236149221</a></div>
+<p style="margin-top:18px;font-weight:bold">Chat with us on WhatsApp:</p>
+<a class="whatsapp-link" href="https://wa.me/919140457180" target="_blank" rel="noopener">
+<svg class="wa-icon" viewBox="0 0 32 32"><path d="M16 .5A15.4 15.4 0 0 0 2.8 23.8L.7 31.5l7.9-2.1A15.5 15.5 0 1 0 16 .5zm0 28.1c-2.4 0-4.7-.6-6.7-1.9l-.5-.3-4.7 1.2 1.3-4.6-.3-.5A12.7 12.7 0 1 1 16 28.6zm7-9.5c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.2-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.5-.3.4-1.2 1.2-1.2 3s1.3 3.5 1.5 3.8c.2.2 2.5 3.9 6.1 5.4.9.4 1.6.6 2.1.7.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>
+WhatsApp 9140457180</a>
+<br>
+<a class="whatsapp-link" href="https://wa.me/919236149221" target="_blank" rel="noopener">
+<svg class="wa-icon" viewBox="0 0 32 32"><path d="M16 .5A15.4 15.4 0 0 0 2.8 23.8L.7 31.5l7.9-2.1A15.5 15.5 0 1 0 16 .5zm0 28.1c-2.4 0-4.7-.6-6.7-1.9l-.5-.3-4.7 1.2 1.3-4.6-.3-.5A12.7 12.7 0 1 1 16 28.6zm7-9.5c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.2-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.5-.3.4-1.2 1.2-1.2 3s1.3 3.5 1.5 3.8c.2.2 2.5 3.9 6.1 5.4.9.4 1.6.6 2.1.7.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>
+WhatsApp 9236149221</a>
+</div>
+
+<div class="contact-card">
+<h3>Contact Information</h3>
+<p><strong>Platform:</strong> LearnSetu</p>
+<p><strong>Owner & Founder:</strong> Vipin Kumar Upadhyay</p>
+<p><strong>Support:</strong> Call or WhatsApp on the numbers provided.</p>
+<p><strong>Website:</strong> LearnSetu Online Learning Platform</p>
+</div>
 </div>
 </section>
 
 <footer>
 <h2>LearnSetu</h2>
 <p>Learn, Grow, Succeed.</p>
+<p>Owned & Founded by</p>
+<div class="owner">Vipin Kumar Upadhyay</div>
+<p style="margin:15px 0">
+<a href="#home">Home</a>
+<a href="#courses">Courses</a>
+<a href="#contact">Contact Us</a>
+<a href="#faq">FAQ</a>
+</p>
 <p>© 2026 LearnSetu. All rights reserved.</p>
 </footer>
 
-<!-- LOGIN / SIGNUP MODAL -->
+<a class="floating-wa" href="https://wa.me/919140457180" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+<svg viewBox="0 0 32 32"><path d="M16 .5A15.4 15.4 0 0 0 2.8 23.8L.7 31.5l7.9-2.1A15.5 15.5 0 1 0 16 .5zm0 28.1c-2.4 0-4.7-.6-6.7-1.9l-.5-.3-4.7 1.2 1.3-4.6-.3-.5A12.7 12.7 0 1 1 16 28.6zm7-9.5c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.2-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.5-.3.4-1.2 1.2-1.2 3s1.3 3.5 1.5 3.8c.2.2 2.5 3.9 6.1 5.4.9.4 1.6.6 2.1.7.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.7.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>
+</a>
+
 <div class="modal" id="authModal">
 <div class="modal-box">
-
-<button class="close" id="closeModal">✕</button>
-
-<h2 id="modalTitle">Create Account</h2>
-<p id="modalDescription">Join LearnSetu and start learning.</p>
-
-<div class="auth-tabs">
-<button type="button" id="emailTab" class="active">Email</button>
-<button type="button" id="phoneTab">Mobile OTP</button>
-</div>
-
-<!-- EMAIL LOGIN -->
-<div class="auth-fields active" id="emailFields">
+<span class="close" onclick="closeAuth()">×</span>
+<h2 id="authTitle">Create Account</h2>
+<form id="authForm">
 <input id="fullName" type="text" placeholder="Full Name">
-<input id="email" type="email" placeholder="Email Address">
-<input id="password" type="password" placeholder="Password">
-
-<button class="primary" id="emailSubmit">Create Account</button>
-</div>
-
-<!-- MOBILE OTP LOGIN -->
-<div class="auth-fields" id="phoneFields">
-
-<input id="phoneName" type="text" placeholder="Full Name (for new account)">
-
-<input id="phone" type="tel" placeholder="Mobile Number (+91XXXXXXXXXX)" autocomplete="tel">
-
-<button class="primary" id="sendOtpBtn">Send OTP</button>
-
-<div id="otpArea" style="display:none">
-<input id="otp" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP">
-<button class="primary" id="verifyOtpBtn">Verify OTP & Login</button>
-<button class="light" id="resendOtpBtn">Resend OTP</button>
-</div>
-
-<p class="small-note">Enter your mobile number with country code, for example +919876543210.</p>
-</div>
-
-<button class="light" id="switchAuth">Already have an account? Log in</button>
-
+<input id="email" type="email" placeholder="Email Address" required>
+<input id="password" type="password" placeholder="Password" required minlength="6">
+<button class="btn" style="width:100%" type="submit" id="authSubmit">Create Account</button>
+</form>
 <p class="message" id="authMessage"></p>
-
+<p style="margin-top:15px;font-size:14px">
+<span id="switchText">Already have an account?</span>
+<a href="#" onclick="toggleAuthMode();return false" style="color:#5142c5;font-weight:bold" id="switchLink">Login</a>
+</p>
 </div>
 </div>
 
-<!-- ACCOUNT MODAL -->
 <div class="modal" id="accountModal">
 <div class="modal-box">
-<button class="close" id="closeAccount">✕</button>
+<span class="close" onclick="closeAccount()">×</span>
 <h2>My Account</h2>
-<p id="userEmail"></p>
-<p class="message">Welcome to LearnSetu!</p>
-<button class="primary" id="logoutBtn">Log Out</button>
+<p id="accountInfo">Loading...</p>
+<button class="btn" onclick="logout()">Logout</button>
 </div>
 </div>
 
-<script type="module">
+<script>
+let authMode = "signup";
+let supabaseClient = null;
 
-import { supabase } from './superbase.js';
-
-const $ = id => document.getElementById(id);
-
-let mode = 'signup';
-let authMethod = 'email';
-let pendingPhone = '';
-
-function showMessage(message){
-  $('authMessage').textContent = message;
+function openAuth(){
+document.getElementById("authModal").style.display="flex";
+}
+function closeAuth(){
+document.getElementById("authModal").style.display="none";
+}
+function closeAccount(){
+document.getElementById("accountModal").style.display="none";
+}
+function toggleAuthMode(){
+authMode = authMode === "signup" ? "login" : "signup";
+document.getElementById("authTitle").textContent = authMode === "signup" ? "Create Account" : "Login";
+document.getElementById("authSubmit").textContent = authMode === "signup" ? "Create Account" : "Login";
+document.getElementById("fullName").style.display = authMode === "signup" ? "block" : "none";
+document.getElementById("switchText").textContent = authMode === "signup" ? "Already have an account?" : "Don't have an account?";
+document.getElementById("switchLink").textContent = authMode === "signup" ? "Login" : "Sign Up";
+document.getElementById("authMessage").textContent = "";
 }
 
-window.openAuth = function(selectedMode){
-  setMode(selectedMode);
-  $('authModal').style.display = 'block';
-};
-
-function setMode(selectedMode){
-  mode = selectedMode;
-
-  $('modalTitle').textContent =
-    mode === 'signup' ? 'Create Account' : 'Welcome Back';
-
-  $('modalDescription').textContent =
-    mode === 'signup'
-    ? 'Join LearnSetu and start learning.'
-    : 'Login to your LearnSetu account.';
-
-  $('fullName').style.display =
-    mode === 'signup' ? 'block' : 'none';
-
-  $('phoneName').style.display =
-    mode === 'signup' ? 'block' : 'none';
-
-  $('emailSubmit').textContent =
-    mode === 'signup' ? 'Create Account' : 'Log In';
-
-  $('sendOtpBtn').textContent =
-    mode === 'signup' ? 'Send OTP & Create Account' : 'Send OTP';
-
-  $('switchAuth').textContent =
-    mode === 'signup'
-    ? 'Already have an account? Log in'
-    : 'New here? Create an account';
-
-  $('otpArea').style.display = 'none';
-  $('otp').value = '';
-  pendingPhone = '';
-
-  showMessage('');
+function filterCourses(type,button){
+document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+document.querySelectorAll(".course-card").forEach(card=>{
+card.style.display = type==="all" || card.dataset.type===type ? "block" : "none";
+});
 }
 
-function setAuthMethod(method){
-  authMethod = method;
-
-  $('emailFields').classList.toggle('active',method === 'email');
-  $('phoneFields').classList.toggle('active',method === 'phone');
-
-  $('emailTab').classList.toggle('active',method === 'email');
-  $('phoneTab').classList.toggle('active',method === 'phone');
-
-  showMessage('');
+function enroll(){
+openAuth();
 }
 
-$('emailTab').addEventListener('click',()=>setAuthMethod('email'));
-$('phoneTab').addEventListener('click',()=>setAuthMethod('phone'));
-
-$('loginBtn').addEventListener('click',()=>{
-  setAuthMethod('email');
-  openAuth('login');
-});
-
-$('signupBtn').addEventListener('click',()=>{
-  setAuthMethod('email');
-  openAuth('signup');
-});
-
-$('accountBtn').addEventListener('click',()=>{
-  $('accountModal').style.display='block';
-});
-
-$('closeModal').addEventListener('click',()=>{
-  $('authModal').style.display='none';
-});
-
-$('closeAccount').addEventListener('click',()=>{
-  $('accountModal').style.display='none';
-});
-
-$('switchAuth').addEventListener('click',()=>{
-  setMode(mode === 'signup' ? 'login' : 'signup');
-});
-
-/* EMAIL SIGNUP AND LOGIN */
-
-$('emailSubmit').addEventListener('click',async()=>{
-
-  const email = $('email').value.trim();
-  const password = $('password').value;
-  const fullName = $('fullName').value.trim();
-
-  if(!email || !password){
-    showMessage('Please enter your email and password.');
-    return;
-  }
-
-  if(mode === 'signup' && !fullName){
-    showMessage('Please enter your full name.');
-    return;
-  }
-
-  if(password.length < 6){
-    showMessage('Password must be at least 6 characters.');
-    return;
-  }
-
-  $('emailSubmit').disabled = true;
-  showMessage('Please wait...');
-
-  try{
-
-    let result;
-
-    if(mode === 'signup'){
-
-      result = await supabase.auth.signUp({
-        email,
-        password,
-        options:{
-          data:{full_name:fullName}
-        }
-      });
-
-    }else{
-
-      result = await supabase.auth.signInWithPassword({
-        email,
-        password
-      });
-
-    }
-
-    if(result.error) throw result.error;
-
-    if(mode === 'signup' && !result.data.session){
-
-      showMessage('Account created! Please check your email and confirm your account before logging in.');
-
-    }else{
-
-      showMessage('Login successful!');
-      $('authModal').style.display='none';
-      await updateAccount();
-
-    }
-
-  }catch(error){
-
-    showMessage(error.message || 'Something went wrong.');
-
-  }finally{
-
-    $('emailSubmit').disabled = false;
-
-  }
-
-});
-
-/* MOBILE OTP SEND */
-
-async function sendPhoneOtp(){
-
-  const phone = $('phone').value.trim();
-  const fullName = $('phoneName').value.trim();
-
-  if(!/^\+[1-9]\d{7,14}$/.test(phone)){
-    showMessage('Enter a valid mobile number with country code. Example: +919876543210');
-    return;
-  }
-
-  if(mode === 'signup' && !fullName){
-    showMessage('Please enter your full name.');
-    return;
-  }
-
-  $('sendOtpBtn').disabled = true;
-  $('resendOtpBtn').disabled = true;
-  showMessage('Sending OTP...');
-
-  try{
-
-    const result = await supabase.auth.signInWithOtp({
-
-      phone: phone,
-
-      options:{
-        shouldCreateUser: mode === 'signup',
-        data: mode === 'signup'
-          ? {full_name:fullName}
-          : undefined
-      }
-
-    });
-
-    if(result.error) throw result.error;
-
-    pendingPhone = phone;
-
-    $('otpArea').style.display = 'block';
-
-    showMessage('OTP sent successfully. Please check your mobile phone.');
-
-  }catch(error){
-
-    showMessage(error.message || 'Unable to send OTP.');
-
-  }finally{
-
-    $('sendOtpBtn').disabled = false;
-    $('resendOtpBtn').disabled = false;
-
-  }
-
+async function logout(){
+if(!supabaseClient)return;
+const {error}=await supabaseClient.auth.signOut();
+if(error){alert(error.message);return;}
+closeAccount();
+alert("You have been logged out.");
 }
 
-$('sendOtpBtn').addEventListener('click',sendPhoneOtp);
-
-$('resendOtpBtn').addEventListener('click',sendPhoneOtp);
-
-/* VERIFY MOBILE OTP */
-
-$('verifyOtpBtn').addEventListener('click',async()=>{
-
-  const token = $('otp').value.trim();
-
-  if(!pendingPhone){
-    showMessage('Please request OTP first.');
-    return;
-  }
-
-  if(!/^\d{6}$/.test(token)){
-    showMessage('Please enter a valid 6-digit OTP.');
-    return;
-  }
-
-  $('verifyOtpBtn').disabled = true;
-  showMessage('Verifying OTP...');
-
-  try{
-
-    const {data,error} = await supabase.auth.verifyOtp({
-
-      phone: pendingPhone,
-      token: token,
-      type: 'sms'
-
-    });
-
-    if(error) throw error;
-
-    if(!data.session){
-      showMessage('OTP verified, but login session was not returned. Please try again.');
-      return;
-    }
-
-    showMessage('Mobile verification successful!');
-
-    $('authModal').style.display='none';
-
-    await updateAccount();
-
-  }catch(error){
-
-    showMessage(error.message || 'Invalid OTP. Please try again.');
-
-  }finally{
-
-    $('verifyOtpBtn').disabled = false;
-
-  }
-
+document.getElementById("authForm").addEventListener("submit",async function(e){
+e.preventDefault();
+if(!supabaseClient){
+document.getElementById("authMessage").textContent="Supabase connection is not ready. Please check superbase.js.";
+return;
+}
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const fullName=document.getElementById("fullName").value.trim();
+const msg=document.getElementById("authMessage");
+const submit=document.getElementById("authSubmit");
+submit.disabled=true;
+msg.textContent="Please wait...";
+try{
+if(authMode==="signup"){
+const {data,error}=await supabaseClient.auth.signUp({
+email,password,
+options:{data:{full_name:fullName}}
+});
+if(error)throw error;
+msg.textContent=data.session ? "Account created successfully!" : "Account created. Please check your email for confirmation.";
+}else{
+const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+if(error)throw error;
+msg.textContent="Login successful!";
+closeAuth();
+}
+}catch(error){
+msg.textContent=error.message || "Something went wrong.";
+}finally{
+submit.disabled=false;
+}
 });
 
-/* ACCOUNT STATUS */
-
-async function updateAccount(){
-
-  const {data:{session},error} = await supabase.auth.getSession();
-
-  if(error){
-    console.error(error);
-    return;
-  }
-
-  const loggedIn = !!session;
-
-  $('loginBtn').style.display =
-    loggedIn ? 'none' : 'inline-block';
-
-  $('signupBtn').style.display =
-    loggedIn ? 'none' : 'inline-block';
-
-  $('accountBtn').style.display =
-    loggedIn ? 'inline-block' : 'none';
-
-  if(loggedIn){
-
-    const identity =
-      session.user.email || session.user.phone || 'User';
-
-    $('userEmail').textContent = 'Logged in as: ' + identity;
-
-  }
-
+async function showAccount(user){
+document.getElementById("accountInfo").textContent =
+"Email: "+(user.email || "Not available")+
+" | Name: "+(user.user_metadata?.full_name || "Student");
+document.getElementById("accountModal").style.display="flex";
 }
 
-$('logoutBtn').addEventListener('click',async()=>{
-
-  const {error} = await supabase.auth.signOut();
-
-  if(error){
-    alert(error.message);
-    return;
-  }
-
-  $('accountModal').style.display='none';
-
-  await updateAccount();
-
+(async function(){
+try{
+const module=await import("./superbase.js");
+supabaseClient=module.supabase;
+const {data:{session}}=await supabaseClient.auth.getSession();
+if(session)console.log("LearnSetu user session active.");
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+if(event==="SIGNED_IN" && session){
+console.log("User signed in.");
+}
 });
-
-supabase.auth.onAuthStateChange(()=>{
-  updateAccount();
-});
-
-/* COURSE FILTERS */
-
-document.querySelectorAll('.filter').forEach(button=>{
-
-  button.addEventListener('click',()=>{
-
-    document.querySelectorAll('.filter').forEach(b=>{
-      b.classList.remove('primary');
-      b.classList.add('light');
-    });
-
-    button.classList.remove('light');
-    button.classList.add('primary');
-
-    const type = button.dataset.filter;
-
-    document.querySelectorAll('.course').forEach(card=>{
-
-      card.style.display =
-        type === 'all' || card.dataset.type === type
-        ? ''
-        : 'none';
-
-    });
-
-  });
-
-});
-
-/* COURSE BUTTONS */
-
-document.querySelectorAll('.enroll').forEach(button=>{
-
-  button.addEventListener('click',()=>{
-
-    setAuthMethod('email');
-    openAuth('login');
-
-    showMessage('Login to access your learning account. Course enrollment is not connected yet.');
-
-  });
-
-});
-
-/* CLOSE MODALS ON BACKGROUND CLICK */
-
-$('authModal').addEventListener('click',e=>{
-
-  if(e.target === $('authModal')){
-    $('authModal').style.display='none';
-  }
-
-});
-
-$('accountModal').addEventListener('click',e=>{
-
-  if(e.target === $('accountModal')){
-    $('accountModal').style.display='none';
-  }
-
-});
-
-updateAccount();
-
+}catch(error){
+console.error("Supabase connection error:",error);
+}
+})();
 </script>
+
 </body>
 </html>
