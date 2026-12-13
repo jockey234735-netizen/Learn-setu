@@ -350,25 +350,33 @@ body{padding-left:var(--ls-sidebar-width)!important}
 <aside class="ls-sidebar" id="lsSidebar" aria-label="LearnSetu main navigation">
  <div class="ls-side-brand"><span class="ls-brand-mark">LS</span><span><b>LearnSetu</b><small>Learn · Grow · Succeed</small></span></div>
  <div class="ls-side-label">WORKSPACE</div>
- <a class="ls-side-link active" href="#home" data-nav-target="home"><span>⌂</span> Dashboard</a>
+ <a class="ls-side-link active" href="#home" data-page="home"><span>⌂</span> Dashboard</a>
  <div class="ls-side-label">LEARNING</div>
- <a class="ls-side-link" href="#examFolders" data-nav-target="examFolders"><span>▦</span> Exam Folders</a>
- <a class="ls-side-link" href="#courses" data-nav-target="courses"><span>▣</span> Courses</a>
- <a class="ls-side-link" href="#notes" data-nav-target="notes"><span>▤</span> Digital Notes</a>
- <a class="ls-side-link" href="#tests" data-nav-target="tests"><span>✓</span> Mock Test Arena</a>
- <div class="ls-side-label">DISCOVER</div>
- <a class="ls-side-link" href="#current-affairs" data-nav-target="current-affairs"><span>▧</span> Current Affairs</a>
- <a class="ls-side-link" href="#quicklinks" data-nav-target="quicklinks"><span>↗</span> Useful Links</a>
- <a class="ls-side-link" href="#learnsetu-video" data-nav-target="learnsetu-video"><span>▶</span> Video Learning</a>
- <a class="ls-side-link" href="#ai-doubt" data-nav-target="ai-doubt"><span>✧</span> AI Doubt Solver</a>
+ <a class="ls-side-link" href="#examFolders" data-page="examFolders"><span>▦</span> Exam Folders</a>
+ <a class="ls-side-link" href="#notes" data-page="notes"><span>▤</span> Notes Library</a>
+ <a class="ls-side-link" href="#tests" data-page="tests"><span>✓</span> LearnSetu Mock Test Arena</a>
+ <a class="ls-side-link" href="#tests" data-page="tests" data-action="generate"><span>✦</span> Generate AI Test</a>
+ <a class="ls-side-link" href="#tests" data-page="tests" data-action="alltests"><span>📝</span> Exam-wise Mock Tests</a>
+ <a class="ls-side-link" href="#tests" data-page="tests" data-action="SSC"><span>▣</span> SSC Mock Tests</a>
+ <a class="ls-side-link" href="#tests" data-page="tests" data-action="Railway"><span>🚆</span> Railway Mock Tests</a>
+ <div class="ls-side-label">DAILY STUDY DESK</div>
+ <a class="ls-side-link" href="#current-affairs" data-page="current-affairs" data-action="gkdesk"><span>📅</span> GK Daily Study Desk</a>
+ <a class="ls-side-link" href="#current-affairs" data-page="current-affairs" data-action="editorials"><span>🗞</span> Editorials</a>
+ <a class="ls-side-link" href="#current-affairs" data-page="current-affairs" data-action="sources"><span>🔗</span> Trusted Reading Sources</a>
+ <div class="ls-side-label">EXPLORE</div>
+ <a class="ls-side-link" href="#learnsetu-video" data-page="learnsetu-video"><span>▶</span> Learn with YouTube</a>
+ <a class="ls-side-link" href="#courses" data-page="courses" data-action="free"><span>🆓</span> Free Courses</a>
+ <a class="ls-side-link" href="#courses" data-page="courses" data-action="paid"><span>👑</span> Paid Courses</a>
+ <a class="ls-side-link" href="#ai-doubt" data-page="ai-doubt"><span>✧</span> AI Doubt Solver</a>
  <div class="ls-side-bottom">
-  <a class="ls-side-link" href="#quicklinks" data-nav-target="quicklinks"><span>☷</span> Quick Tools</a>
+  <a class="ls-side-link" href="#quicklinks" data-page="quicklinks"><span>☷</span> Quick Tools</a>
   <button type="button" class="ls-side-link" id="lsAnalyticsNav" hidden><span>▥</span> Visitor Analytics</button>
   <button type="button" class="ls-side-link" id="lsSideSettings"><span>⚙</span> Settings</button>
  </div>
 </aside>
 <div id="lsMobileShade" aria-hidden="true"></div>
 
+<button class="ls-page-back" id="lsPageBack" type="button" hidden>← Back to Dashboard</button>
 <div class="global-search-wrap" id="globalSearchWrap">
  <form class="global-search" id="globalSearchForm" role="search"><span class="search-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></span><input id="globalSearch" type="search" placeholder="Search anything: notes, chapters, courses, tests, subjects..." autocomplete="off" aria-label="Search all LearnSetu"><button id="globalSearchButton" type="submit" title="Search" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><button id="globalMic" type="button" title="Search by voice" aria-label="Voice search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"></path></svg></button><button id="globalSearchClear" type="button" title="Clear search">✕</button></form>
  <div id="globalSearchResults" class="global-search-results" hidden></div>
@@ -398,13 +406,13 @@ body{padding-left:var(--ls-sidebar-width)!important}
 <section id="current-affairs" class="ca-hub">
  <div class="ca-shell">
   <div class="section-title"><span class="eyebrow">READ · REVISE · LISTEN · PRACTISE</span><h2>📰 Daily Current Affairs & Editorial Hub</h2><p>Roz ke current affairs, editorial reading, audio learning aur PDF revision — ek hi jagah.</p></div>
-  <div class="ca-hero">
+  <div class="ca-hero" id="gkDailyDesk">
    <div><span class="ca-tag" style="background:#ffffff24;color:#fff">LEARNSETU DAILY DESK</span><h2>Stay updated. Stay exam-ready.</h2><p>Daily national, international, economy, science, environment, sports aur government updates ko reliable sources se padhein. Editorials ko simple points mein samjhein aur sun kar revise karein.</p><div class="ca-actions"><button class="ca-primary" id="caPrintBtn" type="button">⬇ Save Study Sheet PDF</button><button class="ca-ghost" id="caReadBtn" type="button">🔊 Listen to Today's Guide</button></div></div>
    <div class="ca-date-card"><span>TODAY'S DATE</span><strong id="caTodayDate">Loading…</strong><span id="caDayName">Daily study desk</span></div>
   </div>
   <div class="ca-grid">
    <article class="ca-card"><span class="ca-tag">DAILY CURRENT AFFAIRS</span><h3>🌍 Daily News & Facts</h3><p>National news, international affairs, government schemes, economy, science, environment, awards and sports.</p><a href="https://www.gktoday.in/current-affairs/" target="_blank" rel="noopener">Read daily current affairs ↗</a></article>
-   <article class="ca-card"><span class="ca-tag">EDITORIAL DESK</span><h3>🗞️ Editorials Made Simple</h3><p>Read opinion and explained articles. Focus on the issue, arguments, important vocabulary and exam relevance.</p><a href="https://indianexpress.com/section/explained/" target="_blank" rel="noopener">Read Explained articles ↗</a></article>
+   <article class="ca-card" id="editorialsDesk"><span class="ca-tag">EDITORIAL DESK</span><h3>🗞️ Editorials Made Simple</h3><p>Read opinion and explained articles. Focus on the issue, arguments, important vocabulary and exam relevance.</p><a href="https://indianexpress.com/section/explained/" target="_blank" rel="noopener">Read Explained articles ↗</a></article>
    <article class="ca-card"><span class="ca-tag">OFFICIAL SOURCE</span><h3>🏛️ Government Updates</h3><p>Verify important announcements, schemes, cabinet decisions and official releases from primary sources.</p><a href="https://pib.gov.in/" target="_blank" rel="noopener">Open Press Information Bureau ↗</a></article>
   </div>
   <div class="ca-toolbar"><div><h3 style="margin:0">📅 Daily Study Desk</h3><p class="ca-muted" style="margin:5px 0 0">Date choose karke apni daily reading list aur revision tracker dekhein.</p></div><input type="date" id="caDatePicker" aria-label="Choose current affairs date"></div>
@@ -417,7 +425,7 @@ body{padding-left:var(--ls-sidebar-width)!important}
   </div>
   <div class="ca-listen-controls" aria-label="Editorial audio controls"><button type="button" id="caPlay">▶ Play</button><button type="button" id="caPause">⏸ Pause</button><button type="button" id="caResume">⏵ Resume</button><button type="button" id="caStop">⏹ Stop</button></div>
   <p class="ca-muted" id="caAudioStatus" aria-live="polite">Speaker controls use your browser's Hindi/English text-to-speech voice. Audio availability depends on the device.</p>
-  <h3 style="margin:28px 0 12px">🔗 Trusted Daily Reading Sources</h3>
+  <h3 id="trustedReadingSources" style="margin:28px 0 12px">🔗 Trusted Daily Reading Sources</h3>
   <div class="ca-source-list">
    <div class="ca-source"><b>GKToday — Current Affairs</b><small>Daily current affairs and quiz practice.</small><a href="https://www.gktoday.in/current-affairs/" target="_blank" rel="noopener">Open GKToday ↗</a></div>
    <div class="ca-source"><b>AffairsCloud</b><small>Daily and monthly current affairs preparation.</small><a href="https://affairscloud.com/" target="_blank" rel="noopener">Open AffairsCloud ↗</a></div>
@@ -1128,6 +1136,27 @@ function downloadTestReport(report,questions,userAnswers){
 @keyframes dockSway{0%,100%{transform:translateX(0) translateY(0)}25%{transform:translateX(-4px) translateY(-2px)}50%{transform:translateX(0) translateY(-4px)}75%{transform:translateX(4px) translateY(-2px)}}
 .ls-social-rail a{animation:dockSway 3.8s ease-in-out infinite,softBlink 2.8s ease-in-out infinite;}
 @keyframes softBlink{0%,100%{box-shadow:0 5px 18px #17104418,0 0 0 0 #7667ff00}50%{box-shadow:0 7px 22px #5145cd25,0 0 0 3px #7667ff18}}
+
+/* LearnSetu app-like page navigation: show only the section selected from the sidebar */
+body.ls-page-mode #globalSearchWrap{display:none!important}
+body.ls-page-mode #home{display:none!important}
+body.ls-page-mode section:has(.cta){display:none!important}
+body.ls-page-mode #aiTestStudio{display:none!important}
+body.ls-page-mode.ls-show-ai-generator #aiTestStudio{display:block!important}
+body.ls-page-mode.ls-show-ai-generator #mockFolderGrid,body.ls-page-mode.ls-show-ai-generator .test-toolbar,body.ls-page-mode.ls-show-ai-generator #testFilters,body.ls-page-mode.ls-show-ai-generator .active-folder-note,body.ls-page-mode.ls-show-ai-generator .test-grid{display:none!important}
+body.ls-page-mode #examFolders,body.ls-page-mode #current-affairs,body.ls-page-mode #notes,body.ls-page-mode #courses,body.ls-page-mode #tests,body.ls-page-mode #quicklinks,body.ls-page-mode #learnsetu-video,body.ls-page-mode #features,body.ls-page-mode #ai-doubt,body.ls-page-mode #visitorAnalytics{display:none!important}
+body.ls-page-mode.ls-page-home #home{display:block!important}
+body.ls-page-mode.ls-page-examFolders #examFolders{display:block!important}
+body.ls-page-mode.ls-page-current-affairs #current-affairs{display:block!important}
+body.ls-page-mode.ls-page-notes #notes{display:block!important}
+body.ls-page-mode.ls-page-courses #courses{display:block!important}
+body.ls-page-mode.ls-page-tests #tests{display:block!important}
+body.ls-page-mode.ls-page-quicklinks #quicklinks{display:block!important}
+body.ls-page-mode.ls-page-learnsetu-video #learnsetu-video{display:block!important}
+body.ls-page-mode.ls-page-ai-doubt #ai-doubt{display:block!important}
+body.ls-page-mode .ls-side-link.active{background:linear-gradient(135deg,#4389f0,#2862bd)!important;box-shadow:inset 3px 0 #fff,0 4px 12px #07152b55}
+.ls-page-back{display:inline-flex;align-items:center;gap:8px;margin:16px 20px 4px;padding:10px 14px;border:0;border-radius:11px;background:#eaf1ff;color:#2459aa;font-weight:800;cursor:pointer}
+@media(max-width:720px){body{padding-left:0!important}body.ls-page-mode .ls-page-back{margin-left:12px}}
 </style></head><body><h1>LearnSetu — Test Report</h1><p>${escapeHtml(report.name)} · ${escapeHtml(report.date)}</p><p class="score">Score: ${report.score}/${report.total} (${report.percent}%)</p><p>Subject: ${escapeHtml(report.subject)} · Difficulty: ${escapeHtml(report.difficulty)}</p><h2>Answer Analysis</h2><table><thead><tr><th>Question</th><th>Your Answer</th><th>Correct Answer</th><th>Explanation</th></tr></thead><tbody>${rows}</tbody></table><p>Generated by LearnSetu. Use browser Print → Save as PDF.</p><script>window.onload=()=>window.print()<\/script>
 
 
@@ -1386,5 +1415,47 @@ updateAccount();
 })();
 </script>
 
+
+<script>
+(function(){
+ const body=document.body;
+ const pages=['home','examFolders','current-affairs','notes','courses','tests','quicklinks','learnsetu-video','ai-doubt'];
+ const links=[...document.querySelectorAll('#lsSidebar [data-page]')];
+ const back=document.getElementById('lsPageBack');
+ function openPage(page,action){
+   if(!pages.includes(page)) page='home';
+   body.classList.add('ls-page-mode');
+   body.classList.remove(...pages.map(p=>'ls-page-'+p));
+   body.classList.remove('ls-show-ai-generator');
+   body.classList.add('ls-page-'+page);
+   links.forEach(a=>a.classList.toggle('active',a.dataset.page===page && (a.dataset.action||'')===(action||'')));
+   if(page==='home'){body.classList.add('ls-page-home');}
+   back.hidden=page==='home';
+   if(page==='tests'){
+     if(action==='generate'){body.classList.add('ls-show-ai-generator'); setTimeout(()=>document.getElementById('aiTestStudio')?.scrollIntoView({behavior:'smooth',block:'start'}),80);}
+     else if(action==='SSC'||action==='Railway') setTimeout(()=>document.querySelector('#mockFolderGrid [data-filter="'+action+'"]')?.click(),80);
+     else if(action==='alltests') setTimeout(()=>document.getElementById('mockFolderGrid')?.scrollIntoView({behavior:'smooth',block:'start'}),80);
+     else setTimeout(()=>document.getElementById('tests')?.scrollIntoView({behavior:'smooth',block:'start'}),50);
+   }
+   if(page==='courses' && (action==='free'||action==='paid')) setTimeout(()=>document.querySelector('[data-course-filter="'+action+'"]').click(),60);
+   if(page==='current-affairs'){
+     const target=action==='editorials'?'editorialsDesk':action==='sources'?'trustedReadingSources':'gkDailyDesk';
+     setTimeout(()=>document.getElementById(target)?.scrollIntoView({behavior:'smooth',block:'start'}),60);
+   }
+   if(page==='notes') setTimeout(()=>document.getElementById('notes')?.scrollIntoView({behavior:'smooth',block:'start'}),50);
+   if(page==='learnsetu-video') setTimeout(()=>document.getElementById('learnsetu-video')?.scrollIntoView({behavior:'smooth',block:'start'}),50);
+   if(page==='examFolders') setTimeout(()=>document.getElementById('examFolders')?.scrollIntoView({behavior:'smooth',block:'start'}),50);
+   if(page==='quicklinks') setTimeout(()=>document.getElementById('quicklinks')?.scrollIntoView({behavior:'smooth',block:'start'}),50);
+   if(page==='ai-doubt') setTimeout(()=>document.getElementById('ai-doubt')?.scrollIntoView({behavior:'smooth',block:'start'}),50);
+   document.getElementById('lsSidebar')?.classList.remove('open');
+   document.getElementById('lsMobileShade')?.classList.remove('open');
+   history.replaceState(null,'','#'+(page==='home'?'home':page));
+ }
+ links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openPage(a.dataset.page,a.dataset.action||'');}));
+ back?.addEventListener('click',()=>openPage('home',''));
+ // Start on a clean dashboard instead of displaying every learning module together.
+ openPage('home','');
+})();
+</script>
 </body>
 </html>
