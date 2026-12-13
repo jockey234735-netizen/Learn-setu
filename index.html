@@ -291,6 +291,47 @@ button, a[role="button"], .ls-social-rail a, .ls-voice-dock button {
 @media print{body.ca-print-mode *{visibility:hidden!important}body.ca-print-mode #caPrintArea,body.ca-print-mode #caPrintArea *{visibility:visible!important}body.ca-print-mode #caPrintArea{position:absolute;left:0;top:0;width:100%;background:#fff;color:#111;padding:20px}}
 
 </style>
+
+<style id="learnsetu-sidebar-style">
+:root{--ls-sidebar-width:248px}
+body{padding-left:var(--ls-sidebar-width)!important}
+#lsSidebar{position:fixed;left:0;top:0;bottom:0;width:var(--ls-sidebar-width);height:100dvh;overflow-y:auto;background:#14243b;color:#eaf0fb;padding:20px 13px;display:flex;flex-direction:column;gap:5px;z-index:160;box-shadow:8px 0 28px #10183220}
+.ls-side-brand{display:flex;align-items:center;gap:11px;padding:5px 9px 22px;border-bottom:1px solid #ffffff1b;margin-bottom:10px}
+.ls-brand-mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#7165e8,#16a6a1);display:grid;place-items:center;font-weight:900;color:white;flex:0 0 39px}
+.ls-side-brand b{display:block;font-size:16px;color:#fff}.ls-side-brand small{display:block;color:#aebbd0;font-size:10px;margin-top:2px}
+.ls-side-label{font-size:10px;letter-spacing:1.4px;font-weight:800;color:#8394ad;padding:13px 11px 5px}
+.ls-side-link{display:flex;align-items:center;gap:12px;padding:13px 14px;min-height:48px;margin:2px 0;border-radius:13px;color:#f4f7ff;text-decoration:none;font-size:13px;font-weight:750;background:linear-gradient(135deg,#397bdc 0%,#2862bd 100%);border:1px solid #6fa1ef55;text-align:left;width:100%;cursor:pointer;font-family:inherit;box-shadow:0 3px 8px #07152b55,inset 0 1px 0 #ffffff28;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+.ls-side-link>span:first-child{width:21px;text-align:center;font-size:17px;color:#e8f1ff;flex:0 0 21px}
+.ls-side-link:hover{filter:brightness(1.12);transform:translateY(-1px);box-shadow:0 5px 12px #07152b66,inset 0 1px 0 #ffffff35}
+.ls-side-link.active{background:linear-gradient(135deg,#4c91f4 0%,#316ecb 100%);border-color:#a7c8ff;box-shadow:0 0 0 2px #9fc4ff35,0 4px 12px #07152b66}
+.ls-side-link.active>span:first-child{color:#fff}
+.ls-side-bottom{margin-top:auto;padding-top:18px;border-top:1px solid #ffffff25}
+#lsSidebar{background:linear-gradient(180deg,#10213c 0%,#142b4b 100%);padding:22px 13px 18px;gap:6px}
+.ls-side-brand{padding:7px 9px 24px;margin-bottom:8px}
+.ls-side-brand b{font-size:20px;letter-spacing:-.4px}
+.ls-side-brand small{font-size:10px;letter-spacing:1.1px}
+.ls-side-label{font-size:10px;letter-spacing:1.6px;color:#b1c2dd;padding:13px 11px 7px}
+#lsSidebar::-webkit-scrollbar{width:7px}
+#lsSidebar::-webkit-scrollbar-track{background:#ffffff10;border-radius:10px}
+#lsSidebar::-webkit-scrollbar-thumb{background:#a9b6c8aa;border-radius:10px}
+#lsMobileShade{display:none}
+#menuToggle{display:none}
+.global-search .search-symbol{display:grid;place-items:center;width:34px;height:38px;padding:0;color:#4285f4}
+.global-search .search-symbol svg{width:25px;height:25px;display:block}
+#globalSearchButton,#globalMic{display:grid;place-items:center}
+#globalSearchButton svg{width:22px;height:22px;stroke:currentColor}
+#globalMic svg{width:21px;height:21px;stroke:currentColor}\n#globalSearchButton{background:#4285f4!important;color:#fff!important;border-radius:12px!important}\n#globalMic{background:#f1f5ff!important;color:#2563eb!important;border-radius:12px!important}\n#globalSearchButton:hover,#globalMic:hover{filter:brightness(.96)}
+@media(max-width:850px){
+ body{padding-left:0!important}
+ #lsSidebar{width:min(290px,86vw);transform:translateX(-105%);transition:transform .25s ease;z-index:220}
+ #lsSidebar.open{transform:translateX(0)}
+ #lsMobileShade.open{display:block;position:fixed;inset:0;background:#08132688;z-index:219}
+ #menuToggle{display:inline-block}
+ .site-header{position:relative}
+}
+@media(prefers-reduced-motion:reduce){#lsSidebar{transition:none}}
+</style>
+
 </head>
 <body>
 <header class="site-header">
@@ -305,8 +346,31 @@ button, a[role="button"], .ls-social-rail a, .ls-voice-dock button {
     <button class="primary" id="accountBtn">My Account</button><button class="notification-btn" id="notificationBtn" type="button" aria-label="Notifications" title="Notifications">🔔<i></i></button><button class="settings-launch" id="settingsLaunch" type="button" aria-label="Settings" title="Settings">⚙️</button>
   </div>
 </header>
+
+<aside class="ls-sidebar" id="lsSidebar" aria-label="LearnSetu main navigation">
+ <div class="ls-side-brand"><span class="ls-brand-mark">LS</span><span><b>LearnSetu</b><small>Learn · Grow · Succeed</small></span></div>
+ <div class="ls-side-label">WORKSPACE</div>
+ <a class="ls-side-link active" href="#home" data-nav-target="home"><span>⌂</span> Dashboard</a>
+ <div class="ls-side-label">LEARNING</div>
+ <a class="ls-side-link" href="#examFolders" data-nav-target="examFolders"><span>▦</span> Exam Folders</a>
+ <a class="ls-side-link" href="#courses" data-nav-target="courses"><span>▣</span> Courses</a>
+ <a class="ls-side-link" href="#notes" data-nav-target="notes"><span>▤</span> Digital Notes</a>
+ <a class="ls-side-link" href="#tests" data-nav-target="tests"><span>✓</span> Mock Test Arena</a>
+ <div class="ls-side-label">DISCOVER</div>
+ <a class="ls-side-link" href="#current-affairs" data-nav-target="current-affairs"><span>▧</span> Current Affairs</a>
+ <a class="ls-side-link" href="#quicklinks" data-nav-target="quicklinks"><span>↗</span> Useful Links</a>
+ <a class="ls-side-link" href="#learnsetu-video" data-nav-target="learnsetu-video"><span>▶</span> Video Learning</a>
+ <a class="ls-side-link" href="#ai-doubt" data-nav-target="ai-doubt"><span>✧</span> AI Doubt Solver</a>
+ <div class="ls-side-bottom">
+  <a class="ls-side-link" href="#quicklinks" data-nav-target="quicklinks"><span>☷</span> Quick Tools</a>
+  <button type="button" class="ls-side-link" id="lsAnalyticsNav" hidden><span>▥</span> Visitor Analytics</button>
+  <button type="button" class="ls-side-link" id="lsSideSettings"><span>⚙</span> Settings</button>
+ </div>
+</aside>
+<div id="lsMobileShade" aria-hidden="true"></div>
+
 <div class="global-search-wrap" id="globalSearchWrap">
- <form class="global-search" id="globalSearchForm" role="search"><span class="search-symbol" aria-hidden="true">⌕</span><input id="globalSearch" type="search" placeholder="Search anything: notes, chapters, courses, tests, subjects..." autocomplete="off" aria-label="Search all LearnSetu"><button id="globalSearchButton" type="submit" title="Search" aria-label="Search">🔍</button><button id="globalMic" type="button" title="Search by voice" aria-label="Voice search">🎙️</button><button id="globalSearchClear" type="button" title="Clear search">✕</button></form>
+ <form class="global-search" id="globalSearchForm" role="search"><span class="search-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></span><input id="globalSearch" type="search" placeholder="Search anything: notes, chapters, courses, tests, subjects..." autocomplete="off" aria-label="Search all LearnSetu"><button id="globalSearchButton" type="submit" title="Search" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><button id="globalMic" type="button" title="Search by voice" aria-label="Voice search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"></path></svg></button><button id="globalSearchClear" type="button" title="Clear search">✕</button></form>
  <div id="globalSearchResults" class="global-search-results" hidden></div>
  <p class="search-hint">Type and press Enter, click 🔍, or tap 🎙️ to search all LearnSetu content.</p>
 </div>
@@ -747,13 +811,14 @@ document.querySelectorAll('.folder-card').forEach(card=>card.addEventListener('c
  $('notes').scrollIntoView({behavior:'smooth',block:'start'});
 }));
 $('clearSearch').addEventListener('click',()=>{$('testSearch').value='';renderTests()});
-$('menuToggle').addEventListener('click',()=>{
- const nav=$('mainNav');const opened=nav.classList.toggle('open');
- $('menuToggle').setAttribute('aria-expanded',String(opened));
-});
-document.querySelectorAll('#mainNav a').forEach(link=>link.addEventListener('click',()=>{
- $('mainNav').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false');
-}));
+const lsSidebar=document.getElementById('lsSidebar'),lsMobileShade=document.getElementById('lsMobileShade'),lsMenuButton=document.getElementById('menuToggle');
+function lsCloseSidebar(){lsSidebar?.classList.remove('open');lsMobileShade?.classList.remove('open');lsMenuButton?.setAttribute('aria-expanded','false');}
+lsMenuButton?.addEventListener('click',()=>{const opened=lsSidebar?.classList.toggle('open');lsMobileShade?.classList.toggle('open',!!opened);lsMenuButton?.setAttribute('aria-expanded',String(!!opened));});
+lsMobileShade?.addEventListener('click',lsCloseSidebar);
+document.querySelectorAll('[data-nav-target]').forEach(link=>link.addEventListener('click',e=>{const id=link.dataset.navTarget;const target=document.getElementById(id);if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+id);}lsCloseSidebar();}));
+const lsNavTargets=[...document.querySelectorAll('[data-nav-target]')];
+if('IntersectionObserver' in window){const lsObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){lsNavTargets.forEach(a=>a.classList.toggle('active',a.dataset.navTarget===entry.target.id));}}),{rootMargin:'-18% 0px -68% 0px'});lsNavTargets.forEach(a=>{const el=document.getElementById(a.dataset.navTarget);if(el)lsObserver.observe(el);});}
+document.getElementById('lsSideSettings')?.addEventListener('click',()=>document.getElementById('settingsLaunch')?.click());
 
 function showMessage(message){$('authMessage').textContent=message}
 window.openAuth=function(selectedMode){setMode(selectedMode);$('authModal').style.display='block'};
@@ -1069,23 +1134,6 @@ function downloadTestReport(report,questions,userAnswers){
 
 
 
-<style id="learnsetu-back-button-style">
-#learnsetuBackButton{position:fixed;right:22px;bottom:22px;z-index:2147483000;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 18px;background:#173b73;color:#fff;font:600 15px Arial,sans-serif;box-shadow:0 5px 18px rgba(0,0,0,.22);cursor:pointer}#learnsetuBackButton:hover{background:#2458a5}#learnsetuBackButton:focus-visible{outline:3px solid #8bdcff;outline-offset:3px}@media(max-width:600px){#learnsetuBackButton{right:14px;bottom:14px;padding:11px 15px}}
-</style>
-<button id="learnsetuBackButton" type="button" aria-label="Go back to previous page"><span aria-hidden="true">←</span> वापस जाएँ</button>
-<script id="learnsetu-back-button-script">
-(function(){
- var b=document.getElementById('learnsetuBackButton');
- if(!b)return;
- b.addEventListener('click',function(){
-   if(window.history.length>1){window.history.back();return;}
-   var home=document.querySelector('a[href="#home"],a[href="index.html"],a[data-target="home"],#home');
-   if(home && typeof home.click==='function'){home.click();return;}
-   if(window.location.hash && window.location.hash!=='#home'){window.location.hash='#home';return;}
-   window.scrollTo({top:0,behavior:'smooth'});
- });
-})();
-</script>
 </body></html>`);w.document.close();
 }
 
@@ -1164,7 +1212,7 @@ function runGlobalSearch(raw){
  unique.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='search-result';b.innerHTML=`<span>${r.icon}</span><span><b>${escapeHtml(r.title)}</b><small>${escapeHtml(r.desc)}</small></span>`;b.addEventListener('click',()=>{globalResults.hidden=true;globalSearch.value='';r.action();});globalResults.appendChild(b);});globalResults.hidden=false;
 }
 $('globalSearchForm').addEventListener('submit',e=>{e.preventDefault();runGlobalSearch(globalSearch.value);globalSearch.focus();});
-$('globalSearchButton').addEventListener('click',e=>{e.preventDefault();runGlobalSearch(globalSearch.value);});
+
 globalSearch.addEventListener('input',e=>runGlobalSearch(e.target.value));$('globalSearchClear').addEventListener('click',()=>{globalSearch.value='';globalResults.hidden=true;globalSearch.focus()});
 document.addEventListener('click',e=>{if(!e.target.closest('#globalSearchWrap'))globalResults.hidden=true;});
 const SearchRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -1305,5 +1353,38 @@ updateAccount();
  $ca('caPrintBtn')?.addEventListener('click',()=>{const w=window.open('','_blank');if(!w){alert('PDF save karne ke liye pop-up allow karein.');return;}const content=$ca('caPrintArea').innerHTML;const html='<!doctype html><html><head><meta charset="utf-8"><title>LearnSetu Daily Current Affairs</title><style>body{font:15px/1.7 Arial,sans-serif;color:#172033;padding:28px;max-width:850px;margin:auto}h1,h2,h3{color:#39318d}li{margin:8px 0}.note{color:#667085;font-size:12px;border-top:1px solid #ddd;padding-top:12px}</style></head><body><h1>LearnSetu — Daily Current Affairs Study Sheet</h1><p>'+dateText+'</p>'+content+'<p class="note">Prepared with LearnSetu. Verify current headlines from linked primary sources before exam use. Browser Print → Save as PDF.</p></body></html>';w.document.write(html);w.document.close();setTimeout(()=>w.print(),400);});
 })();
 </script>
+
+<style id="learnsetu-back-button-style">
+#learnsetuBackButton{position:fixed;right:18px;bottom:20px;z-index:150;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 17px;background:#173b73;color:#fff;font:600 14px Arial,sans-serif;box-shadow:0 5px 18px rgba(0,0,0,.22);cursor:pointer}
+#learnsetuBackButton:hover{background:#2458a5}
+#learnsetuBackButton:focus-visible{outline:3px solid #8bdcff;outline-offset:3px}
+@media(max-width:600px){#learnsetuBackButton{right:12px;bottom:14px;padding:11px 14px}}
+</style>
+<button id="learnsetuBackButton" type="button" aria-label="Return to LearnSetu home"><span aria-hidden="true">←</span> वापस जाएँ</button>
+<script id="learnsetu-back-button-script">
+(function(){
+ const backButton=document.getElementById('learnsetuBackButton');
+ if(!backButton) return;
+ backButton.addEventListener('click',()=>{
+   const closeSelectors=[
+     '#testModal .close','#authModal .close','#accountModal .close',
+     '.course-reader .close','#settingsClose','.profile-drawer-close',
+     '#closeAi','#aiClose'
+   ];
+   for(const selector of closeSelectors){
+     const close=document.querySelector(selector);
+     if(close && close.offsetParent!==null){close.click();return;}
+   }
+   const home=document.getElementById('home');
+   if(home){
+     if(location.hash!=='#home') history.replaceState(null,'','#home');
+     home.scrollIntoView({behavior:'smooth',block:'start'});
+   } else {
+     window.scrollTo({top:0,behavior:'smooth'});
+   }
+ });
+})();
+</script>
+
 </body>
 </html>
