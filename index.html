@@ -1472,6 +1472,24 @@ updateAccount();
    history.replaceState(null,'','#'+(page==='home'?'home':page));
  }
  links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openPage(a.dataset.page,a.dataset.action||'');}));
+ // Connect the top navigation to the same page router used by the sidebar.
+ const topNavMap={
+   '#home':['home',''], '#examFolders':['examFolders',''], '#notes':['notes',''],
+   '#current-affairs':['current-affairs',''], '#tests':['tests',''],
+   '#courses':['courses',''], '#quicklinks':['quicklinks',''],
+   '#ai-doubt':['ai-doubt',''], '#learnsetu-video':['learnsetu-video','']
+ };
+ document.querySelectorAll('#mainNav a, .site-header .logo').forEach(a=>{
+   a.addEventListener('click',e=>{
+     const target=topNavMap[a.getAttribute('href')];
+     if(!target) return;
+     e.preventDefault();
+     openPage(target[0],target[1]);
+     document.getElementById('mainNav')?.classList.remove('open');
+     const toggle=document.getElementById('menuToggle');
+     if(toggle) toggle.setAttribute('aria-expanded','false');
+   });
+ });
  back?.addEventListener('click',()=>openPage('home',''));
  // Start on a clean dashboard instead of displaying every learning module together.
  openPage('home','');
