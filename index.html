@@ -289,30 +289,9 @@ button, a[role="button"], .ls-social-rail a, .ls-voice-dock button {
 @media(max-width:760px){.ca-hero{grid-template-columns:1fr;padding:22px}.ca-grid{grid-template-columns:1fr}.ca-source-list{grid-template-columns:1fr}.ca-date-card{padding:14px}}
 @media print{body.ca-print-mode *{visibility:hidden!important}body.ca-print-mode #caPrintArea,body.ca-print-mode #caPrintArea *{visibility:visible!important}body.ca-print-mode #caPrintArea{position:absolute;left:0;top:0;width:100%;background:#fff;color:#111;padding:20px}}
 
-
-/* Universal in-page back/home control */
-#learnsetuBackHome{
- position:fixed;right:18px;top:88px;z-index:160;
- display:flex;align-items:center;gap:8px;
- padding:11px 16px;border-radius:999px;
- background:#142c4d;color:#fff;border:2px solid #fff;
- box-shadow:0 7px 22px #142c4d35;font-size:13px;font-weight:800;
- cursor:pointer
-}
-#learnsetuBackHome:hover{background:#5145cd}
-#learnsetuBackHome:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
-@media(max-width:720px){
- #learnsetuBackHome{top:auto;right:10px;bottom:145px;padding:10px 13px;font-size:12px}
-}
-
 </style>
 </head>
 <body>
-
-<button id="learnsetuBackHome" type="button" aria-label="Go back to LearnSetu home" title="वापस मुख्य पेज पर जाएँ">
- <span aria-hidden="true">←</span> मुख्य पेज
-</button>
-
 <header class="site-header">
   <a class="logo" href="#home" aria-label="LearnSetu Home">LearnSetu<span>.</span></a>
   <button class="menu-toggle light" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰ Menu</button>
@@ -1089,54 +1068,23 @@ function downloadTestReport(report,questions,userAnswers){
 
 
 
-<script>
-/* LearnSetu universal back control:
-   first closes an open panel/modal; otherwise returns to the main home section. */
-(()=> {
- const backBtn=document.getElementById('learnsetuBackHome');
- if(!backBtn) return;
- const isVisible=el=>!!el && getComputedStyle(el).display!=='none' &&
-   getComputedStyle(el).visibility!=='hidden';
- backBtn.addEventListener('click',()=>{
-   // Close the topmost open dialog/drawer before leaving the current section.
-   const openModal=[...document.querySelectorAll('.modal')].reverse().find(isVisible);
-   if(openModal){
-     const close=openModal.querySelector('.close, [data-close], button[aria-label*="Close"], button[aria-label*="close"]');
-     if(close){close.click();return;}
-     openModal.style.display='none';return;
-   }
-   const profile=document.getElementById('profileDrawer');
-   if(profile?.classList.contains('open')){
-     document.getElementById('profileBackdrop')?.click();
-     profile.classList.remove('open');return;
-   }
-   const settings=document.querySelector('.settings-panel.open');
-   if(settings){
-     document.querySelector('.settings-backdrop.open')?.click();
-     settings.classList.remove('open');
-     document.querySelector('.settings-backdrop')?.classList.remove('open');return;
-   }
-   const aiPanel=document.querySelector('.ai-panel.open');
-   if(aiPanel){
-     const close=aiPanel.querySelector('button[aria-label*="Close"],button[title*="Close"],.ai-close');
-     if(close) close.click(); else aiPanel.classList.remove('open');
-     document.querySelector('.ai-backdrop')?.classList.remove('open');return;
-   }
-   // Return to the LearnSetu front/home page without leaving the website.
-   if(location.hash !== '#home'){
-     history.pushState({learnsetuHome:true},'',location.pathname+location.search+'#home');
-   } else {
-     history.replaceState({learnsetuHome:true},'',location.pathname+location.search+'#home');
-   }
-   document.getElementById('home')?.scrollIntoView({behavior:'smooth',block:'start'});
-   const nav=document.getElementById('mainNav');
-   if(nav?.classList.contains('open')) nav.classList.remove('open');
-   const toggle=document.getElementById('menuToggle');
-   if(toggle) toggle.setAttribute('aria-expanded','false');
+<style id="learnsetu-back-button-style">
+#learnsetuBackButton{position:fixed;right:22px;bottom:22px;z-index:2147483000;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 18px;background:#173b73;color:#fff;font:600 15px Arial,sans-serif;box-shadow:0 5px 18px rgba(0,0,0,.22);cursor:pointer}#learnsetuBackButton:hover{background:#2458a5}#learnsetuBackButton:focus-visible{outline:3px solid #8bdcff;outline-offset:3px}@media(max-width:600px){#learnsetuBackButton{right:14px;bottom:14px;padding:11px 15px}}
+</style>
+<button id="learnsetuBackButton" type="button" aria-label="Go back to previous page"><span aria-hidden="true">←</span> वापस जाएँ</button>
+<script id="learnsetu-back-button-script">
+(function(){
+ var b=document.getElementById('learnsetuBackButton');
+ if(!b)return;
+ b.addEventListener('click',function(){
+   if(window.history.length>1){window.history.back();return;}
+   var home=document.querySelector('a[href="#home"],a[href="index.html"],a[data-target="home"],#home');
+   if(home && typeof home.click==='function'){home.click();return;}
+   if(window.location.hash && window.location.hash!=='#home'){window.location.hash='#home';return;}
+   window.scrollTo({top:0,behavior:'smooth'});
  });
 })();
 </script>
-
 </body></html>`);w.document.close();
 }
 
