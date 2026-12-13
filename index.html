@@ -332,6 +332,31 @@ body{padding-left:var(--ls-sidebar-width)!important}
 @media(prefers-reduced-motion:reduce){#lsSidebar{transition:none}}
 </style>
 
+
+<style id="learnsetu-page-navigation-style">
+/* LearnSetu app-like page navigation: show only the section selected from the sidebar */
+body.ls-page-mode #globalSearchWrap{display:none!important}
+body.ls-page-mode #home{display:none!important}
+body.ls-page-mode section:has(.cta){display:none!important}
+body.ls-page-mode #aiTestStudio{display:none!important}
+body.ls-page-mode.ls-show-ai-generator #aiTestStudio{display:block!important}
+body.ls-page-mode.ls-show-ai-generator #mockFolderGrid,body.ls-page-mode.ls-show-ai-generator .test-toolbar,body.ls-page-mode.ls-show-ai-generator #testFilters,body.ls-page-mode.ls-show-ai-generator .active-folder-note,body.ls-page-mode.ls-show-ai-generator .test-grid{display:none!important}
+body.ls-page-mode #examFolders,body.ls-page-mode #current-affairs,body.ls-page-mode #notes,body.ls-page-mode #courses,body.ls-page-mode #tests,body.ls-page-mode #quicklinks,body.ls-page-mode #learnsetu-video,body.ls-page-mode #features,body.ls-page-mode #ai-doubt,body.ls-page-mode #studyPlanner{display:none!important}
+body.ls-page-mode.ls-page-home #home{display:block!important}
+body.ls-page-mode.ls-page-examFolders #examFolders{display:block!important}
+body.ls-page-mode.ls-page-current-affairs #current-affairs{display:block!important}
+body.ls-page-mode.ls-page-notes #notes{display:block!important}
+body.ls-page-mode.ls-page-courses #courses{display:block!important}
+body.ls-page-mode.ls-page-tests #tests{display:block!important}
+body.ls-page-mode.ls-page-quicklinks #quicklinks{display:block!important}
+body.ls-page-mode.ls-page-learnsetu-video #learnsetu-video{display:block!important}
+body.ls-page-mode.ls-page-ai-doubt #ai-doubt{display:block!important}
+body.ls-page-mode.ls-page-studyPlanner #studyPlanner{display:block!important}
+body.ls-page-mode .ls-side-link.active{background:linear-gradient(135deg,#4389f0,#2862bd)!important;box-shadow:inset 3px 0 #fff,0 4px 12px #07152b55}
+.ls-page-back{display:inline-flex;align-items:center;gap:8px;margin:16px 20px 4px;padding:10px 14px;border:0;border-radius:11px;background:#eaf1ff;color:#2459aa;font-weight:800;cursor:pointer}
+@media(max-width:720px){body{padding-left:0!important}body.ls-page-mode .ls-page-back{margin-left:12px}}
+
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -370,7 +395,7 @@ body{padding-left:var(--ls-sidebar-width)!important}
  <a class="ls-side-link" href="#ai-doubt" data-page="ai-doubt"><span>✧</span> AI Doubt Solver</a>
  <div class="ls-side-bottom">
   <a class="ls-side-link" href="#quicklinks" data-page="quicklinks"><span>☷</span> Quick Tools</a>
-  <a class="ls-side-link" id="lsAnalyticsNav" href="#visitorAnalytics" data-page="visitorAnalytics"><span>▥</span> Visitor Analytics</a>
+  <a class="ls-side-link" href="#studyPlanner" data-page="studyPlanner"><span>🎯</span> Daily Study Planner</a>
   <button type="button" class="ls-side-link" id="lsSideSettings"><span>⚙</span> Settings</button>
  </div>
 </aside>
@@ -1137,27 +1162,6 @@ function downloadTestReport(report,questions,userAnswers){
 .ls-social-rail a{animation:dockSway 3.8s ease-in-out infinite,softBlink 2.8s ease-in-out infinite;}
 @keyframes softBlink{0%,100%{box-shadow:0 5px 18px #17104418,0 0 0 0 #7667ff00}50%{box-shadow:0 7px 22px #5145cd25,0 0 0 3px #7667ff18}}
 
-/* LearnSetu app-like page navigation: show only the section selected from the sidebar */
-body.ls-page-mode #globalSearchWrap{display:none!important}
-body.ls-page-mode #home{display:none!important}
-body.ls-page-mode section:has(.cta){display:none!important}
-body.ls-page-mode #aiTestStudio{display:none!important}
-body.ls-page-mode.ls-show-ai-generator #aiTestStudio{display:block!important}
-body.ls-page-mode.ls-show-ai-generator #mockFolderGrid,body.ls-page-mode.ls-show-ai-generator .test-toolbar,body.ls-page-mode.ls-show-ai-generator #testFilters,body.ls-page-mode.ls-show-ai-generator .active-folder-note,body.ls-page-mode.ls-show-ai-generator .test-grid{display:none!important}
-body.ls-page-mode #examFolders,body.ls-page-mode #current-affairs,body.ls-page-mode #notes,body.ls-page-mode #courses,body.ls-page-mode #tests,body.ls-page-mode #quicklinks,body.ls-page-mode #learnsetu-video,body.ls-page-mode #features,body.ls-page-mode #ai-doubt,body.ls-page-mode #visitorAnalytics{display:none!important}
-body.ls-page-mode.ls-page-home #home{display:block!important}
-body.ls-page-mode.ls-page-examFolders #examFolders{display:block!important}
-body.ls-page-mode.ls-page-current-affairs #current-affairs{display:block!important}
-body.ls-page-mode.ls-page-notes #notes{display:block!important}
-body.ls-page-mode.ls-page-courses #courses{display:block!important}
-body.ls-page-mode.ls-page-tests #tests{display:block!important}
-body.ls-page-mode.ls-page-quicklinks #quicklinks{display:block!important}
-body.ls-page-mode.ls-page-learnsetu-video #learnsetu-video{display:block!important}
-body.ls-page-mode.ls-page-ai-doubt #ai-doubt{display:block!important}
-body.ls-page-mode.ls-page-visitorAnalytics #visitorAnalytics{display:block!important}
-body.ls-page-mode .ls-side-link.active{background:linear-gradient(135deg,#4389f0,#2862bd)!important;box-shadow:inset 3px 0 #fff,0 4px 12px #07152b55}
-.ls-page-back{display:inline-flex;align-items:center;gap:8px;margin:16px 20px 4px;padding:10px 14px;border:0;border-radius:11px;background:#eaf1ff;color:#2459aa;font-weight:800;cursor:pointer}
-@media(max-width:720px){body{padding-left:0!important}body.ls-page-mode .ls-page-back{margin-left:12px}}
 </style></head><body><h1>LearnSetu — Test Report</h1><p>${escapeHtml(report.name)} · ${escapeHtml(report.date)}</p><p class="score">Score: ${report.score}/${report.total} (${report.percent}%)</p><p>Subject: ${escapeHtml(report.subject)} · Difficulty: ${escapeHtml(report.difficulty)}</p><h2>Answer Analysis</h2><table><thead><tr><th>Question</th><th>Your Answer</th><th>Correct Answer</th><th>Explanation</th></tr></thead><tbody>${rows}</tbody></table><p>Generated by LearnSetu. Use browser Print → Save as PDF.</p><script>window.onload=()=>window.print()<\/script>
 
 
@@ -1420,7 +1424,7 @@ updateAccount();
 <script>
 (function(){
  const body=document.body;
- const pages=['home','examFolders','current-affairs','notes','courses','tests','quicklinks','learnsetu-video','ai-doubt','visitorAnalytics'];
+ const pages=['home','examFolders','current-affairs','notes','courses','tests','quicklinks','learnsetu-video','ai-doubt','studyPlanner'];
  const links=[...document.querySelectorAll('#lsSidebar [data-page]')];
  const back=document.getElementById('lsPageBack');
  function openPage(page,action){
@@ -1459,22 +1463,60 @@ updateAccount();
 })();
 </script>
 
-<section id="visitorAnalytics" class="ls-analytics-section" aria-labelledby="visitorAnalyticsTitle" style="display:none;padding:28px;max-width:1200px;margin:0 auto;">
- <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px;">
-  <div><p style="color:#64748b;font-weight:800;letter-spacing:1.5px;font-size:11px;margin:0 0 7px;">LEARNSETU ADMIN</p><h2 id="visitorAnalyticsTitle" style="margin:0;color:#142c4d;font-size:clamp(25px,4vw,34px);">Visitor Analytics</h2><p style="color:#64748b;margin:8px 0 0;">अपने वेबसाइट के visitors, locations और traffic का overview देखें।</p></div>
-  <span style="background:#fff4d6;color:#8a5b00;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:800;">Tracking connection required</span>
+<section id="studyPlanner" aria-labelledby="studyPlannerTitle" style="display:none;padding:28px;max-width:1120px;margin:0 auto;">
+ <div style="background:linear-gradient(135deg,#10294b,#1f5595);color:#fff;border-radius:22px;padding:26px;margin-bottom:20px;box-shadow:0 14px 35px #10294b22;">
+  <p style="margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:1.8px;opacity:.8;">LEARNSETU • YOUR DAILY ROUTINE</p>
+  <h2 id="studyPlannerTitle" style="font-size:clamp(26px,4vw,36px);margin:0;">🎯 Daily Study Planner</h2>
+  <p style="margin:9px 0 0;max-width:650px;line-height:1.6;color:#e2edff;">आज का लक्ष्य तय करो, पढ़ाई के काम जोड़ो और अपनी तैयारी की प्रगति देखो। तुम्हारी सूची इसी ब्राउज़र में सेव रहेगी।</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
+   <div style="background:#ffffff18;border:1px solid #ffffff30;border-radius:14px;padding:12px 16px;min-width:120px;"><small style="opacity:.8;">आज के टास्क</small><div id="spTotal" style="font-size:25px;font-weight:900;">0</div></div>
+   <div style="background:#ffffff18;border:1px solid #ffffff30;border-radius:14px;padding:12px 16px;min-width:120px;"><small style="opacity:.8;">पूरे हुए</small><div id="spDone" style="font-size:25px;font-weight:900;">0</div></div>
+   <div style="background:#ffffff18;border:1px solid #ffffff30;border-radius:14px;padding:12px 16px;min-width:120px;"><small style="opacity:.8;">प्रगति</small><div id="spPercent" style="font-size:25px;font-weight:900;">0%</div></div>
+  </div>
  </div>
- <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0;">
-  <div style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;"><small style="color:#64748b;font-weight:700;">Total Visitors</small><h3 style="font-size:28px;margin:9px 0;color:#142c4d;">—</h3><p style="margin:0;color:#64748b;font-size:12px;">डेटा कनेक्ट होने के बाद दिखेगा</p></div>
-  <div style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;"><small style="color:#64748b;font-weight:700;">Today Visitors</small><h3 style="font-size:28px;margin:9px 0;color:#142c4d;">—</h3><p style="margin:0;color:#64748b;font-size:12px;">डेटा कनेक्ट होने के बाद दिखेगा</p></div>
-  <div style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;"><small style="color:#64748b;font-weight:700;">Top State</small><h3 style="font-size:22px;margin:9px 0;color:#142c4d;">—</h3><p style="margin:0;color:#64748b;font-size:12px;">Location data उपलब्ध नहीं</p></div>
-  <div style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;"><small style="color:#64748b;font-weight:700;">Live Tracking</small><h3 style="font-size:22px;margin:9px 0;color:#a16207;">Not connected</h3><p style="margin:0;color:#64748b;font-size:12px;">Supabase setup बाकी है</p></div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;align-items:start;">
+  <div style="background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:20px;box-shadow:0 8px 24px #10294b0a;">
+   <h3 style="margin:0 0 15px;color:#142c4d;">➕ आज का नया टास्क</h3>
+   <label for="spTaskInput" style="display:block;font-size:13px;font-weight:700;color:#475569;margin-bottom:6px;">क्या पढ़ना है?</label>
+   <input id="spTaskInput" type="text" maxlength="100" placeholder="जैसे: Maths के 30 सवाल" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;">
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+    <div><label for="spSubject" style="display:block;font-size:13px;font-weight:700;color:#475569;margin-bottom:6px;">विषय</label><select id="spSubject" style="width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font:inherit;"><option>Maths</option><option>Reasoning</option><option>English</option><option>GK / GS</option><option>Current Affairs</option><option>B.Tech</option><option>Other</option></select></div>
+    <div><label for="spMinutes" style="display:block;font-size:13px;font-weight:700;color:#475569;margin-bottom:6px;">समय (मिनट)</label><input id="spMinutes" type="number" min="5" max="600" value="30" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;"></div>
+   </div>
+   <button id="spAddTask" type="button" style="width:100%;margin-top:14px;padding:12px;border:0;border-radius:11px;background:linear-gradient(135deg,#347ee8,#2056b1);color:white;font-weight:800;font-size:15px;cursor:pointer;">+ Add to Today's Plan</button>
+   <p id="spMessage" role="status" style="font-size:12px;color:#64748b;margin:10px 0 0;">टास्क जोड़ो और पूरा होने पर टिक करो।</p>
+  </div>
+  <div style="background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:20px;box-shadow:0 8px 24px #10294b0a;">
+   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><h3 style="margin:0;color:#142c4d;">📚 Today's Study List</h3><button id="spClearDone" type="button" style="border:1px solid #dbe4f0;background:#f8fafc;color:#475569;padding:8px 10px;border-radius:9px;cursor:pointer;font-weight:700;font-size:12px;">Remove completed</button></div>
+   <div style="height:10px;background:#eaf0f8;border-radius:99px;overflow:hidden;margin:16px 0 6px;"><div id="spProgressBar" style="height:100%;width:0;background:linear-gradient(90deg,#2c77df,#28b487);border-radius:99px;transition:width .25s;"></div></div>
+   <div id="spTaskList" style="display:grid;gap:10px;margin-top:14px;"><p style="color:#64748b;text-align:center;padding:18px 0;">अभी कोई टास्क नहीं है। अपना पहला टास्क जोड़ो।</p></div>
+  </div>
  </div>
- <div style="background:#fff;border:1px solid #dbe4f0;border-radius:18px;padding:22px;margin-top:18px;">
-  <h3 style="margin:0 0 10px;color:#142c4d;">Analytics चालू करने के लिए</h3>
-  <ol style="color:#475569;line-height:1.8;padding-left:22px;margin:0;"><li>Supabase में visitor tracking table और Row Level Security policy सेट करें।</li><li><code>track-visitor</code> Edge Function deploy करें और जरूरी secrets configure करें।</li><li>Website में tracking function को consent के बाद call करें।</li><li>इसके बाद यहाँ वास्तविक visitor counts और state/city summary जोड़ी जा सकती है।</li></ol>
-  <p style="background:#f1f5f9;border-radius:10px;padding:12px;color:#475569;font-size:13px;margin:16px 0 0;">ध्यान दें: शहर/राज्य की जानकारी IP के आधार पर अनुमानित हो सकती है, यह सटीक GPS location नहीं होती।</p>
- </div>
+ <p style="font-size:12px;color:#64748b;margin:16px 2px 0;">नोट: यह Planner इस डिवाइस और ब्राउज़र में सेव होता है। ब्राउज़र का डेटा साफ करने पर सूची मिट सकती है।</p>
 </section>
+<script>
+(function(){
+ const KEY='learnsetu_daily_study_plan_v1';
+ const $=id=>document.getElementById(id);
+ let tasks=[];
+ try{tasks=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(tasks))tasks=[];}catch(e){tasks=[];}
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(tasks));}catch(e){$('spMessage').textContent='इस ब्राउज़र में सेव नहीं हो पाया।';}};
+ function render(){
+  const total=tasks.length,done=tasks.filter(t=>t.done).length,pct=total?Math.round(done/total*100):0;
+  $('spTotal').textContent=total;$('spDone').textContent=done;$('spPercent').textContent=pct+'%';$('spProgressBar').style.width=pct+'%';
+  const list=$('spTaskList');list.replaceChildren();
+  if(!total){const empty=document.createElement('p');empty.textContent='अभी कोई टास्क नहीं है। अपना पहला टास्क जोड़ो।';empty.style.cssText='color:#64748b;text-align:center;padding:18px 0;';list.append(empty);return;}
+  tasks.forEach((task,index)=>{const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #e2e8f0;border-radius:12px;background:'+(task.done?'#f0fdf8':'#fff');
+   const check=document.createElement('input');check.type='checkbox';check.checked=!!task.done;check.setAttribute('aria-label','Mark '+task.title+' complete');check.addEventListener('change',()=>{tasks[index].done=check.checked;save();render();});
+   const info=document.createElement('div');info.style.cssText='flex:1;min-width:0;';const title=document.createElement('div');title.textContent=task.title;title.style.cssText='font-weight:800;color:#142c4d;overflow-wrap:anywhere;'+(task.done?'text-decoration:line-through;opacity:.6;':'');const meta=document.createElement('small');meta.textContent=task.subject+' · '+task.minutes+' min';meta.style.cssText='color:#64748b;';info.append(title,meta);
+   const del=document.createElement('button');del.type='button';del.textContent='×';del.title='Delete task';del.style.cssText='border:0;background:#fff1f2;color:#be123c;width:30px;height:30px;border-radius:9px;font-size:20px;cursor:pointer;';del.addEventListener('click',()=>{tasks.splice(index,1);save();render();});row.append(check,info,del);list.append(row);
+  });
+ }
+ $('spAddTask').addEventListener('click',()=>{const title=$('spTaskInput').value.trim(),minutes=Number($('spMinutes').value);if(!title){$('spMessage').textContent='पहले टास्क का नाम लिखो।';$('spTaskInput').focus();return;}if(!Number.isFinite(minutes)||minutes<5||minutes>600){$('spMessage').textContent='समय 5 से 600 मिनट के बीच रखो।';return;}tasks.push({title,subject:$('spSubject').value,minutes,done:false});save();$('spTaskInput').value='';$('spMessage').textContent='टास्क तुम्हारी आज की सूची में जोड़ दिया गया।';render();});
+ $('spTaskInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('spAddTask').click();});
+ $('spClearDone').addEventListener('click',()=>{tasks=tasks.filter(t=>!t.done);save();render();$('spMessage').textContent='पूरे हुए टास्क हटा दिए गए।';});
+ render();
+})();
+</script>
 </body>
 </html>
