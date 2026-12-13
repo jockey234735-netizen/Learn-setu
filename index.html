@@ -351,7 +351,8 @@ body.ls-page-mode section:has(.cta){display:none!important}
 body.ls-page-mode #aiTestStudio{display:none!important}
 body.ls-page-mode.ls-show-ai-generator #aiTestStudio{display:block!important}
 body.ls-page-mode.ls-show-ai-generator #mockFolderGrid,body.ls-page-mode.ls-show-ai-generator .test-toolbar,body.ls-page-mode.ls-show-ai-generator #testFilters,body.ls-page-mode.ls-show-ai-generator .active-folder-note,body.ls-page-mode.ls-show-ai-generator .test-grid{display:none!important}
-body.ls-page-mode #examFolders,body.ls-page-mode #current-affairs,body.ls-page-mode #notes,body.ls-page-mode #courses,body.ls-page-mode #tests,body.ls-page-mode #quicklinks,body.ls-page-mode #learnsetu-video,body.ls-page-mode #features,body.ls-page-mode #ai-doubt,body.ls-page-mode #studyPlanner,body.ls-page-mode #pyqLibrary,body.ls-page-mode #governmentJobs{display:none!important}
+body.ls-page-mode #examFolders,body.ls-page-mode #current-affairs,body.ls-page-mode #notes,body.ls-page-mode #courses,body.ls-page-mode #tests,body.ls-page-mode #quicklinks,body.ls-page-mode #learnsetu-video,body.ls-page-mode #features,body.ls-page-mode #ai-doubt,body.ls-page-mode #studyPlanner,body.ls-page-mode #pyqLibrary{display:none!important}
+body.ls-page-mode #entertainment{display:none!important}
 body.ls-page-mode.ls-page-home #home{display:block!important}
 body.ls-page-mode.ls-page-examFolders #examFolders{display:block!important}
 body.ls-page-mode.ls-page-current-affairs #current-affairs{display:block!important}
@@ -363,7 +364,7 @@ body.ls-page-mode.ls-page-learnsetu-video #learnsetu-video{display:block!importa
 body.ls-page-mode.ls-page-ai-doubt #ai-doubt{display:block!important}
 body.ls-page-mode.ls-page-studyPlanner #studyPlanner{display:block!important}
 body.ls-page-mode.ls-page-pyqLibrary #pyqLibrary{display:block!important}
-body.ls-page-mode.ls-page-governmentJobs #governmentJobs{display:block!important}
+body.ls-page-mode.ls-page-entertainment #entertainment{display:block!important}
 body.ls-page-mode .ls-side-link.active{background:linear-gradient(135deg,#4389f0,#2862bd)!important;box-shadow:inset 3px 0 #fff,0 4px 12px #07152b55}
 .ls-page-back{display:inline-flex;align-items:center;gap:8px;margin:16px 20px 4px;padding:10px 14px;border:0;border-radius:11px;background:#eaf1ff;color:#2459aa;font-weight:800;cursor:pointer}
 @media(max-width:720px){body{padding-left:0!important}body.ls-page-mode .ls-page-back{margin-left:12px}}
@@ -412,13 +413,13 @@ body.ls-page-mode .ls-side-link.active{background:linear-gradient(135deg,#4389f0
  <a class="ls-side-link" href="#tests" data-page="tests" data-action="SSC"><span>▣</span> SSC Mock Tests</a>
  <a class="ls-side-link" href="#tests" data-page="tests" data-action="Railway"><span>🚆</span> Railway Mock Tests</a>
  <a class="ls-side-link" href="#pyqLibrary" data-page="pyqLibrary"><span>📚</span> Government PYQ Library</a>
- <a class="ls-side-link" href="#governmentJobs" data-page="governmentJobs"><span>🏛️</span> Sarkari Job Portal</a>
  <div class="ls-side-label">DAILY STUDY DESK</div>
  <a class="ls-side-link" href="#current-affairs" data-page="current-affairs" data-action="gkdesk"><span>📅</span> GK Daily Study Desk</a>
  <a class="ls-side-link" href="#current-affairs" data-page="current-affairs" data-action="editorials"><span>🗞</span> Editorials</a>
  <a class="ls-side-link" href="#current-affairs" data-page="current-affairs" data-action="sources"><span>🔗</span> Trusted Reading Sources</a>
  <div class="ls-side-label">EXPLORE</div>
  <a class="ls-side-link" href="#learnsetu-video" data-page="learnsetu-video"><span>▶</span> Learn with YouTube</a>
+ <a class="ls-side-link" href="#entertainment" data-page="entertainment"><span>🎵</span> Music & Entertainment</a>
  <a class="ls-side-link" href="#courses" data-page="courses" data-action="free"><span>🆓</span> Free Courses</a>
  <a class="ls-side-link" href="#courses" data-page="courses" data-action="paid"><span>👑</span> Paid Courses</a>
  <a class="ls-side-link" href="#ai-doubt" data-page="ai-doubt"><span>✧</span> AI Doubt Solver</a>
@@ -1441,7 +1442,7 @@ updateAccount();
 <script>
 (function(){
  const body=document.body;
- const pages=['home','examFolders','current-affairs','notes','courses','tests','quicklinks','learnsetu-video','ai-doubt','studyPlanner','pyqLibrary','governmentJobs'];
+ const pages=['home','examFolders','current-affairs','notes','courses','tests','quicklinks','learnsetu-video','ai-doubt','studyPlanner','pyqLibrary','entertainment'];
  const links=[...document.querySelectorAll('#lsSidebar [data-page]')];
  const back=document.getElementById('lsPageBack');
  function openPage(page,action){
@@ -1555,6 +1556,69 @@ updateAccount();
 </script>
 
 
+<section id="entertainment" aria-labelledby="entertainmentTitle" style="display:none;max-width:1180px;margin:0 auto;padding:28px 22px 54px;color:#142c4d">
+ <style>
+  #entertainment .ent-hero{background:linear-gradient(130deg,#111b3b,#344c9d 65%,#7256c8);color:#fff;border-radius:22px;padding:26px;margin-bottom:20px}
+  #entertainment .ent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  #entertainment .ent-card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:18px;box-shadow:0 8px 24px #142c4d0a;min-width:0}
+  #entertainment .ent-input{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:11px;padding:12px 13px;font:inherit;color:#142c4d;margin:8px 0}
+  #entertainment .ent-btn{border:0;border-radius:11px;padding:11px 15px;background:#315fc2;color:#fff;font-weight:800;cursor:pointer;margin:4px 5px 4px 0}
+  #entertainment .ent-btn.secondary{background:#edf2ff;color:#294e9c}
+  #entertainment .ent-player{width:100%;aspect-ratio:16/9;border:0;border-radius:13px;background:#0f172a;margin-top:12px}
+  #entertainment .ent-note{font-size:12px;color:#64748b;line-height:1.6}
+  @media(max-width:700px){#entertainment{padding:18px 12px 38px!important}#entertainment .ent-grid{grid-template-columns:1fr}#entertainment .ent-hero{padding:20px}}
+ </style>
+ <div class="ent-hero">
+  <div style="font-size:11px;font-weight:900;letter-spacing:2px;opacity:.8">LEARNSETU • STUDY BREAK</div>
+  <h2 id="entertainmentTitle" style="font-size:clamp(27px,4vw,38px);margin:8px 0">🎵 Music & Entertainment</h2>
+  <p style="margin:0;max-width:680px;line-height:1.65;color:#e6eaff">पढ़ाई के बीच छोटा ब्रेक लें। गाने और वीडियो खोजें, या YouTube लिंक डालकर वीडियो इसी पेज पर चलाएँ।</p>
+ </div>
+ <div class="ent-grid">
+  <div class="ent-card">
+   <div style="font-size:30px">🎧</div><h3 style="margin:7px 0">Music Search</h3>
+   <p style="color:#64748b;font-size:13px">अपने पसंदीदा गाने, कलाकार या भाषा को खोजें।</p>
+   <label for="entMusicSearch" style="font-weight:800;font-size:13px">Song / Artist name</label>
+   <input id="entMusicSearch" class="ent-input" type="search" placeholder="जैसे: Arijit Singh songs" autocomplete="off">
+   <button class="ent-btn" id="entMusicBtn" type="button">Search Music ↗</button>
+   <button class="ent-btn secondary" id="entMusicYTBtn" type="button">YouTube Music ↗</button>
+   <p class="ent-note">सर्च आधिकारिक YouTube / YouTube Music पर खुलेगा। उपलब्ध वीडियो को नीचे वाले प्लेयर में लिंक डालकर चलाया जा सकता है।</p>
+  </div>
+  <div class="ent-card">
+   <div style="font-size:30px">📺</div><h3 style="margin:7px 0">Video Search</h3>
+   <p style="color:#64748b;font-size:13px">मनोरंजन, कॉमेडी, डॉक्यूमेंट्री या एजुकेशनल वीडियो खोजें।</p>
+   <label for="entVideoSearch" style="font-weight:800;font-size:13px">Video topic</label>
+   <input id="entVideoSearch" class="ent-input" type="search" placeholder="जैसे: funny videos, science documentary" autocomplete="off">
+   <button class="ent-btn" id="entVideoBtn" type="button">Search Videos ↗</button>
+   <p class="ent-note">YouTube के खोज परिणाम नई टैब में खुलेंगे। फिर किसी वीडियो का URL कॉपी करके नीचे पेस्ट करें।</p>
+  </div>
+  <div class="ent-card" style="grid-column:1/-1">
+   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+    <div><h3 style="margin:0">▶ Play Video Inside LearnSetu</h3><p style="margin:5px 0;color:#64748b;font-size:13px">YouTube वीडियो का लिंक यहाँ डालें।</p></div>
+    <span style="font-size:12px;color:#64748b">YouTube embed supported videos</span>
+   </div>
+   <input id="entVideoUrl" class="ent-input" type="url" placeholder="https://www.youtube.com/watch?v=...">
+   <button class="ent-btn" id="entPlayBtn" type="button">Play Here</button>
+   <button class="ent-btn secondary" id="entClearBtn" type="button">Clear Player</button>
+   <div id="entPlayerMessage" class="ent-note" role="status" aria-live="polite">वीडियो चलाने के लिए YouTube URL पेस्ट करें। कुछ वीडियो के मालिक embedding बंद रखते हैं; ऐसे वीडियो YouTube पर ही खुलेंगे।</div>
+   <iframe id="entVideoPlayer" class="ent-player" title="LearnSetu video player" src="about:blank" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+ </div>
+ <div style="margin-top:16px;padding:14px 16px;border-radius:14px;background:#f1f5ff;color:#405477;font-size:12px;line-height:1.6">🎓 <strong>Study Break Tip:</strong> पढ़ाई के बीच 10–15 मिनट का ब्रेक लें। LearnSetu गाने या वीडियो की कॉपी होस्ट नहीं करता; प्लेबैक संबंधित प्लेटफॉर्म के आधिकारिक एम्बेड और उनकी शर्तों के अनुसार होगा।</div>
+</section>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ function openSearch(inputId,base){const q=($(inputId)?.value||'').trim();if(!q){$(inputId)?.focus();return;}window.open(base+encodeURIComponent(q),'_blank','noopener,noreferrer');}
+ $('entMusicBtn')?.addEventListener('click',()=>openSearch('entMusicSearch','https://www.youtube.com/results?search_query='));
+ $('entMusicYTBtn')?.addEventListener('click',()=>openSearch('entMusicSearch','https://music.youtube.com/search?q='));
+ $('entVideoBtn')?.addEventListener('click',()=>openSearch('entVideoSearch','https://www.youtube.com/results?search_query='));
+ function getVideoId(raw){try{const u=new URL(raw);let id='';if(u.hostname==='youtu.be')id=u.pathname.slice(1);else if(u.hostname.endsWith('youtube.com')){if(u.pathname==='/watch')id=u.searchParams.get('v')||'';else if(u.pathname.startsWith('/shorts/'))id=u.pathname.split('/')[2]||'';else if(u.pathname.startsWith('/embed/'))id=u.pathname.split('/')[2]||'';}return /^[A-Za-z0-9_-]{11}$/.test(id)?id:'';}catch(e){return '';}}
+ $('entPlayBtn')?.addEventListener('click',()=>{const raw=$('entVideoUrl')?.value.trim()||'';const id=getVideoId(raw);const frame=$('entVideoPlayer'),msg=$('entPlayerMessage');if(!id){msg.textContent='कृपया सही YouTube वीडियो लिंक डालें।';frame.src='about:blank';return;}frame.src='https://www.youtube-nocookie.com/embed/'+id;msg.textContent='वीडियो लोड हो रहा है। अगर embedding बंद है, तो YouTube पर खोलें।';});
+ $('entClearBtn')?.addEventListener('click',()=>{ $('entVideoPlayer').src='about:blank';$('entVideoUrl').value='';$('entPlayerMessage').textContent='प्लेयर साफ कर दिया गया है। नया वीडियो लिंक डालें।';});
+ ['entMusicSearch','entVideoSearch'].forEach(id=>$(id)?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$(id==='entMusicSearch'?'entMusicBtn':'entVideoBtn').click();}}));
+})();
+</script>
+
 <section id="pyqLibrary" aria-labelledby="pyqTitle" style="display:none">
  <div class="pyq-hero">
   <div style="font-size:11px;font-weight:900;letter-spacing:1.8px;opacity:.82">LEARNSETU • GOVERNMENT EXAM PREPARATION</div>
@@ -1616,70 +1680,6 @@ updateAccount();
   grid.querySelectorAll('.pyq-card').forEach(card=>{const okCat=category==='all'||card.dataset.cat===category;const okText=(card.dataset.exam+' '+card.innerText).toLowerCase().includes(q);const okYear=y==='all'||[...card.querySelectorAll('.pyq-year')].some(n=>n.textContent===y);const show=okCat&&okText&&okYear;card.style.display=show?'flex':'none';if(show)shown++;});empty.style.display=shown?'none':'block';}
  document.getElementById('pyqCategories')?.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;category=b.dataset.cat;document.querySelectorAll('.pyq-filter').forEach(x=>x.classList.toggle('active',x===b));filter();});
  search?.addEventListener('input',filter);year?.addEventListener('change',filter);
-})();
-</script>
-
-
-<style id="learnsetu-government-jobs-style">
-#governmentJobs{max-width:1240px;margin:0 auto;padding:26px 22px 56px;color:#142c4d}
-#governmentJobs *{box-sizing:border-box}
-.gj-hero{background:linear-gradient(135deg,#10294b,#1e5596 65%,#3479c9);color:#fff;border-radius:22px;padding:clamp(22px,4vw,34px);box-shadow:0 14px 35px #10294b22;margin-bottom:20px}
-.gj-eyebrow{font-size:11px;font-weight:850;letter-spacing:1.8px;opacity:.8;margin:0 0 9px}
-.gj-hero h1{font-size:clamp(27px,4vw,39px);line-height:1.15;margin:0}
-.gj-hero p{color:#e1edff;max-width:760px;line-height:1.65;margin:12px 0 0}
-.gj-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
-.gj-stat{background:#ffffff17;border:1px solid #ffffff30;border-radius:13px;padding:12px}.gj-stat b{display:block;font-size:18px}.gj-stat span{font-size:11px;color:#e1edff}
-.gj-tools{background:#fff;border:1px solid #e1e9f3;border-radius:17px;padding:15px;display:grid;grid-template-columns:minmax(180px,1fr) auto;gap:12px;align-items:center;box-shadow:0 5px 18px #15365c0a}
-.gj-search{width:100%;border:1px solid #d7e1ef;border-radius:11px;padding:13px 14px;font:inherit;outline:none}.gj-search:focus{border-color:#4389e8;box-shadow:0 0 0 3px #4389e822}
-.gj-filters{display:flex;gap:7px;flex-wrap:wrap}.gj-filter{border:1px solid #dbe5f1;background:#f5f8fc;color:#34506e;border-radius:999px;padding:9px 12px;font-size:12px;font-weight:800;cursor:pointer}.gj-filter.active{background:#1d5fae;color:#fff;border-color:#1d5fae}
-.gj-section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:25px 0 13px}.gj-section-head h2{margin:0;font-size:21px;color:#17365c}.gj-section-head p{margin:4px 0 0;color:#718198;font-size:12px}
-.gj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.gj-card{background:#fff;border:1px solid #e2eaf4;border-radius:16px;padding:17px;display:flex;flex-direction:column;min-height:210px;box-shadow:0 5px 18px #15365c08}.gj-card[hidden]{display:none!important}
-.gj-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.gj-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#edf4ff;font-size:22px}.gj-tag{font-size:10px;font-weight:850;color:#1760ae;background:#edf5ff;border-radius:999px;padding:6px 9px}.gj-card h3{font-size:17px;margin:13px 0 6px;color:#193b63}.gj-card p{font-size:12px;line-height:1.55;color:#6a7c92;margin:0 0 13px}.gj-card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}.gj-official{font-size:10px;color:#17804a;font-weight:850}.gj-apply{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#1f66b8;color:white!important;padding:9px 12px;border-radius:9px;font-size:11px;font-weight:850}.gj-apply:hover{background:#164d91}
-.gj-info{margin-top:18px;padding:15px 16px;border:1px solid #f1dca9;background:#fffaf0;border-radius:14px;color:#76531b;font-size:12px;line-height:1.65}.gj-info strong{color:#66430b}.gj-empty{display:none;padding:25px;text-align:center;color:#718198;background:#fff;border:1px dashed #cbd8e8;border-radius:14px;margin-top:12px}
-.gj-checklist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:13px}.gj-check{background:#f6f9fd;border:1px solid #e4ebf4;border-radius:12px;padding:12px;font-size:12px;color:#526a85}.gj-check b{display:block;color:#1b426e;margin-bottom:4px}
-@media(max-width:850px){.gj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gj-tools{grid-template-columns:1fr}.gj-checklist{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){#governmentJobs{padding:17px 12px 38px}.gj-grid{grid-template-columns:1fr}.gj-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.gj-section-head{align-items:start;flex-direction:column}.gj-checklist{grid-template-columns:1fr 1fr}}
-</style>
-<section id="governmentJobs" aria-labelledby="gjTitle" style="display:none">
- <div class="gj-hero">
-  <p class="gj-eyebrow">LEARNSETU • GOVERNMENT CAREER DESK</p>
-  <h1 id="gjTitle">🏛️ Sarkari Job Portal</h1>
-  <p>एक ही जगह से सरकारी नौकरी की भर्ती सूचना, ऑनलाइन आवेदन, एडमिट कार्ड, आंसर की और रिजल्ट के आधिकारिक पोर्टल तक पहुँचें। अपनी परीक्षा खोजें और आवेदन करने से पहले मूल नोटिफिकेशन जरूर पढ़ें।</p>
-  <div class="gj-stats"><div class="gj-stat"><b>Latest Jobs</b><span>नई भर्ती सूचना देखें</span></div><div class="gj-stat"><b>Online Forms</b><span>आधिकारिक आवेदन पोर्टल</span></div><div class="gj-stat"><b>Admit Cards</b><span>हॉल टिकट / प्रवेश पत्र</span></div><div class="gj-stat"><b>Results</b><span>रिजल्ट और आंसर की</span></div></div>
- </div>
- <div class="gj-tools">
-  <input class="gj-search" id="gjSearch" type="search" placeholder="परीक्षा या विभाग खोजें… जैसे SSC, Railway, UP Police" aria-label="सरकारी भर्ती पोर्टल खोजें">
-  <div class="gj-filters" id="gjFilters" aria-label="Recruitment category filters">
-   <button type="button" class="gj-filter active" data-filter="all">सभी</button><button type="button" class="gj-filter" data-filter="central">Central</button><button type="button" class="gj-filter" data-filter="state">State</button><button type="button" class="gj-filter" data-filter="banking">Banking</button><button type="button" class="gj-filter" data-filter="defence">Defence</button><button type="button" class="gj-filter" data-filter="teaching">Teaching</button>
-  </div>
- </div>
- <div class="gj-section-head"><div><h2>📢 Recruitment & Application Portals</h2><p>इन आधिकारिक वेबसाइटों पर Latest Jobs, Notification और Online Form उपलब्ध होते हैं।</p></div></div>
- <div class="gj-grid" id="gjGrid">
-  <article class="gj-card" data-category="central" data-search="ssc staff selection commission cgl chsl mts gd cpo je stenographer"><div class="gj-card-top"><div class="gj-icon">📝</div><span class="gj-tag">CENTRAL</span></div><h3>SSC – Staff Selection Commission</h3><p>CGL, CHSL, MTS, GD Constable, CPO, JE और Stenographer की भर्ती सूचनाएँ, आवेदन, एडमिट कार्ड व परिणाम।</p><div class="gj-card-foot"><span class="gj-official">✓ Official Portal</span><a class="gj-apply" href="https://ssc.gov.in/" target="_blank" rel="noopener noreferrer">Open SSC ↗</a></div></article>
-  <article class="gj-card" data-category="central defence" data-search="upsc civil services nda cds capf engineering services"><div class="gj-card-top"><div class="gj-icon">🏛️</div><span class="gj-tag">CENTRAL</span></div><h3>UPSC</h3><p>Civil Services, NDA, CDS, CAPF और अन्य UPSC परीक्षाओं के नोटिफिकेशन, परीक्षा कैलेंडर और परिणाम।</p><div class="gj-card-foot"><span class="gj-official">✓ Official Portal</span><a class="gj-apply" href="https://upsc.gov.in/" target="_blank" rel="noopener noreferrer">Open UPSC ↗</a></div></article>
-  <article class="gj-card" data-category="central" data-search="railway rrb ntpc group d alp technician je rpf"><div class="gj-card-top"><div class="gj-icon">🚆</div><span class="gj-tag">RAILWAY</span></div><h3>Railway Recruitment (RRB)</h3><p>RRB NTPC, Group D, ALP, Technician, JE और RPF भर्ती के लिए नोटिफिकेशन व आवेदन लिंक।</p><div class="gj-card-foot"><span class="gj-official">✓ Official Apply Portal</span><a class="gj-apply" href="https://www.rrbapply.gov.in/" target="_blank" rel="noopener noreferrer">Open RRB Apply ↗</a></div></article>
-  <article class="gj-card" data-category="banking" data-search="ibps po clerk rrb so bank recruitment"><div class="gj-card-top"><div class="gj-icon">🏦</div><span class="gj-tag">BANKING</span></div><h3>IBPS</h3><p>IBPS PO, Clerk / CSA, RRB और Specialist Officer की भर्ती, आवेदन, कॉल लेटर व रिजल्ट।</p><div class="gj-card-foot"><span class="gj-official">✓ Official Portal</span><a class="gj-apply" href="https://www.ibps.in/" target="_blank" rel="noopener noreferrer">Open IBPS ↗</a></div></article>
-  <article class="gj-card" data-category="banking" data-search="sbi po clerk junior associate specialist cadre officer"><div class="gj-card-top"><div class="gj-icon">💳</div><span class="gj-tag">BANKING</span></div><h3>SBI Careers</h3><p>SBI PO, Junior Associate (Clerk), Specialist Cadre Officer और अन्य बैंक भर्ती।</p><div class="gj-card-foot"><span class="gj-official">✓ Official Portal</span><a class="gj-apply" href="https://sbi.bank.in/web/careers" target="_blank" rel="noopener noreferrer">Open SBI Careers ↗</a></div></article>
-  <article class="gj-card" data-category="central teaching" data-search="nta ugc net cuet jee neet recruitment exam"><div class="gj-card-top"><div class="gj-icon">🎓</div><span class="gj-tag">EXAM BODY</span></div><h3>National Testing Agency (NTA)</h3><p>UGC NET, CUET और NTA द्वारा आयोजित परीक्षाओं की सूचना, एडमिट कार्ड, आंसर की व रिजल्ट।</p><div class="gj-card-foot"><span class="gj-official">✓ Official Portal</span><a class="gj-apply" href="https://nta.ac.in/" target="_blank" rel="noopener noreferrer">Open NTA ↗</a></div></article>
-  <article class="gj-card" data-category="state" data-search="uppsc up pcs ro aro assistant prosecution officer uttar pradesh"><div class="gj-card-top"><div class="gj-icon">📜</div><span class="gj-tag">UTTAR PRADESH</span></div><h3>UPPSC</h3><p>UP PCS, RO/ARO और उत्तर प्रदेश लोक सेवा आयोग की अन्य भर्तियों की जानकारी।</p><div class="gj-card-foot"><span class="gj-official">✓ Official Portal</span><a class="gj-apply" href="https://uppsc.up.nic.in/" target="_blank" rel="noopener noreferrer">Open UPPSC ↗</a></div></article>
-  <article class="gj-card" data-category="state" data-search="upsssc pet lekhpal vdo junior assistant group c"><div class="gj-card-top"><div class="gj-icon">📋</div><span class="gj-tag">UTTAR PRADESH</span></div><h3>UPSSSC</h3><p>PET, Lekhpal, VDO, Junior Assistant और Group C भर्ती के नोटिफिकेशन व आवेदन।</p><div class="gj-card-foot"><span class="gj-official">✓ Official Portal</span><a class="gj-apply" href="https://upsssc.gov.in/" target="_blank" rel="noopener noreferrer">Open UPSSSC ↗</a></div></article>
-  <article class="gj-card" data-category="state" data-search="up police constable si sub inspector uppbpb recruitment"><div class="gj-card-top"><div class="gj-icon">👮</div><span class="gj-tag">UTTAR PRADESH</span></div><h3>UP Police Recruitment Board</h3><p>UP Police Constable, Sub-Inspector और बोर्ड द्वारा जारी अन्य भर्ती अपडेट।</p><div class="gj-card-foot"><span class="gj-official">✓ Official Portal</span><a class="gj-apply" href="https://uppbpb.gov.in/" target="_blank" rel="noopener noreferrer">Open UPPRPB ↗</a></div></article>
-  <article class="gj-card" data-category="teaching central" data-search="ctet teacher eligibility test admit card answer key result"><div class="gj-card-top"><div class="gj-icon">👩‍🏫</div><span class="gj-tag">TEACHING</span></div><h3>CTET</h3><p>Central Teacher Eligibility Test के नोटिफिकेशन, आवेदन, एडमिट कार्ड, आंसर की और रिजल्ट।</p><div class="gj-card-foot"><span class="gj-official">✓ Official Portal</span><a class="gj-apply" href="https://ctet.nic.in/" target="_blank" rel="noopener noreferrer">Open CTET ↗</a></div></article>
-  <article class="gj-card" data-category="defence" data-search="indian army agniveer recruitment join army"><div class="gj-card-top"><div class="gj-icon">🎖️</div><span class="gj-tag">DEFENCE</span></div><h3>Indian Army</h3><p>Agniveer और अन्य Army recruitment notifications तथा आवेदन प्रक्रिया।</p><div class="gj-card-foot"><span class="gj-official">✓ Official Portal</span><a class="gj-apply" href="https://joinindianarmy.nic.in/" target="_blank" rel="noopener noreferrer">Open Army ↗</a></div></article>
-  <article class="gj-card" data-category="central" data-search="national career service government job employment portal"><div class="gj-card-top"><div class="gj-icon">💼</div><span class="gj-tag">GOVERNMENT SERVICE</span></div><h3>National Career Service</h3><p>सरकारी रोजगार सेवा पोर्टल पर नौकरी खोजें और करियर संबंधी सेवाएँ देखें।</p><div class="gj-card-foot"><span class="gj-official">✓ Government Portal</span><a class="gj-apply" href="https://www.ncs.gov.in/" target="_blank" rel="noopener noreferrer">Open NCS ↗</a></div></article>
- </div>
- <div class="gj-empty" id="gjEmpty">कोई पोर्टल नहीं मिला। दूसरा नाम या कैटेगरी चुनकर देखें।</div>
- <div class="gj-section-head"><div><h2>📂 यहाँ क्या-क्या मिलेगा?</h2><p>हर भर्ती की स्थिति संबंधित आधिकारिक वेबसाइट पर जाँचें।</p></div></div>
- <div class="gj-checklist"><div class="gj-check"><b>📢 Latest Jobs</b>नई भर्ती और नोटिफिकेशन</div><div class="gj-check"><b>🖊️ Online Forms</b>रजिस्ट्रेशन और आवेदन</div><div class="gj-check"><b>🎫 Admit Cards</b>एडमिट कार्ड / हॉल टिकट</div><div class="gj-check"><b>🗝️ Answer Keys</b>प्रोविजनल / फाइनल आंसर की</div><div class="gj-check"><b>🏆 Results</b>रिजल्ट और मेरिट लिस्ट</div><div class="gj-check"><b>📚 Syllabus</b>सिलेबस और परीक्षा पैटर्न</div><div class="gj-check"><b>📅 Exam Calendar</b>परीक्षा तिथियाँ और शेड्यूल</div><div class="gj-check"><b>📄 Official Notice</b>मूल विज्ञापन / PDF</div></div>
- <div class="gj-info"><strong>⚠️ जरूरी सूचना:</strong> LearnSetu सरकारी भर्ती की जानकारी तक पहुँचने का प्लेटफॉर्म है, यह कोई सरकारी वेबसाइट नहीं है। आवेदन, OTP, CAPTCHA, दस्तावेज अपलोड, फीस और Final Submit संबंधित आधिकारिक पोर्टल पर ही करें। किसी भी भर्ती की अंतिम तिथि, योग्यता, फीस और नियम मूल नोटिफिकेशन से जाँचें। इस पेज पर अभी आधिकारिक भर्ती पोर्टल के लिंक दिए गए हैं; यह अपने-आप अपडेट होने वाली लाइव वैकेंसी फीड नहीं है।</div>
-</section>
-<script id="learnsetu-government-jobs-script">
-(function(){
- const root=document.getElementById('governmentJobs');if(!root)return;
- const search=root.querySelector('#gjSearch'),grid=root.querySelector('#gjGrid'),empty=root.querySelector('#gjEmpty'),filters=root.querySelector('#gjFilters');let category='all';
- function apply(){const q=(search?.value||'').trim().toLowerCase();let count=0;grid.querySelectorAll('.gj-card').forEach(card=>{const cats=(card.dataset.category||'').split(' ');const matchCat=category==='all'||cats.includes(category);const matchText=(card.dataset.search+' '+card.innerText).toLowerCase().includes(q);const show=matchCat&&matchText;card.hidden=!show;if(show)count++;});empty.style.display=count?'none':'block';}
- filters?.addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;category=b.dataset.filter;filters.querySelectorAll('.gj-filter').forEach(x=>x.classList.toggle('active',x===b));apply();});search?.addEventListener('input',apply);
 })();
 </script>
 
