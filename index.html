@@ -381,6 +381,8 @@ body.ls-page-mode .ls-side-link.active{background:linear-gradient(135deg,#4389f0
 
 </style>
 
+
+<style id="learnsetu-mock-upgrade">.ls-question-palette{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}.ls-question-palette button{width:36px;height:36px;padding:0;border:0;border-radius:9px;background:#edf1f7;color:#334155;font-weight:800;cursor:pointer}.ls-question-palette button.answered{background:#d8f5e3;color:#126334}.ls-question-palette button.current{outline:3px solid #1765c1}.ls-question-palette button.marked{background:#fff0c2;color:#7a5300}.test-count-select{width:100%;padding:9px;border:1px solid #d7e0ec;border-radius:9px;margin:8px 0;background:#fff;color:#183153}.mock-progress-note{font-size:12px;color:#64748b;margin-top:8px}</style>
 </head>
 <body>
 <header class="site-header">
@@ -522,10 +524,10 @@ body.ls-page-mode .ls-side-link.active{background:linear-gradient(135deg,#4389f0
    <div class="ai-test-controls">
     <label>Exam / Category<select id="aiTestCategory"><option>SSC</option><option>Railway</option><option>B.Tech</option><option>College</option><option>Polytechnic</option><option>Subject</option></select></label>
     <label>Subject<select id="aiTestSubject"><option value="Maths">Mathematics</option><option value="Reasoning">Reasoning</option><option value="English">English</option><option value="GS">General Studies</option><option value="Computer">Computer Science</option><option value="Mixed">Mixed Practice</option></select></label>
-    <label>Questions<select id="aiTestCount"><option value="5">5 Questions</option><option value="10" selected>10 Questions</option><option value="15">15 Questions</option></select></label>
+    <label>Questions<select id="aiTestCount"><option value="25" selected>25 Questions</option><option value="50">50 Questions</option><option value="100">100 Questions</option></select></label>
     <label>Difficulty<select id="aiTestDifficulty"><option value="Mixed">Mixed</option><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option></select></label>
    </div>
-   <div class="ai-test-actions"><button class="primary" type="button" id="generateAiTest">⚡ Generate My Test</button><button class="light" type="button" id="viewMyAnalysis">📊 My Performance</button></div><div class="ai-test-status" id="aiTestStatus" aria-live="polite">Choose your preferences and generate a test. Questions are drawn from LearnSetu's available practice bank.</div>
+   <div class="ai-test-actions"><button class="primary" type="button" id="generateAiTest">⚡ Generate My Test</button><button class="light" type="button" id="resumeSavedTest" hidden>▶ Resume Saved Test</button><button class="light" type="button" id="viewMyAnalysis">📊 My Performance</button></div><div class="ai-test-status" id="aiTestStatus" aria-live="polite">Choose your preferences and generate a test. Questions are drawn from LearnSetu's available practice bank.</div>
   </div>
   <div class="mock-folder-grid" id="mockFolderGrid">
    <button class="mock-folder active" data-filter="all">🌐<b>All Mock Tests</b><small>Every category</small></button>
@@ -633,8 +635,8 @@ body.ls-page-mode .ls-side-link.active{background:linear-gradient(135deg,#4389f0
 <div class="modal" id="testModal"><div class="modal-box">
   <button class="close" id="closeTest">← Back to Tests</button><h2 id="quizTitle">Practice Test</h2>
   <div class="quiz-top"><strong id="questionCounter">Question 1</strong><strong>Time: <span id="timer">10:00</span></strong></div>
-  <div id="quizArea"><div class="question" id="questionText"></div><div id="options"></div>
-    <div class="quiz-actions"><button class="light" id="prevQuestion">Previous</button><button class="primary" id="nextQuestion">Next</button><button class="primary hidden" id="submitTest">Submit Test</button></div>
+  <div id="quizArea"><div class="question" id="questionText"></div><div id="options"></div><div id="questionPalette" class="ls-question-palette" aria-label="Question navigation"></div>
+    <div class="quiz-actions"><button class="light" id="prevQuestion">Previous</button><button class="light" id="markQuestion">☆ Mark for Review</button><button class="primary" id="nextQuestion">Next</button><button class="primary" id="submitTest">Submit Test</button></div>
   </div><div id="quizResult" class="result hidden"></div>
 </div></div>
 
@@ -647,7 +649,11 @@ body.ls-page-mode .ls-side-link.active{background:linear-gradient(135deg,#4389f0
 <script type="module">
 import { supabase } from './superbase.js';
 const $ = id => document.getElementById(id);
-let mode='signup',pendingPhone='',activeTest=null,currentQuestion=0,answers={},timerHandle=null,secondsLeft=600;
+let mode='signup',pendingPhone='',activeTest=null,currentQuestion=0,answers={},timerHandle=null,secondsLeft=600,markedQuestions=[];
+const MOCK_PROGRESS_KEY='learnsetu-mock-progress-v2';
+function saveMockProgress(){if(!activeTest)return;try{localStorage.setItem(MOCK_PROGRESS_KEY,JSON.stringify({test:activeTest,currentQuestion,answers,secondsLeft,markedQuestions,updatedAt:Date.now()}));$('resumeSavedTest')?.removeAttribute('hidden')}catch(e){console.warn('Could not save mock progress',e)}}
+function clearMockProgress(){localStorage.removeItem(MOCK_PROGRESS_KEY);$('resumeSavedTest')?.setAttribute('hidden','')}
+function resumeMockProgress(){try{const saved=JSON.parse(localStorage.getItem(MOCK_PROGRESS_KEY)||'null');if(!saved?.test?.questions?.length)return alert('कोई saved mock test नहीं मिला।');startTest(saved.test,true,saved)}catch(e){alert('Saved test को resume नहीं कर पाए। कृपया नया test शुरू करें।')}}
 const banks={
  SSC:[
   ['25% of 240 is:',['40','50','60','80'],2,'25% of 240 = 60.'],
@@ -805,8 +811,9 @@ function renderTests(){
   if(term&&!name.toLowerCase().includes(term)&&!cat.toLowerCase().includes(term))return;
   const bank=cat==='Subject'?(name.includes('Maths')?banks.Maths:name.includes('English')?banks.English:name.includes('Studies')||name.includes('Science')?banks.GS:name.includes('Reasoning')?banks.Reasoning:name.includes('Computer')?banks.Computer:[...banks.Maths,...banks.English,...banks.GS]):banks[cat];
   const card=document.createElement('article');card.className='test-card';
-  card.innerHTML=`<div class="tag">${cat} • PRACTICE</div><h3>${name}</h3><p>${Math.min(10,bank.length)} sample questions • 10 minutes</p><button class="primary">Start Test</button>`;
-  card.querySelector('button').addEventListener('click',()=>startTest({name,questions:bank.slice(0,10)}));
+  const available=[25,50,100].filter(n=>bank.length>=n);const choices=available.length?available:[Math.min(bank.length,10)];
+  card.innerHTML=`<div class="tag">${cat} • PRACTICE</div><h3>${name}</h3><p>${bank.length} questions currently available in this practice bank</p><select class="test-count-select" aria-label="Choose number of questions">${choices.map(n=>`<option value="${n}">${n} Questions</option>`).join('')}</select><button class="primary">Start Test</button>`;
+  card.querySelector('button').addEventListener('click',()=>{const n=Number(card.querySelector('select').value);startTest({name,questions:shuffleQuestions(bank).slice(0,n)});});
   $('testGrid').appendChild(card);
  });
 }
@@ -816,6 +823,7 @@ document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',(
 }));
 $('testSearch').addEventListener('input',renderTests);
 renderTests();
+if(localStorage.getItem(MOCK_PROGRESS_KEY))$('resumeSavedTest')?.removeAttribute('hidden');
 
 // Smart Test Studio: builds a custom test from the site's available question banks.
 const subjectBankMap={Maths:banks.Maths,Reasoning:banks.Reasoning,English:banks.English,GS:banks.GS,Computer:banks.Computer};
@@ -1129,54 +1137,36 @@ $('closeCourse').addEventListener('click',closeCourseDrawer);
 $('prevLesson').addEventListener('click',()=>renderLesson(activeLesson-1));
 $('nextLesson').addEventListener('click',()=>renderLesson(activeLesson+1));
 
-function startTest(test){
- activeTest=test;currentQuestion=0;answers={};secondsLeft=600;
+function startTest(test,resume=false,saved=null){
+ activeTest=test;
+ if(resume&&saved){currentQuestion=Math.min(saved.currentQuestion||0,test.questions.length-1);answers=saved.answers||{};secondsLeft=saved.secondsLeft||600;markedQuestions=saved.markedQuestions||[];}
+ else{currentQuestion=0;answers={};secondsLeft=600;markedQuestions=[];}
  $('quizTitle').textContent=test.name;$('quizArea').classList.remove('hidden');$('quizResult').classList.add('hidden');
- $('testModal').style.display='flex';document.body.style.overflow='hidden';renderQuestion();updateTimer();
- clearInterval(timerHandle);timerHandle=setInterval(()=>{
-  secondsLeft--;updateTimer();if(secondsLeft<=0)finishTest();
- },1000);
+ $('testModal').style.display='flex';document.body.style.overflow='hidden';renderQuestion();updateTimer();saveMockProgress();
+ clearInterval(timerHandle);timerHandle=setInterval(()=>{secondsLeft--;updateTimer();saveMockProgress();if(secondsLeft<=0)finishTest();},1000);
 }
-function updateTimer(){
- const m=String(Math.floor(secondsLeft/60)).padStart(2,'0'),s=String(secondsLeft%60).padStart(2,'0');
- $('timer').textContent=m+':'+s;
-}
+function updateTimer(){const m=String(Math.floor(secondsLeft/60)).padStart(2,'0'),s=String(secondsLeft%60).padStart(2,'0');$('timer').textContent=m+':'+s;}
 function renderQuestion(){
- const q=activeTest.questions[currentQuestion];
- $('questionCounter').textContent=`Question ${currentQuestion+1} of ${activeTest.questions.length}`;
- $('questionText').textContent=q[0];$('options').innerHTML='';
- q[1].forEach((option,index)=>{
-  const label=document.createElement('label');label.className='option';
-  const radio=document.createElement('input');radio.type='radio';radio.name='answer';radio.value=index;radio.checked=answers[currentQuestion]===index;
-  radio.addEventListener('change',()=>answers[currentQuestion]=index);
-  label.append(radio,document.createTextNode(option));$('options').appendChild(label);
- });
- $('prevQuestion').disabled=currentQuestion===0;
- $('nextQuestion').classList.toggle('hidden',currentQuestion===activeTest.questions.length-1);
- $('submitTest').classList.toggle('hidden',currentQuestion!==activeTest.questions.length-1);
+ const q=activeTest.questions[currentQuestion];$('questionCounter').textContent=`Question ${currentQuestion+1} of ${activeTest.questions.length}`;$('questionText').textContent=q[0];$('options').innerHTML='';
+ q[1].forEach((option,index)=>{const label=document.createElement('label');label.className='option';const radio=document.createElement('input');radio.type='radio';radio.name='answer';radio.value=index;radio.checked=answers[currentQuestion]===index;radio.addEventListener('change',()=>{answers[currentQuestion]=index;saveMockProgress();renderPalette();});label.append(radio,document.createTextNode(option));$('options').appendChild(label);});
+ $('prevQuestion').disabled=currentQuestion===0;$('nextQuestion').classList.toggle('hidden',currentQuestion===activeTest.questions.length-1);$('submitTest').classList.remove('hidden');$('markQuestion').textContent=markedQuestions.includes(currentQuestion)?'★ Remove Review Mark':'☆ Mark for Review';renderPalette();
 }
-$('prevQuestion').addEventListener('click',()=>{if(currentQuestion>0){currentQuestion--;renderQuestion()}});
-$('nextQuestion').addEventListener('click',()=>{if(currentQuestion<activeTest.questions.length-1){currentQuestion++;renderQuestion()}});
-$('submitTest').addEventListener('click',()=>finishTest());
+function renderPalette(){const palette=$('questionPalette');if(!palette)return;palette.innerHTML='';activeTest.questions.forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.className=(answers[i]!==undefined?'answered ':'')+(i===currentQuestion?'current ':'')+(markedQuestions.includes(i)?'marked':'');b.title='Question '+(i+1);b.addEventListener('click',()=>{currentQuestion=i;renderQuestion();saveMockProgress()});palette.appendChild(b)});}
+$('prevQuestion').addEventListener('click',()=>{if(currentQuestion>0){currentQuestion--;renderQuestion();saveMockProgress()}});
+$('nextQuestion').addEventListener('click',()=>{if(currentQuestion<activeTest.questions.length-1){currentQuestion++;renderQuestion();saveMockProgress()}});
+$('markQuestion').addEventListener('click',()=>{markedQuestions=markedQuestions.includes(currentQuestion)?markedQuestions.filter(x=>x!==currentQuestion):[...markedQuestions,currentQuestion];renderQuestion();saveMockProgress()});
+$('submitTest').addEventListener('click',()=>{if(confirm('क्या आप टेस्ट सबमिट करना चाहते हैं?'))finishTest()});
+$('resumeSavedTest')?.addEventListener('click',resumeMockProgress);
 function finishTest(){
- if(!activeTest)return;clearInterval(timerHandle);
- let score=0;activeTest.questions.forEach((q,i)=>{if(answers[i]===q[2])score++});
- const total=activeTest.questions.length,percent=Math.round(score/total*100),wrong=total-score;
- const report={name:activeTest.name,score,total,percent,date:new Date().toLocaleString(),subject:activeTest.subject||'General',difficulty:activeTest.difficulty||'Mixed'};
- let history=[];try{history=JSON.parse(localStorage.getItem('learnsetu-test-history')||'[]');if(!Array.isArray(history))history=[]}catch(e){history=[]}history.unshift(report);localStorage.setItem('learnsetu-test-history',JSON.stringify(history.slice(0,50)));
+ if(!activeTest)return;clearInterval(timerHandle);let score=0,wrong=0,skipped=0;activeTest.questions.forEach((q,i)=>{if(answers[i]===undefined)skipped++;else if(answers[i]===q[2])score++;else wrong++;});
+ const total=activeTest.questions.length,attempted=score+wrong,percent=Math.round(score/total*100),accuracy=attempted?Math.round(score/attempted*100):0;
+ const report={name:activeTest.name,score,total,percent,accuracy,correct:score,wrong,skipped,date:new Date().toLocaleString(),subject:activeTest.subject||'General',difficulty:activeTest.difficulty||'Mixed'};
+ let history=[];try{history=JSON.parse(localStorage.getItem('learnsetu-test-history')||'[]');if(!Array.isArray(history))history=[]}catch(e){history=[]}history.unshift(report);localStorage.setItem('learnsetu-test-history',JSON.stringify(history.slice(0,50)));clearMockProgress();
  const analysis=percent>=80?'Excellent performance! Ab difficult-level questions aur timed practice karo.':percent>=60?'Good progress. Galat questions ke explanations revise karke dobara test do.':'Keep practising. Pehle concepts aur notes revise karo, phir test retake karo.';
  $('quizArea').classList.add('hidden');$('quizResult').classList.remove('hidden');
- $('quizResult').innerHTML=`<h3>Test Completed!</h3><p style="font-size:25px;font-weight:bold;margin:8px 0">${score} / ${total} (${percent}%)</p><p>Correct: ${score} | Incorrect or skipped: ${wrong}</p><div class="profile-info-card" style="margin:14px 0"><strong>📊 Performance Analysis</strong><p>${analysis}</p><p>Accuracy: ${percent}% · Subject: ${escapeHtml(report.subject)} · Difficulty: ${escapeHtml(report.difficulty)}</p><p>Review each answer below to identify topics that need revision.</p></div><hr style="margin:14px 0;border:0;border-top:1px solid #ddd"><h3>Answer Review</h3><div id="reviewList"></div><div class="quiz-actions"><button class="primary" id="retryTest">↻ Retake Test</button><button class="light" id="downloadTestPdf">⬇ Download Result PDF</button><button class="light" id="closeResultPanel">← Back to Tests</button></div>`;
- const review=$('reviewList');
- activeTest.questions.forEach((q,i)=>{
-  const item=document.createElement('div');item.style.margin='12px 0';item.style.padding='10px';item.style.borderBottom='1px solid #e5e7eb';
-  const chosen=answers[i]===undefined?'Not answered':q[1][answers[i]];
-  item.innerHTML=`<strong>${i+1}. ${escapeHtml(q[0])}</strong><p>Your answer: ${escapeHtml(String(chosen))}</p><p>Correct answer: ${escapeHtml(q[1][q[2]])}</p><p style="color:#586174">${escapeHtml(q[3])}</p>`;
-  review.appendChild(item);
- });
- $('retryTest').addEventListener('click',()=>startTest(activeTest));
- $('closeResultPanel').addEventListener('click',()=>{$('testModal').style.display='none';document.body.style.overflow=''});
- $('downloadTestPdf').addEventListener('click',()=>downloadTestReport(report,activeTest.questions,answers));
+ $('quizResult').innerHTML=`<h3>Test Completed!</h3><p style="font-size:25px;font-weight:bold;margin:8px 0">${score} / ${total} (${percent}%)</p><p>Correct: ${score} | Incorrect: ${wrong} | Unattempted: ${skipped}</p><div class="profile-info-card" style="margin:14px 0"><strong>📊 Performance Analysis</strong><p>${analysis}</p><p>Accuracy: ${accuracy}% · Subject: ${escapeHtml(report.subject)} · Difficulty: ${escapeHtml(report.difficulty)}</p><p>Review each answer below to identify topics that need revision.</p></div><hr style="margin:14px 0;border:0;border-top:1px solid #ddd"><h3>Answer Review</h3><div id="reviewList"></div><div class="quiz-actions"><button class="primary" id="retryTest">↻ Retake Test</button><button class="light" id="downloadTestPdf">⬇ Download Result PDF</button><button class="light" id="closeResultPanel">← Back to Tests</button></div>`;
+ const review=$('reviewList');activeTest.questions.forEach((q,i)=>{const item=document.createElement('div');item.style.margin='12px 0';item.style.padding='10px';item.style.borderBottom='1px solid #e5e7eb';const chosen=answers[i]===undefined?'Not answered':q[1][answers[i]];item.innerHTML=`<strong>${i+1}. ${escapeHtml(q[0])}</strong><p>Your answer: ${escapeHtml(String(chosen))}</p><p>Correct answer: ${escapeHtml(q[1][q[2]])}</p><p style="color:#586174">${escapeHtml(q[3])}</p>`;review.appendChild(item);});
+ $('retryTest').addEventListener('click',()=>startTest(activeTest));$('closeResultPanel').addEventListener('click',()=>{$('testModal').style.display='none';document.body.style.overflow=''});$('downloadTestPdf').addEventListener('click',()=>downloadTestReport(report,activeTest.questions,answers));
 }
 function downloadTestReport(report,questions,userAnswers){
  const rows=questions.map((q,i)=>`<tr><td>${i+1}. ${escapeHtml(q[0])}</td><td>${escapeHtml(userAnswers[i]===undefined?'Not answered':q[1][userAnswers[i]])}</td><td>${escapeHtml(q[1][q[2]])}</td><td>${escapeHtml(q[3])}</td></tr>`).join('');
