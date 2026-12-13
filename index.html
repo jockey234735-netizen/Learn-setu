@@ -370,7 +370,7 @@ body{padding-left:var(--ls-sidebar-width)!important}
  <a class="ls-side-link" href="#ai-doubt" data-page="ai-doubt"><span>✧</span> AI Doubt Solver</a>
  <div class="ls-side-bottom">
   <a class="ls-side-link" href="#quicklinks" data-page="quicklinks"><span>☷</span> Quick Tools</a>
-  <button type="button" class="ls-side-link" id="lsAnalyticsNav" hidden><span>▥</span> Visitor Analytics</button>
+  <a class="ls-side-link" id="lsAnalyticsNav" href="#visitorAnalytics" data-page="visitorAnalytics"><span>▥</span> Visitor Analytics</a>
   <button type="button" class="ls-side-link" id="lsSideSettings"><span>⚙</span> Settings</button>
  </div>
 </aside>
@@ -1154,6 +1154,7 @@ body.ls-page-mode.ls-page-tests #tests{display:block!important}
 body.ls-page-mode.ls-page-quicklinks #quicklinks{display:block!important}
 body.ls-page-mode.ls-page-learnsetu-video #learnsetu-video{display:block!important}
 body.ls-page-mode.ls-page-ai-doubt #ai-doubt{display:block!important}
+body.ls-page-mode.ls-page-visitorAnalytics #visitorAnalytics{display:block!important}
 body.ls-page-mode .ls-side-link.active{background:linear-gradient(135deg,#4389f0,#2862bd)!important;box-shadow:inset 3px 0 #fff,0 4px 12px #07152b55}
 .ls-page-back{display:inline-flex;align-items:center;gap:8px;margin:16px 20px 4px;padding:10px 14px;border:0;border-radius:11px;background:#eaf1ff;color:#2459aa;font-weight:800;cursor:pointer}
 @media(max-width:720px){body{padding-left:0!important}body.ls-page-mode .ls-page-back{margin-left:12px}}
@@ -1419,7 +1420,7 @@ updateAccount();
 <script>
 (function(){
  const body=document.body;
- const pages=['home','examFolders','current-affairs','notes','courses','tests','quicklinks','learnsetu-video','ai-doubt'];
+ const pages=['home','examFolders','current-affairs','notes','courses','tests','quicklinks','learnsetu-video','ai-doubt','visitorAnalytics'];
  const links=[...document.querySelectorAll('#lsSidebar [data-page]')];
  const back=document.getElementById('lsPageBack');
  function openPage(page,action){
@@ -1457,5 +1458,23 @@ updateAccount();
  openPage('home','');
 })();
 </script>
+
+<section id="visitorAnalytics" class="ls-analytics-section" aria-labelledby="visitorAnalyticsTitle" style="display:none;padding:28px;max-width:1200px;margin:0 auto;">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px;">
+  <div><p style="color:#64748b;font-weight:800;letter-spacing:1.5px;font-size:11px;margin:0 0 7px;">LEARNSETU ADMIN</p><h2 id="visitorAnalyticsTitle" style="margin:0;color:#142c4d;font-size:clamp(25px,4vw,34px);">Visitor Analytics</h2><p style="color:#64748b;margin:8px 0 0;">अपने वेबसाइट के visitors, locations और traffic का overview देखें।</p></div>
+  <span style="background:#fff4d6;color:#8a5b00;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:800;">Tracking connection required</span>
+ </div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0;">
+  <div style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;"><small style="color:#64748b;font-weight:700;">Total Visitors</small><h3 style="font-size:28px;margin:9px 0;color:#142c4d;">—</h3><p style="margin:0;color:#64748b;font-size:12px;">डेटा कनेक्ट होने के बाद दिखेगा</p></div>
+  <div style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;"><small style="color:#64748b;font-weight:700;">Today Visitors</small><h3 style="font-size:28px;margin:9px 0;color:#142c4d;">—</h3><p style="margin:0;color:#64748b;font-size:12px;">डेटा कनेक्ट होने के बाद दिखेगा</p></div>
+  <div style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;"><small style="color:#64748b;font-weight:700;">Top State</small><h3 style="font-size:22px;margin:9px 0;color:#142c4d;">—</h3><p style="margin:0;color:#64748b;font-size:12px;">Location data उपलब्ध नहीं</p></div>
+  <div style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;"><small style="color:#64748b;font-weight:700;">Live Tracking</small><h3 style="font-size:22px;margin:9px 0;color:#a16207;">Not connected</h3><p style="margin:0;color:#64748b;font-size:12px;">Supabase setup बाकी है</p></div>
+ </div>
+ <div style="background:#fff;border:1px solid #dbe4f0;border-radius:18px;padding:22px;margin-top:18px;">
+  <h3 style="margin:0 0 10px;color:#142c4d;">Analytics चालू करने के लिए</h3>
+  <ol style="color:#475569;line-height:1.8;padding-left:22px;margin:0;"><li>Supabase में visitor tracking table और Row Level Security policy सेट करें।</li><li><code>track-visitor</code> Edge Function deploy करें और जरूरी secrets configure करें।</li><li>Website में tracking function को consent के बाद call करें।</li><li>इसके बाद यहाँ वास्तविक visitor counts और state/city summary जोड़ी जा सकती है।</li></ol>
+  <p style="background:#f1f5f9;border-radius:10px;padding:12px;color:#475569;font-size:13px;margin:16px 0 0;">ध्यान दें: शहर/राज्य की जानकारी IP के आधार पर अनुमानित हो सकती है, यह सटीक GPS location नहीं होती।</p>
+ </div>
+</section>
 </body>
 </html>
