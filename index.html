@@ -353,7 +353,7 @@ body.ls-page-mode section:has(.cta){display:none!important}
 body.ls-page-mode #aiTestStudio{display:none!important}
 body.ls-page-mode.ls-show-ai-generator #aiTestStudio{display:block!important}
 body.ls-page-mode.ls-show-ai-generator #mockFolderGrid,body.ls-page-mode.ls-show-ai-generator .test-toolbar,body.ls-page-mode.ls-show-ai-generator #testFilters,body.ls-page-mode.ls-show-ai-generator .active-folder-note,body.ls-page-mode.ls-show-ai-generator .test-grid{display:none!important}
-body.ls-page-mode #examFolders,body.ls-page-mode #current-affairs,body.ls-page-mode #notes,body.ls-page-mode #courses,body.ls-page-mode #tests,body.ls-page-mode #quicklinks,body.ls-page-mode #learnsetu-video,body.ls-page-mode #features,body.ls-page-mode #ai-doubt,body.ls-page-mode #studyPlanner,body.ls-page-mode #pyqLibrary{display:none!important}
+body.ls-page-mode #examFolders,body.ls-page-mode #current-affairs,body.ls-page-mode #notes,body.ls-page-mode #academicHub,body.ls-page-mode #courses,body.ls-page-mode #tests,body.ls-page-mode #quicklinks,body.ls-page-mode #learnsetu-video,body.ls-page-mode #features,body.ls-page-mode #ai-doubt,body.ls-page-mode #studyPlanner,body.ls-page-mode #pyqLibrary{display:none!important}
 body.ls-page-mode #entertainment{display:none!important}
 body.ls-page-mode.ls-page-govHub #govHub{display:block!important}
 body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador{display:block!important}
@@ -361,6 +361,7 @@ body.ls-page-mode.ls-page-home #home{display:block!important}
 body.ls-page-mode.ls-page-examFolders #examFolders{display:block!important}
 body.ls-page-mode.ls-page-current-affairs #current-affairs{display:block!important}
 body.ls-page-mode.ls-page-notes #notes{display:block!important}
+body.ls-page-mode.ls-page-academicHub #academicHub{display:block!important}
 body.ls-page-mode.ls-page-courses #courses{display:block!important}
 body.ls-page-mode.ls-page-tests #tests{display:block!important}
 body.ls-page-mode.ls-page-quicklinks #quicklinks{display:block!important}
@@ -411,6 +412,7 @@ body.ls-page-mode .ls-side-link.active{background:linear-gradient(135deg,#4389f0
  <div class="ls-side-label">LEARNING</div>
  <a class="ls-side-link" href="#examFolders" data-page="examFolders"><span>▦</span> Exam Folders</a>
  <a class="ls-side-link" href="#notes" data-page="notes"><span>▤</span> Notes Library</a>
+ <a class="ls-side-link" href="#academicHub" data-page="academicHub"><span>🎓</span> Academic Hub</a>
  <a class="ls-side-link" href="#tests" data-page="tests"><span>✓</span> LearnSetu Mock Test Arena</a>
  <a class="ls-side-link" href="#tests" data-page="tests" data-action="generate"><span>✦</span> Generate AI Test</a>
  <a class="ls-side-link" href="#tests" data-page="tests" data-action="alltests"><span>📝</span> Exam-wise Mock Tests</a>
@@ -658,6 +660,7 @@ body.ls-page-mode .ls-side-link.active{background:linear-gradient(135deg,#4389f0
 
 <script type="module">
 import { supabase } from './superbase.js';
+window.learnsetuSupabase = supabase;
 const $ = id => document.getElementById(id);
 let mode='signup',pendingPhone='',activeTest=null,currentQuestion=0,answers={},timerHandle=null,secondsLeft=600,markedQuestions=[];
 const MOCK_PROGRESS_KEY='learnsetu-mock-progress-v2';
@@ -1468,7 +1471,7 @@ body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador>*{visibility:visible!import
 <script id="learnsetu-back-navigation-repair">
 (function(){
  const body=document.body;
- const pageNames=['home','examFolders','current-affairs','notes','courses','tests','quicklinks','learnsetu-video','ai-doubt','studyPlanner','pyqLibrary','entertainment','govHub','pwAmbassador'];
+ const pageNames=['home','examFolders','current-affairs','notes','academicHub','courses','tests','quicklinks','learnsetu-video','ai-doubt','studyPlanner','pyqLibrary','entertainment','govHub','pwAmbassador'];
  const back=document.getElementById('lsPageBack');
  if(!back)return;
  back.addEventListener('click',function(event){
@@ -1518,7 +1521,7 @@ body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador>*{visibility:visible!import
 <script>
 (function(){
  const body=document.body;
- const pages=['home','examFolders','current-affairs','notes','courses','tests','quicklinks','learnsetu-video','ai-doubt','studyPlanner','pyqLibrary','entertainment','govHub','pwAmbassador'];
+ const pages=['home','examFolders','current-affairs','notes','academicHub','courses','tests','quicklinks','learnsetu-video','ai-doubt','studyPlanner','pyqLibrary','entertainment','govHub','pwAmbassador'];
  const links=[...document.querySelectorAll('#lsSidebar [data-page]')];
  const back=document.getElementById('lsPageBack');
  function openPage(page,action){
@@ -1553,7 +1556,7 @@ body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador>*{visibility:visible!import
  links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openPage(a.dataset.page,a.dataset.action||'');}));
  // Connect the top navigation to the same page router used by the sidebar.
  const topNavMap={
-   '#home':['home',''], '#examFolders':['examFolders',''], '#notes':['notes',''],
+   '#home':['home',''], '#examFolders':['examFolders',''], '#notes':['notes',''], '#academicHub':['academicHub',''],
    '#current-affairs':['current-affairs',''], '#tests':['tests',''],
    '#courses':['courses',''], '#quicklinks':['quicklinks',''],
    '#ai-doubt':['ai-doubt',''], '#learnsetu-video':['learnsetu-video',''], '#govHub':['govHub',''], '#pwAmbassador':['pwAmbassador','']
@@ -1965,7 +1968,7 @@ body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador > *{
 <script id="learnsetu-back-navigation-repair">
 (function(){
   const body=document.body;
-  const pageNames=['home','examFolders','current-affairs','notes','courses','tests','quicklinks','learnsetu-video','ai-doubt','studyPlanner','pyqLibrary','entertainment','govHub','pwAmbassador'];
+  const pageNames=['home','examFolders','current-affairs','notes','academicHub','courses','tests','quicklinks','learnsetu-video','ai-doubt','studyPlanner','pyqLibrary','entertainment','govHub','pwAmbassador'];
   const back=document.getElementById('lsPageBack');
   if(!back) return;
   back.addEventListener('click',function(event){
@@ -1998,6 +2001,70 @@ body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador > *{
 @media(max-width:850px){.site-header{padding:12px 14px!important}.site-header nav a{font-size:12px!important}}
 @media(max-width:560px){.site-header nav{overflow-x:auto!important;max-width:100%!important}.site-header nav a{white-space:nowrap!important}}
 </style>
+
+
+
+<!-- LearnSetu Academic Hub: integrated module; existing website sections remain intact. -->
+<style id="learnsetu-academic-hub-style">
+#academicHub{max-width:1450px;margin:0 auto;padding:24px 20px 60px;color:#172b49}
+.ah-hero{background:linear-gradient(125deg,#142b4b,#315fa9 65%,#5145cd);color:#fff;padding:27px;border-radius:22px;box-shadow:0 14px 36px #142b4b20}
+.ah-hero h2{font-size:clamp(25px,3.5vw,36px);margin:6px 0}.ah-hero p{color:#e6edff;max-width:850px;line-height:1.65}
+.ah-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.ah-pills span{background:#ffffff1c;border:1px solid #ffffff35;border-radius:999px;padding:7px 10px;font-size:12px}
+.ah-layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:17px;margin-top:18px;align-items:start}
+.ah-sidebar,.ah-content{background:#fff;border:1px solid #e2e9f3;border-radius:17px;box-shadow:0 8px 24px #10294b0b}
+.ah-sidebar{padding:16px;position:sticky;top:14px}.ah-sidebar h3{margin:0 0 12px;color:#1d3d68}.ah-field{display:grid;gap:6px;margin:10px 0}.ah-field label{font-size:12px;font-weight:800;color:#52657d}.ah-field select,.ah-field input{width:100%;padding:11px 12px;border:1px solid #d8e2f0;border-radius:10px;background:#fff;color:#172b49;font:inherit}
+.ah-course-shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.ah-course-shortcuts button{padding:9px 5px;background:#edf3ff;color:#24599a;border:1px solid #d8e5f7;font-size:12px}.ah-subject-list{display:grid;gap:7px;max-height:48vh;overflow:auto;margin-top:10px}.ah-subject-list button{text-align:left;background:#f7f9fd;color:#29415f;border:1px solid #e4eaf3;padding:10px;border-radius:9px;font-size:12px;line-height:1.45}.ah-subject-list button.active{background:#e9edff;border-color:#5145cd;color:#39318d}
+.ah-content{padding:20px;min-height:540px}.ah-content-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #e8edf4;padding-bottom:14px}.ah-content-head h3{font-size:23px;color:#193c69}.ah-muted{color:#64748b;font-size:13px;line-height:1.6}.ah-code{display:inline-block;background:#fff6e7;color:#8b5a0a;border:1px solid #f3dfb7;padding:6px 9px;border-radius:8px;font-size:11px;font-weight:800}
+.ah-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.ah-tabs button{background:#eef3fa;color:#34506f;padding:9px 13px}.ah-tabs button.active{background:#285fa8;color:#fff}.ah-panel{display:none;line-height:1.7;color:#3e5068}.ah-panel.active{display:block}.ah-notice{background:#fff8e9;border:1px solid #f3dfb7;color:#79520d;border-radius:11px;padding:13px;font-size:13px;line-height:1.6;margin:12px 0}.ah-action{background:#285fa8;color:#fff;padding:11px 15px}.ah-action.secondary{background:#edf3ff;color:#285fa8;border:1px solid #d8e5f7}.ah-generated{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f9fd;border:1px solid #e4eaf3;border-radius:12px;padding:15px;margin-top:12px;max-height:55vh;overflow:auto}.ah-test-controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:12px 0}.ah-test-controls select{padding:10px;border:1px solid #d8e2f0;border-radius:9px;background:#fff}.ah-test-question{padding:14px;border:1px solid #e4eaf3;border-radius:12px;margin:10px 0}.ah-test-question label{display:block;padding:7px;margin:5px 0;background:#f6f8fc;border-radius:8px;cursor:pointer}.ah-result{background:#eaf8ef;color:#17643b;border-radius:10px;padding:13px;margin-top:12px;font-weight:800}
+@media(max-width:850px){#academicHub{padding:18px 12px 45px}.ah-layout{grid-template-columns:1fr}.ah-sidebar{position:static}.ah-subject-list{max-height:230px}.ah-content{padding:15px;min-height:400px}}
+</style>
+<section id="academicHub" aria-labelledby="academicHubTitle" style="display:none">
+ <div class="ah-hero"><span style="font-size:11px;font-weight:900;letter-spacing:1.5px;color:#dce5ff">LEARNSETU • COLLEGE LEARNING</span><h2 id="academicHubTitle">🎓 Academic Hub</h2><p>AKTU B.Tech की सभी प्रमुख branches, D.Pharm और B.Pharm के लिए semester-wise learning workspace. विषय चुनें और syllabus, notes, PYQ status तथा subject-wise AI practice test खोलें।</p><div class="ah-pills"><span>AKTU B.Tech • All Branches</span><span>D.Pharm • Year 1–2</span><span>B.Pharm • Semester 1–8</span><span>10 / 25 / 50 / 100 Questions</span></div></div>
+ <div class="ah-layout">
+  <aside class="ah-sidebar"><h3>📚 Course Navigator</h3>
+   <div class="ah-course-shortcuts"><button type="button" data-ah-course="AKTU B.Tech">B.Tech</button><button type="button" data-ah-course="D.Pharm">D.Pharm</button><button type="button" data-ah-course="B.Pharm">B.Pharm</button></div>
+   <div class="ah-field"><label for="ahCourse">Course</label><select id="ahCourse"><option>AKTU B.Tech</option><option>D.Pharm</option><option>B.Pharm</option></select></div>
+   <div class="ah-field" id="ahBranchWrap"><label for="ahBranch">Branch</label><select id="ahBranch"></select></div>
+   <div class="ah-field"><label for="ahTerm">Year / Semester</label><select id="ahTerm"></select></div>
+   <div class="ah-field"><label for="ahSubjectSearch">Find Subject</label><input id="ahSubjectSearch" type="search" placeholder="Search subject name..."></div>
+   <div class="ah-subject-list" id="ahSubjectList" aria-label="Subjects"></div>
+  </aside>
+  <main class="ah-content">
+   <div class="ah-content-head"><div><span class="ah-muted" id="ahPath">AKTU B.Tech • CSE • Semester 1</span><h3 id="ahSubjectTitle">Select a subject</h3><p class="ah-muted" id="ahSubjectMeta">Choose a course, branch and semester from the left panel.</p></div><span class="ah-code" id="ahCode">Official subject code: verification pending</span></div>
+   <div class="ah-tabs" role="tablist"><button type="button" class="active" data-ah-tab="syllabus">Syllabus</button><button type="button" data-ah-tab="notes">Unit-wise Notes</button><button type="button" data-ah-tab="pyq">PYQ</button><button type="button" data-ah-tab="mock">Mock Test</button></div>
+   <div class="ah-panel active" id="ahPanel-syllabus"><h4>Subject syllabus</h4><p id="ahSyllabusIntro">Select a subject to view its syllabus workspace.</p><div class="ah-notice">Official syllabus and subject codes will be shown only after matching them with the latest AKTU / PCI curriculum. This workspace does not invent official codes or claim unverified content as official.</div><button class="ah-action" type="button" id="ahGenerateSyllabus">Generate study outline with LearnSetu AI</button><div class="ah-generated" id="ahSyllabusOutput" hidden></div></div>
+   <div class="ah-panel" id="ahPanel-notes"><h4>Unit-wise notes</h4><p class="ah-muted">Selected subject के लिए Hindi/English notes तैयार करें। AI-generated notes को exam से पहले prescribed textbook और official syllabus से verify करें।</p><button class="ah-action" type="button" id="ahGenerateNotes">Generate Unit-wise Notes</button><div class="ah-generated" id="ahNotesOutput" hidden></div></div>
+   <div class="ah-panel" id="ahPanel-pyq"><h4>Previous Year Questions</h4><div class="ah-notice">Verified university question papers अभी इस subject के लिए linked नहीं हैं। इसलिए कोई generated question official PYQ के नाम से नहीं दिखाया जाएगा।</div><p class="ah-muted">जब verified paper upload होगा, तो उसे इसी subject के साथ year-wise जोड़ा जा सकेगा। अभी AI practice questions को अलग Mock Test tab में बनाया जा सकता है।</p></div>
+   <div class="ah-panel" id="ahPanel-mock"><h4>Subject-wise Mock Test</h4><p class="ah-muted">LearnSetu AI से चुने गए subject पर practice questions बनवाएँ। ये AI-generated practice questions होंगे, official PYQs नहीं।</p><div class="ah-test-controls"><label for="ahQuestionCount">Questions</label><select id="ahQuestionCount"><option value="10">10 Questions</option><option value="25">25 Questions</option><option value="50">50 Questions</option><option value="100">100 Questions</option></select><button class="ah-action" id="ahStartTest" type="button">Generate & Start Test</button></div><p class="ah-muted" id="ahTestStatus" role="status">पहले कोई subject चुनें।</p><div id="ahTestArea"></div></div>
+  </main>
+ </div>
+</section>
+<script id="learnsetu-academic-hub-script">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const branches=['Computer Science & Engineering (CSE)','Information Technology (IT)','Electronics & Communication Engineering (ECE)','Electrical Engineering (EE)','Mechanical Engineering (ME)','Civil Engineering (CE)','Artificial Intelligence & Machine Learning (AI/ML)','Data Science','Computer Science & Engineering (AI)','Computer Science & Engineering (Data Science)','Electronics Engineering','Chemical Engineering','Biotechnology','Agricultural Engineering','Other AKTU branch'];
+ const btechSubjects=[['Engineering Mathematics-I','Engineering Physics','Programming for Problem Solving','Basic Electrical Engineering','Environment & Ecology','Soft Skills'],['Engineering Mathematics-II','Engineering Chemistry','Workshop / Manufacturing Practices','Basic Electronics Engineering','Fundamentals of Mechanical Engineering','Communication Skills'],['Discrete Mathematics','Data Structures','Digital Logic Design','Computer Organization','Universal Human Values','Python / Object Oriented Programming'],['Theory of Automata','Operating Systems','Database Management Systems','Design & Analysis of Algorithms','Computer Networks','Constitution of India'],['Software Engineering','Web Technology','Compiler Design','Artificial Intelligence','Department Elective-I','Open Elective-I'],['Machine Learning','Cloud Computing','Information Security','Department Elective-II','Open Elective-II','Mini Project'],['Internet of Things','Big Data Analytics','Department Elective-III','Department Elective-IV','Project / Seminar','Open Elective-III'],['Major Project','Internship / Industrial Training','Department Elective-V','Department Elective-VI','Professional Elective','Comprehensive Viva']];
+ const dpharm=[['Pharmaceutics','Pharmaceutical Chemistry','Pharmacognosy','Human Anatomy & Physiology','Social Pharmacy'],['Pharmaceutics','Pharmaceutical Chemistry','Pharmacology','Community Pharmacy & Management','Pharmacy Law & Ethics','Hospital & Clinical Pharmacy']];
+ const bpharm=[['Human Anatomy & Physiology-I','Pharmaceutical Analysis-I','Pharmaceutics-I','Pharmaceutical Inorganic Chemistry','Communication Skills'],['Human Anatomy & Physiology-II','Pharmaceutical Organic Chemistry-I','Biochemistry','Pathophysiology','Computer Applications in Pharmacy'],['Pharmaceutical Organic Chemistry-II','Physical Pharmaceutics-I','Pharmaceutical Microbiology','Pharmaceutical Engineering'],['Pharmaceutical Organic Chemistry-III','Medicinal Chemistry-I','Physical Pharmaceutics-II','Pharmacology-I','Pharmacognosy & Phytochemistry-I'],['Medicinal Chemistry-II','Industrial Pharmacy-I','Pharmacology-II','Pharmacognosy & Phytochemistry-II','Pharmaceutical Jurisprudence'],['Medicinal Chemistry-III','Pharmacology-III','Herbal Drug Technology','Biopharmaceutics & Pharmacokinetics','Pharmaceutical Biotechnology'],['Instrumental Methods of Analysis','Industrial Pharmacy-II','Pharmacy Practice','Novel Drug Delivery System','Elective'],['Biostatistics & Research Methodology','Social & Preventive Pharmacy','Pharma Marketing Management','Quality Assurance','Project Work']];
+ let selected=null, currentQuestions=[];
+ const safe=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function terms(){const c=$('ahCourse').value;return c==='D.Pharm'?['Year 1','Year 2']:Array.from({length:c==='B.Pharm'?8:8},(_,i)=>'Semester '+(i+1));}
+ function updateBranches(){const c=$('ahCourse').value;const wrap=$('ahBranchWrap');wrap.style.display=c==='AKTU B.Tech'?'grid':'none';$('ahBranch').innerHTML=branches.map(x=>`<option>${safe(x)}</option>`).join('');}
+ function subjectNames(){const c=$('ahCourse').value,t=$('ahTerm').selectedIndex;if(c==='D.Pharm')return dpharm[t]||[];if(c==='B.Pharm')return bpharm[t]||[];return btechSubjects[t]||[];}
+ function updateTerms(){ $('ahTerm').innerHTML=terms().map(x=>`<option>${x}</option>`).join('');renderSubjects(); }
+ function path(){return $('ahCourse').value+( $('ahCourse').value==='AKTU B.Tech'?' • '+$('ahBranch').value:'')+' • '+$('ahTerm').value;}
+ function renderSubjects(){const q=$('ahSubjectSearch').value.trim().toLowerCase();const names=subjectNames().filter(x=>x.toLowerCase().includes(q));$('ahSubjectList').innerHTML=names.map((x,i)=>`<button type="button" data-ah-subject="${safe(x)}" class="${selected?.name===x?'active':''}">${i+1}. ${safe(x)}<br><small>Subject code verification pending</small></button>`).join('')||'<p class="ah-muted">No subject found.</p>';if(!selected&&names.length)selectSubject(names[0]);}
+ function selectSubject(name){selected={name,course:$('ahCourse').value,branch:$('ahBranch').value,term:$('ahTerm').value};$('ahSubjectTitle').textContent=name;$('ahPath').textContent=path();$('ahSubjectMeta').textContent='Course: '+selected.course+(selected.course==='AKTU B.Tech'?' • Branch: '+selected.branch:'')+' • '+selected.term;$('ahCode').textContent='Official subject code: verification pending';$('ahSyllabusIntro').textContent='Syllabus workspace for '+name+'. Latest official curriculum mapping is pending verification.';$('ahTestStatus').textContent='Ready to generate AI practice questions for '+name+'.';$('ahSubjectList').querySelectorAll('[data-ah-subject]').forEach(b=>b.classList.toggle('active',b.dataset.ahSubject===name));$('ahSyllabusOutput').hidden=true;$('ahNotesOutput').hidden=true;$('ahTestArea').innerHTML='';}
+ function activateTab(tab){document.querySelectorAll('[data-ah-tab]').forEach(b=>b.classList.toggle('active',b.dataset.ahTab===tab));document.querySelectorAll('.ah-panel').forEach(p=>p.classList.toggle('active',p.id==='ahPanel-'+tab));}
+ async function askAI(prompt,status,output){const client=window.learnsetuSupabase;if(!client?.functions?.invoke){status.textContent='AI connection unavailable. Check Supabase configuration.';return null;}status.textContent='LearnSetu AI is preparing your content...';try{const {data,error}=await client.functions.invoke('learnsetu-ai',{body:{message:prompt,history:[]}});if(error)throw error;const answer=data?.answer||data?.content||'';if(!answer)throw new Error(data?.error||'No response from AI');output.textContent=answer;output.hidden=false;status.textContent='Content generated. Please verify important academic details with the official curriculum.';return answer;}catch(e){status.textContent='AI service error: '+(e?.message||'Please try again.');return null;}}
+ $('ahCourse').addEventListener('change',()=>{selected=null;updateBranches();updateTerms();});$('ahBranch').addEventListener('change',()=>{selected=null;renderSubjects();});$('ahTerm').addEventListener('change',()=>{selected=null;renderSubjects();});$('ahSubjectSearch').addEventListener('input',()=>{selected=null;renderSubjects();});$('ahSubjectList').addEventListener('click',e=>{const b=e.target.closest('[data-ah-subject]');if(b)selectSubject(b.dataset.ahSubject);});document.querySelectorAll('[data-ah-course]').forEach(b=>b.addEventListener('click',()=>{$('ahCourse').value=b.dataset.ahCourse;selected=null;updateBranches();updateTerms();}));document.querySelectorAll('[data-ah-tab]').forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.ahTab)));
+ $('ahGenerateSyllabus').addEventListener('click',()=>{if(!selected)return;askAI(`Create a study outline for the subject ${selected.name}, ${selected.course}, ${selected.term}${selected.course==='AKTU B.Tech'?', branch '+selected.branch:''}. Do not invent official subject codes or claim exact university syllabus. Clearly label this as an indicative study outline, list likely units/topics, and state that the latest official syllabus must be checked.`, $('ahSubjectMeta'),$('ahSyllabusOutput'));});
+ $('ahGenerateNotes').addEventListener('click',()=>{if(!selected)return;activateTab('notes');askAI(`Prepare detailed unit-wise learning notes for ${selected.name}, ${selected.course}, ${selected.term}${selected.course==='AKTU B.Tech'?', branch '+selected.branch:''}. Use clear headings, definitions, explanations, examples and short revision points. Do not claim this is an official syllabus or official university material. Write in simple English and include Hindi explanations where useful.`, $('ahTestStatus'),$('ahNotesOutput'));});
+ $('ahStartTest').addEventListener('click',async()=>{if(!selected){$('ahTestStatus').textContent='Please select a subject first.';return;}const count=Number($('ahQuestionCount').value);$('ahStartTest').disabled=true;$('ahTestArea').innerHTML='';const status=$('ahTestStatus');status.textContent='Generating '+count+' subject-wise practice questions...';const out={textContent:'',hidden:true};const prompt=`Create exactly ${count} multiple-choice practice questions for the subject ${selected.name}, course ${selected.course}, term ${selected.term}${selected.course==='AKTU B.Tech'?', branch '+selected.branch:''}. Return ONLY JSON: {"questions":[{"question":"...","options":["...","...","...","..."],"answerIndex":0,"explanation":"..."}]}. Use four options, answerIndex 0-3, accurate explanations. These are AI practice questions, NOT official PYQs. If exact curriculum details are uncertain, focus on foundational concepts and avoid false claims.`;try{const answer=await askAI(prompt,status,out);if(!answer)return;let raw=answer.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');const parsed=JSON.parse(raw);currentQuestions=(parsed.questions||parsed).slice(0,count).filter(q=>q.question&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(Number(q.answerIndex)));if(!currentQuestions.length)throw new Error('AI returned no valid questions.');renderTest();}catch(e){status.textContent='Test could not be prepared: '+e.message;}finally{$('ahStartTest').disabled=false;}});
+ function renderTest(){let answers={};$('ahTestArea').innerHTML=currentQuestions.map((q,i)=>`<div class="ah-test-question"><b>Q${i+1}. ${safe(q.question)}</b>${q.options.map((o,j)=>`<label><input type="radio" name="ahq${i}" value="${j}"> ${safe(o)}</label>`).join('')}</div>`).join('')+'<button type="button" class="ah-action" id="ahSubmitTest">Submit Test</button><div id="ahTestResult"></div>'; $('ahTestArea').querySelector('#ahSubmitTest').addEventListener('click',()=>{let score=0;currentQuestions.forEach((q,i)=>{const chosen=$('ahTestArea').querySelector(`input[name="ahq${i}"]:checked`);if(chosen&&Number(chosen.value)===Number(q.answerIndex))score++;});const pct=Math.round(score/currentQuestions.length*100);$('ahTestResult').className='ah-result';$('ahTestResult').textContent=`Your score: ${score}/${currentQuestions.length} (${pct}%). Review the explanations with your notes.`;currentQuestions.forEach((q,i)=>{const box=$('ahTestArea').querySelectorAll('.ah-test-question')[i];const exp=document.createElement('p');exp.className='ah-muted';exp.textContent='Correct answer: '+q.options[Number(q.answerIndex)]+' — '+(q.explanation||'');box.appendChild(exp);});});}
+ updateBranches();updateTerms();
+})();
+</script>
 
 </body>
 </html>
