@@ -204,7 +204,7 @@ footer{background:#15182a;color:white;padding:28px;text-align:center;line-height
 
 /* LearnSetu settings, theme and folder-aware notes */
 :root{--ls-brightness:1}
-body{transition:background .25s,color .25s}
+body{transition:background .25s,color .25s;filter:brightness(var(--ls-brightness,1))}
 body::after{content:"";position:fixed;inset:0;z-index:9998;background:#000;opacity:0;pointer-events:none}
 body.night-mode{background:#111321!important;color:#edf0ff!important;--ink:#edf0ff;--muted:#aab0c8}
 body.night-mode .site-header,body.night-mode .welcome-strip,body.night-mode .notes-section,body.night-mode .test-section,body.night-mode #quicklinks,body.night-mode .course-hub{background:#171a2b!important;color:#edf0ff}
@@ -270,6 +270,8 @@ html{overflow-y:auto;scroll-behavior:smooth}body{min-height:100%;overflow-x:hidd
 .ls-social-rail a{width:43px;height:43px;border-radius:15px;background:#fff;color:#242044;border:1px solid #e7e6f5;display:grid;place-items:center;text-decoration:none;font-size:19px;box-shadow:0 5px 18px #17104418;animation:dockFloat 4s ease-in-out infinite}
 .ls-social-rail a:nth-child(2){animation-delay:.25s}.ls-social-rail a:nth-child(3){animation-delay:.5s}.ls-social-rail a:nth-child(4){animation-delay:.75s}
 .ls-social-rail a:hover{background:#5145cd;color:#fff;transform:scale(1.07)}
+.ls-social-rail a svg{width:22px;height:22px;display:block}
+@media(max-width:720px){.ls-social-rail a svg{width:19px;height:19px}}
 .ls-voice-dock button:focus-visible,.ls-social-rail a:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
 @media(max-width:720px){.ls-social-rail{right:7px;top:42%;gap:7px}.ls-social-rail a{width:36px;height:36px;border-radius:12px;font-size:16px}.ls-voice-dock{right:8px;bottom:76px}.ls-voice-dock button{min-width:43px;min-height:43px;padding:8px}.ls-voice-dock .ls-voice-status{max-width:185px}.ai-launch{bottom:12px!important}}
 @media(prefers-reduced-motion:reduce){.visual-course:before,.visual-course:after,.course-hub-hero:before,.ls-social-rail a,.ls-voice-dock button{animation:none!important}}
@@ -604,7 +606,7 @@ body.ls-page-mode .ls-side-link.active{background:linear-gradient(135deg,#4389f0
   <p class="course-reader-note" id="courseAccessNote">Study notes are provided for learning and revision.</p>
 </div></div>
 
-<div class="settings-backdrop" id="settingsBackdrop"></div><aside class="settings-panel" id="settingsPanel" aria-label="LearnSetu settings" aria-hidden="true"><div class="settings-head"><div><span class="eyebrow">PERSONALISE YOUR SPACE</span><h2>⚙️ Settings</h2></div><button type="button" id="settingsClose" aria-label="Close settings">✕</button></div><div class="setting-row"><label for="nightToggle">Night Mode <input id="nightToggle" type="checkbox"></label><p>Dark theme mein padhai karein.</p></div><div class="setting-row"><label for="brightnessControl">Screen Brightness <strong id="brightnessValue">100%</strong></label><p>Clear viewing ke liye brightness 100% par fixed rakhi gayi hai.</p><input id="brightnessControl" type="range" min="100" max="100" value="100" step="5" disabled></div><div class="setting-row"><label for="searchLanguage">Voice Search Language</label><p>Mic se search karne ki language select karein.</p><select id="searchLanguage" style="width:100%;padding:11px;border:1px solid #ddd;border-radius:10px"><option value="hi-IN">Hindi</option><option value="en-IN">English (India)</option></select></div><div class="setting-row"><button class="light" type="button" id="resetSettings" style="width:100%">Reset Settings</button></div></aside>
+<div class="settings-backdrop" id="settingsBackdrop"></div><aside class="settings-panel" id="settingsPanel" aria-label="LearnSetu settings" aria-hidden="true"><div class="settings-head"><div><span class="eyebrow">PERSONALISE YOUR SPACE</span><h2>⚙️ Settings</h2></div><button type="button" id="settingsClose" aria-label="Close settings">✕</button></div><div class="setting-row"><label for="nightToggle">Night Mode <input id="nightToggle" type="checkbox"></label><p>Dark theme mein padhai karein.</p></div><div class="setting-row"><label for="brightnessControl">Screen Brightness <strong id="brightnessValue">100%</strong></label><p>Apni aankhon ke comfort ke hisaab se display brightness set karein (70%–120%).</p><input id="brightnessControl" type="range" min="70" max="120" value="100" step="5"></div><div class="setting-row"><label for="searchLanguage">Voice Search Language</label><p>Mic se search karne ki language select karein.</p><select id="searchLanguage" style="width:100%;padding:11px;border:1px solid #ddd;border-radius:10px"><option value="hi-IN">Hindi</option><option value="en-IN">English (India)</option></select></div><div class="setting-row"><button class="light" type="button" id="resetSettings" style="width:100%">Reset Settings</button></div></aside>
 <div class="modal" id="authModal"><div class="modal-box">
   <button class="close" id="closeModal">✕</button><h2 id="modalTitle">Create Account</h2><p id="modalDescription">Join LearnSetu and start learning.</p>
   <div class="auth-tabs"><button type="button" id="emailTab" class="active">Email</button><button type="button" id="phoneTab">Mobile OTP</button></div>
@@ -1191,6 +1193,143 @@ function downloadTestReport(report,questions,userAnswers){
 
 
 
+
+<style id="learnsetu-interface-visibility-fix">
+/* Improve header contrast and keep navigation inside the available page width. */
+.site-header{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-height:76px!important;
+  background:#102746!important;
+  color:#fff!important;
+  border-bottom:1px solid #345477!important;
+  box-shadow:0 5px 18px rgba(8,24,48,.22)!important;
+}
+.site-header .logo,.site-header .logo *,
+.site-header nav a,.site-header nav a:visited{
+  color:#f8fbff!important;
+  opacity:1!important;
+  font-weight:800!important;
+  text-shadow:none!important;
+}
+.site-header nav a{
+  display:inline-flex!important;
+  align-items:center!important;
+  min-height:38px!important;
+  padding:8px 10px!important;
+  border-radius:9px!important;
+}
+.site-header nav a:hover,.site-header nav a:focus-visible{
+  color:#fff!important;
+  background:#28558a!important;
+  outline:2px solid #9bc4ff!important;
+  outline-offset:2px!important;
+}
+.header-actions button{
+  min-height:42px!important;
+  opacity:1!important;
+  visibility:visible!important;
+  color:#fff!important;
+  background:#2869c4!important;
+  border:1px solid #8bb8f4!important;
+  box-shadow:0 3px 10px #07152b35!important;
+}
+.header-actions #settingsLaunch,.header-actions .notification-btn{
+  background:#f2f6ff!important;color:#173d70!important;border-color:#c7d9f2!important;
+}
+#lsPageBack{
+  position:relative!important;
+  z-index:30!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:44px!important;
+  margin:16px 20px 12px!important;
+  padding:11px 17px!important;
+  border:1px solid #a9c8f4!important;
+  border-radius:12px!important;
+  background:#174f91!important;
+  color:#fff!important;
+  font-size:14px!important;
+  font-weight:900!important;
+  box-shadow:0 5px 14px #10294b24!important;
+  cursor:pointer!important;
+}
+#lsPageBack[hidden]{display:none!important}
+#lsPageBack:hover{background:#0d3c72!important;transform:translateY(-1px)}
+/* Explicitly reveal routed content; the ambassador page must not collapse to the footer. */
+body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador,
+body.ls-page-mode #pwAmbassador:target{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;min-height:65vh!important;
+}
+body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador > *{
+  visibility:visible!important;opacity:1!important;
+}
+#pwAmbassador .ls-pw-hero{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  min-height:360px!important;padding:clamp(22px,4vw,42px)!important;
+  border-radius:24px!important;
+  background:linear-gradient(125deg,#102746,#234d83 62%,#087e91)!important;
+  color:#fff!important;
+}
+#pwAmbassador .ls-pw-hero h2{color:#fff!important;font-size:clamp(28px,4vw,42px)!important}
+#pwAmbassador .ls-pw-hero p{color:#eef5ff!important;line-height:1.75!important}
+#pwAmbassador .ls-pw-actions{display:flex!important;gap:12px!important;flex-wrap:wrap!important;margin-top:22px!important}
+#pwAmbassador .ls-pw-btn{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:46px!important;padding:12px 17px!important;border-radius:11px!important;
+  background:#ffcf58!important;color:#172b49!important;font-weight:900!important;
+  text-decoration:none!important;border:2px solid #ffdf8b!important;
+}
+#pwAmbassador .ls-pw-btn.secondary{background:#fff!important;color:#174f91!important;border-color:#fff!important}
+#pwAmbassador .ls-pw-certificate{display:block!important;visibility:visible!important}
+#pwAmbassador .ls-pw-certificate img{max-width:100%!important;height:auto!important;object-fit:contain!important}
+#pwAmbassador .ls-pw-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important;gap:15px!important}
+#pwAmbassador .ls-pw-card{background:#fff!important;color:#18314f!important;border:1px solid #dce6f2!important;border-radius:16px!important;padding:18px!important;box-shadow:0 8px 22px #10294b12!important}
+#pwAmbassador .ls-pw-card h3{color:#173d70!important}
+#pwAmbassador .ls-pw-card p{color:#52657d!important;line-height:1.6!important}
+#pwAmbassador .ls-pw-disclosure{color:#53657b!important;background:#f3f7fc!important;padding:15px!important;border-radius:12px!important;line-height:1.65!important}
+@media(max-width:850px){
+ .site-header{padding:12px 14px!important}
+ .site-header nav a{font-size:12px!important}
+ .header-actions{gap:6px!important}
+ #lsPageBack{margin:12px!important}
+}
+@media(max-width:560px){
+ .site-header nav{overflow-x:auto!important;max-width:100%!important}
+ .site-header nav a{white-space:nowrap!important}
+ .header-actions button{font-size:12px!important;padding:9px 10px!important}
+ #pwAmbassador .ls-pw-actions{flex-direction:column!important}
+ #pwAmbassador .ls-pw-btn{width:100%!important;box-sizing:border-box!important}
+}
+</style>
+
+
+<script id="learnsetu-back-navigation-repair">
+(function(){
+  const body=document.body;
+  const pageNames=['home','examFolders','current-affairs','notes','courses','tests','quicklinks','learnsetu-video','ai-doubt','studyPlanner','pyqLibrary','entertainment','govHub','pwAmbassador'];
+  const back=document.getElementById('lsPageBack');
+  if(!back) return;
+  back.addEventListener('click',function(event){
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    body.classList.add('ls-page-mode','ls-page-home');
+    pageNames.forEach(name=>{if(name!=='home') body.classList.remove('ls-page-'+name);});
+    back.hidden=true;
+    document.querySelectorAll('#lsSidebar [data-page]').forEach(link=>{
+      link.classList.toggle('active',link.dataset.page==='home');
+    });
+    const home=document.getElementById('home');
+    if(home){home.style.display='block';home.scrollIntoView({behavior:'smooth',block:'start'});}
+    history.replaceState(null,'','#home');
+    document.getElementById('lsSidebar')?.classList.remove('open');
+    document.getElementById('lsMobileShade')?.classList.remove('open');
+  },true);
+})();
+</script>
+
 </body></html>`);w.document.close();
 }
 
@@ -1280,9 +1419,9 @@ function openSettings(){settingsPanel.classList.add('open');settingsBackdrop.cla
 function closeSettings(){settingsPanel.classList.remove('open');settingsBackdrop.classList.remove('open');settingsPanel.setAttribute('aria-hidden','true');}
 $('settingsLaunch').addEventListener('click',openSettings);$('settingsClose').addEventListener('click',closeSettings);settingsBackdrop.addEventListener('click',closeSettings);
 const savedNight=localStorage.getItem('learnsetu-night')==='true';$('nightToggle').checked=savedNight;document.body.classList.toggle('night-mode',savedNight);
-const savedBrightness=100;$('brightnessControl').value=100;document.documentElement.style.setProperty('--ls-brightness','1');$('brightnessValue').textContent='100%';
+const savedBrightness=Math.min(120,Math.max(70,Number(localStorage.getItem('learnsetu-brightness')||100)));$('brightnessControl').value=savedBrightness;document.documentElement.style.setProperty('--ls-brightness',String(savedBrightness/100));$('brightnessValue').textContent=savedBrightness+'%';
 $('nightToggle').addEventListener('change',e=>{document.body.classList.toggle('night-mode',e.target.checked);localStorage.setItem('learnsetu-night',String(e.target.checked));});
-$('brightnessControl').addEventListener('input',()=>{document.documentElement.style.setProperty('--ls-brightness','1');$('brightnessValue').textContent='100%';});
+$('brightnessControl').addEventListener('input',e=>{const value=Number(e.target.value);document.documentElement.style.setProperty('--ls-brightness',String(value/100));$('brightnessValue').textContent=value+'%';localStorage.setItem('learnsetu-brightness',String(value));});
 $('searchLanguage').addEventListener('change',e=>{if(learnSetuSearchRecognition)learnSetuSearchRecognition.lang=e.target.value;localStorage.setItem('learnsetu-search-language',e.target.value);});
 $('searchLanguage').value=localStorage.getItem('learnsetu-search-language')||'hi-IN';if(learnSetuSearchRecognition)learnSetuSearchRecognition.lang=$('searchLanguage').value;
 $('resetSettings').addEventListener('click',()=>{$('nightToggle').checked=false;document.body.classList.remove('night-mode');localStorage.setItem('learnsetu-night','false');$('brightnessControl').value=100;document.documentElement.style.setProperty('--ls-brightness','1');$('brightnessValue').textContent='100%';localStorage.setItem('learnsetu-brightness','100');$('searchLanguage').value='hi-IN';localStorage.setItem('learnsetu-search-language','hi-IN');if(learnSetuSearchRecognition)learnSetuSearchRecognition.lang='hi-IN';});
@@ -1378,11 +1517,11 @@ updateAccount();
 </script>
 <!-- LearnSetu floating study voice controls: reads the open lesson and opens spoken searches -->
 <div class="ls-social-rail" aria-label="LearnSetu social shortcuts">
- <a href="https://wa.me/919140457180" target="_blank" rel="noopener noreferrer" title="WhatsApp chat" aria-label="WhatsApp chat">☏</a>
- <a href="tel:+919140457180" title="Call LearnSetu" aria-label="Call LearnSetu">📞</a>
- <a href="https://www.instagram.com/mrcreatorpun/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">◎</a>
- <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube">▶</a>
- <a href="https://t.me/" target="_blank" rel="noopener noreferrer" title="Telegram" aria-label="Telegram">➤</a>
+ <a href="https://wa.me/919140457180" target="_blank" rel="noopener noreferrer" title="WhatsApp chat" aria-label="WhatsApp chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.7 9.7 0 0 1-4.9-1.3l-.4-.2-3.6 1 1-3.5-.2-.4A9.7 9.7 0 1 1 12 21Zm5.3-7.3c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a11 11 0 0 0 4.3 3.8c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4s-.2-.2-.5-.4Z"/></svg></a>
+ <a href="tel:+919140457180" title="Call LearnSetu" aria-label="Call LearnSetu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11 11 0 0 0 3.4.5 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17.8 17.8 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .5 3.4 1 1 0 0 1-.2 1Z"/></svg></a>
+ <a href="https://www.instagram.com/mrcreatorpun/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7Zm5 2.3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Zm5.8-3.2a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6Z"/></svg></a>
+ <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6Z"/></svg></a>
+ <a href="https://t.me/" target="_blank" rel="noopener noreferrer" title="Telegram" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m21.8 3.2-3.3 17.1c-.2 1.2-.9 1.5-1.9.9l-5.2-3.8-2.5 2.4c-.3.3-.5.5-1 .5l.4-5.3 9.7-8.8c.4-.4-.1-.6-.6-.2L5.4 13.6.3 12c-1.1-.3-1.1-1 .2-1.5L20.4 2.8c.9-.3 1.7.2 1.4.4Z"/></svg></a>
 </div>
 <div class="ls-voice-dock" aria-label="LearnSetu voice study tools">
  <div class="ls-voice-status" id="lsVoiceStatus" role="status">📢 Notes सुनने या बोलकर course खोजने के लिए चुनें।</div>
@@ -1407,7 +1546,144 @@ updateAccount();
  $ca('caPause')?.addEventListener('click',()=>{if('speechSynthesis'in window){speechSynthesis.pause();$ca('caAudioStatus').textContent='Audio paused.'}});
  $ca('caResume')?.addEventListener('click',()=>{if('speechSynthesis'in window){speechSynthesis.resume();$ca('caAudioStatus').textContent='Audio resumed.'}});
  $ca('caStop')?.addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.cancel();$ca('caAudioStatus').textContent='Audio stopped.'});
- $ca('caPrintBtn')?.addEventListener('click',()=>{const w=window.open('','_blank');if(!w){alert('PDF save karne ke liye pop-up allow karein.');return;}const content=$ca('caPrintArea').innerHTML;const html='<!doctype html><html><head><meta charset="utf-8"><title>LearnSetu Daily Current Affairs</title><style>body{font:15px/1.7 Arial,sans-serif;color:#172033;padding:28px;max-width:850px;margin:auto}h1,h2,h3{color:#39318d}li{margin:8px 0}.note{color:#667085;font-size:12px;border-top:1px solid #ddd;padding-top:12px}</style></head><body><h1>LearnSetu — Daily Current Affairs Study Sheet</h1><p>'+dateText+'</p>'+content+'<p class="note">Prepared with LearnSetu. Verify current headlines from linked primary sources before exam use. Browser Print → Save as PDF.</p></body></html>';w.document.write(html);w.document.close();setTimeout(()=>w.print(),400);});
+ $ca('caPrintBtn')?.addEventListener('click',()=>{const w=window.open('','_blank');if(!w){alert('PDF save karne ke liye pop-up allow karein.');return;}const content=$ca('caPrintArea').innerHTML;const html='<!doctype html><html><head><meta charset="utf-8"><title>LearnSetu Daily Current Affairs</title><style>body{font:15px/1.7 Arial,sans-serif;color:#172033;padding:28px;max-width:850px;margin:auto}h1,h2,h3{color:#39318d}li{margin:8px 0}.note{color:#667085;font-size:12px;border-top:1px solid #ddd;padding-top:12px}</style></head><body><h1>LearnSetu — Daily Current Affairs Study Sheet</h1><p>'+dateText+'</p>'+content+'<p class="note">Prepared with LearnSetu. Verify current headlines from linked primary sources before exam use. Browser Print → Save as PDF.</p>
+<style id="learnsetu-interface-visibility-fix">
+/* Improve header contrast and keep navigation inside the available page width. */
+.site-header{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-height:76px!important;
+  background:#102746!important;
+  color:#fff!important;
+  border-bottom:1px solid #345477!important;
+  box-shadow:0 5px 18px rgba(8,24,48,.22)!important;
+}
+.site-header .logo,.site-header .logo *,
+.site-header nav a,.site-header nav a:visited{
+  color:#f8fbff!important;
+  opacity:1!important;
+  font-weight:800!important;
+  text-shadow:none!important;
+}
+.site-header nav a{
+  display:inline-flex!important;
+  align-items:center!important;
+  min-height:38px!important;
+  padding:8px 10px!important;
+  border-radius:9px!important;
+}
+.site-header nav a:hover,.site-header nav a:focus-visible{
+  color:#fff!important;
+  background:#28558a!important;
+  outline:2px solid #9bc4ff!important;
+  outline-offset:2px!important;
+}
+.header-actions button{
+  min-height:42px!important;
+  opacity:1!important;
+  visibility:visible!important;
+  color:#fff!important;
+  background:#2869c4!important;
+  border:1px solid #8bb8f4!important;
+  box-shadow:0 3px 10px #07152b35!important;
+}
+.header-actions #settingsLaunch,.header-actions .notification-btn{
+  background:#f2f6ff!important;color:#173d70!important;border-color:#c7d9f2!important;
+}
+#lsPageBack{
+  position:relative!important;
+  z-index:30!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:44px!important;
+  margin:16px 20px 12px!important;
+  padding:11px 17px!important;
+  border:1px solid #a9c8f4!important;
+  border-radius:12px!important;
+  background:#174f91!important;
+  color:#fff!important;
+  font-size:14px!important;
+  font-weight:900!important;
+  box-shadow:0 5px 14px #10294b24!important;
+  cursor:pointer!important;
+}
+#lsPageBack[hidden]{display:none!important}
+#lsPageBack:hover{background:#0d3c72!important;transform:translateY(-1px)}
+/* Explicitly reveal routed content; the ambassador page must not collapse to the footer. */
+body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador,
+body.ls-page-mode #pwAmbassador:target{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;min-height:65vh!important;
+}
+body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador > *{
+  visibility:visible!important;opacity:1!important;
+}
+#pwAmbassador .ls-pw-hero{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  min-height:360px!important;padding:clamp(22px,4vw,42px)!important;
+  border-radius:24px!important;
+  background:linear-gradient(125deg,#102746,#234d83 62%,#087e91)!important;
+  color:#fff!important;
+}
+#pwAmbassador .ls-pw-hero h2{color:#fff!important;font-size:clamp(28px,4vw,42px)!important}
+#pwAmbassador .ls-pw-hero p{color:#eef5ff!important;line-height:1.75!important}
+#pwAmbassador .ls-pw-actions{display:flex!important;gap:12px!important;flex-wrap:wrap!important;margin-top:22px!important}
+#pwAmbassador .ls-pw-btn{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:46px!important;padding:12px 17px!important;border-radius:11px!important;
+  background:#ffcf58!important;color:#172b49!important;font-weight:900!important;
+  text-decoration:none!important;border:2px solid #ffdf8b!important;
+}
+#pwAmbassador .ls-pw-btn.secondary{background:#fff!important;color:#174f91!important;border-color:#fff!important}
+#pwAmbassador .ls-pw-certificate{display:block!important;visibility:visible!important}
+#pwAmbassador .ls-pw-certificate img{max-width:100%!important;height:auto!important;object-fit:contain!important}
+#pwAmbassador .ls-pw-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important;gap:15px!important}
+#pwAmbassador .ls-pw-card{background:#fff!important;color:#18314f!important;border:1px solid #dce6f2!important;border-radius:16px!important;padding:18px!important;box-shadow:0 8px 22px #10294b12!important}
+#pwAmbassador .ls-pw-card h3{color:#173d70!important}
+#pwAmbassador .ls-pw-card p{color:#52657d!important;line-height:1.6!important}
+#pwAmbassador .ls-pw-disclosure{color:#53657b!important;background:#f3f7fc!important;padding:15px!important;border-radius:12px!important;line-height:1.65!important}
+@media(max-width:850px){
+ .site-header{padding:12px 14px!important}
+ .site-header nav a{font-size:12px!important}
+ .header-actions{gap:6px!important}
+ #lsPageBack{margin:12px!important}
+}
+@media(max-width:560px){
+ .site-header nav{overflow-x:auto!important;max-width:100%!important}
+ .site-header nav a{white-space:nowrap!important}
+ .header-actions button{font-size:12px!important;padding:9px 10px!important}
+ #pwAmbassador .ls-pw-actions{flex-direction:column!important}
+ #pwAmbassador .ls-pw-btn{width:100%!important;box-sizing:border-box!important}
+}
+</style>
+
+
+<script id="learnsetu-back-navigation-repair">
+(function(){
+  const body=document.body;
+  const pageNames=['home','examFolders','current-affairs','notes','courses','tests','quicklinks','learnsetu-video','ai-doubt','studyPlanner','pyqLibrary','entertainment','govHub','pwAmbassador'];
+  const back=document.getElementById('lsPageBack');
+  if(!back) return;
+  back.addEventListener('click',function(event){
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    body.classList.add('ls-page-mode','ls-page-home');
+    pageNames.forEach(name=>{if(name!=='home') body.classList.remove('ls-page-'+name);});
+    back.hidden=true;
+    document.querySelectorAll('#lsSidebar [data-page]').forEach(link=>{
+      link.classList.toggle('active',link.dataset.page==='home');
+    });
+    const home=document.getElementById('home');
+    if(home){home.style.display='block';home.scrollIntoView({behavior:'smooth',block:'start'});}
+    history.replaceState(null,'','#home');
+    document.getElementById('lsSidebar')?.classList.remove('open');
+    document.getElementById('lsMobileShade')?.classList.remove('open');
+  },true);
+})();
+</script>
+
+</body></html>';w.document.write(html);w.document.close();setTimeout(()=>w.print(),400);});
 })();
 </script>
 
@@ -1423,22 +1699,19 @@ updateAccount();
  const backButton=document.getElementById('learnsetuBackButton');
  if(!backButton) return;
  backButton.addEventListener('click',()=>{
-   const closeSelectors=[
-     '#testModal .close','#authModal .close','#accountModal .close',
-     '.course-reader .close','#settingsClose','.profile-drawer-close',
-     '#closeAi','#aiClose'
-   ];
+   const pageBack=document.getElementById('lsPageBack');
+   if(pageBack && !pageBack.hidden){pageBack.click();window.scrollTo({top:0,behavior:'smooth'});return;}
+   const closeSelectors=['#testModal .close','#authModal .close','#accountModal .close','.course-reader .close','#settingsClose','#profileDrawerClose','#closeAi','#aiClose'];
    for(const selector of closeSelectors){
      const close=document.querySelector(selector);
      if(close && close.offsetParent!==null){close.click();return;}
    }
+   const drawer=document.getElementById('profileDrawer');
+   if(drawer && drawer.classList.contains('open')){document.getElementById('profileDrawerClose')?.click();return;}
+   const homeLink=document.querySelector('#lsSidebar [data-page="home"]');
+   if(homeLink){homeLink.click();window.scrollTo({top:0,behavior:'smooth'});return;}
    const home=document.getElementById('home');
-   if(home){
-     if(location.hash!=='#home') history.replaceState(null,'','#home');
-     home.scrollIntoView({behavior:'smooth',block:'start'});
-   } else {
-     window.scrollTo({top:0,behavior:'smooth'});
-   }
+   if(home) home.scrollIntoView({behavior:'smooth',block:'start'}); else window.scrollTo({top:0,behavior:'smooth'});
  });
 })();
 </script>
@@ -1775,6 +2048,143 @@ updateAccount();
   grid.querySelectorAll('.pyq-card').forEach(card=>{const okCat=category==='all'||card.dataset.cat===category;const okText=(card.dataset.exam+' '+card.innerText).toLowerCase().includes(q);const okYear=y==='all'||[...card.querySelectorAll('.pyq-year')].some(n=>n.textContent===y);const show=okCat&&okText&&okYear;card.style.display=show?'flex':'none';if(show)shown++;});empty.style.display=shown?'none':'block';}
  document.getElementById('pyqCategories')?.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;category=b.dataset.cat;document.querySelectorAll('.pyq-filter').forEach(x=>x.classList.toggle('active',x===b));filter();});
  search?.addEventListener('input',filter);year?.addEventListener('change',filter);
+})();
+</script>
+
+
+<style id="learnsetu-interface-visibility-fix">
+/* Improve header contrast and keep navigation inside the available page width. */
+.site-header{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-height:76px!important;
+  background:#102746!important;
+  color:#fff!important;
+  border-bottom:1px solid #345477!important;
+  box-shadow:0 5px 18px rgba(8,24,48,.22)!important;
+}
+.site-header .logo,.site-header .logo *,
+.site-header nav a,.site-header nav a:visited{
+  color:#f8fbff!important;
+  opacity:1!important;
+  font-weight:800!important;
+  text-shadow:none!important;
+}
+.site-header nav a{
+  display:inline-flex!important;
+  align-items:center!important;
+  min-height:38px!important;
+  padding:8px 10px!important;
+  border-radius:9px!important;
+}
+.site-header nav a:hover,.site-header nav a:focus-visible{
+  color:#fff!important;
+  background:#28558a!important;
+  outline:2px solid #9bc4ff!important;
+  outline-offset:2px!important;
+}
+.header-actions button{
+  min-height:42px!important;
+  opacity:1!important;
+  visibility:visible!important;
+  color:#fff!important;
+  background:#2869c4!important;
+  border:1px solid #8bb8f4!important;
+  box-shadow:0 3px 10px #07152b35!important;
+}
+.header-actions #settingsLaunch,.header-actions .notification-btn{
+  background:#f2f6ff!important;color:#173d70!important;border-color:#c7d9f2!important;
+}
+#lsPageBack{
+  position:relative!important;
+  z-index:30!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:44px!important;
+  margin:16px 20px 12px!important;
+  padding:11px 17px!important;
+  border:1px solid #a9c8f4!important;
+  border-radius:12px!important;
+  background:#174f91!important;
+  color:#fff!important;
+  font-size:14px!important;
+  font-weight:900!important;
+  box-shadow:0 5px 14px #10294b24!important;
+  cursor:pointer!important;
+}
+#lsPageBack[hidden]{display:none!important}
+#lsPageBack:hover{background:#0d3c72!important;transform:translateY(-1px)}
+/* Explicitly reveal routed content; the ambassador page must not collapse to the footer. */
+body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador,
+body.ls-page-mode #pwAmbassador:target{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;min-height:65vh!important;
+}
+body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador > *{
+  visibility:visible!important;opacity:1!important;
+}
+#pwAmbassador .ls-pw-hero{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  min-height:360px!important;padding:clamp(22px,4vw,42px)!important;
+  border-radius:24px!important;
+  background:linear-gradient(125deg,#102746,#234d83 62%,#087e91)!important;
+  color:#fff!important;
+}
+#pwAmbassador .ls-pw-hero h2{color:#fff!important;font-size:clamp(28px,4vw,42px)!important}
+#pwAmbassador .ls-pw-hero p{color:#eef5ff!important;line-height:1.75!important}
+#pwAmbassador .ls-pw-actions{display:flex!important;gap:12px!important;flex-wrap:wrap!important;margin-top:22px!important}
+#pwAmbassador .ls-pw-btn{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:46px!important;padding:12px 17px!important;border-radius:11px!important;
+  background:#ffcf58!important;color:#172b49!important;font-weight:900!important;
+  text-decoration:none!important;border:2px solid #ffdf8b!important;
+}
+#pwAmbassador .ls-pw-btn.secondary{background:#fff!important;color:#174f91!important;border-color:#fff!important}
+#pwAmbassador .ls-pw-certificate{display:block!important;visibility:visible!important}
+#pwAmbassador .ls-pw-certificate img{max-width:100%!important;height:auto!important;object-fit:contain!important}
+#pwAmbassador .ls-pw-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important;gap:15px!important}
+#pwAmbassador .ls-pw-card{background:#fff!important;color:#18314f!important;border:1px solid #dce6f2!important;border-radius:16px!important;padding:18px!important;box-shadow:0 8px 22px #10294b12!important}
+#pwAmbassador .ls-pw-card h3{color:#173d70!important}
+#pwAmbassador .ls-pw-card p{color:#52657d!important;line-height:1.6!important}
+#pwAmbassador .ls-pw-disclosure{color:#53657b!important;background:#f3f7fc!important;padding:15px!important;border-radius:12px!important;line-height:1.65!important}
+@media(max-width:850px){
+ .site-header{padding:12px 14px!important}
+ .site-header nav a{font-size:12px!important}
+ .header-actions{gap:6px!important}
+ #lsPageBack{margin:12px!important}
+}
+@media(max-width:560px){
+ .site-header nav{overflow-x:auto!important;max-width:100%!important}
+ .site-header nav a{white-space:nowrap!important}
+ .header-actions button{font-size:12px!important;padding:9px 10px!important}
+ #pwAmbassador .ls-pw-actions{flex-direction:column!important}
+ #pwAmbassador .ls-pw-btn{width:100%!important;box-sizing:border-box!important}
+}
+</style>
+
+
+<script id="learnsetu-back-navigation-repair">
+(function(){
+  const body=document.body;
+  const pageNames=['home','examFolders','current-affairs','notes','courses','tests','quicklinks','learnsetu-video','ai-doubt','studyPlanner','pyqLibrary','entertainment','govHub','pwAmbassador'];
+  const back=document.getElementById('lsPageBack');
+  if(!back) return;
+  back.addEventListener('click',function(event){
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    body.classList.add('ls-page-mode','ls-page-home');
+    pageNames.forEach(name=>{if(name!=='home') body.classList.remove('ls-page-'+name);});
+    back.hidden=true;
+    document.querySelectorAll('#lsSidebar [data-page]').forEach(link=>{
+      link.classList.toggle('active',link.dataset.page==='home');
+    });
+    const home=document.getElementById('home');
+    if(home){home.style.display='block';home.scrollIntoView({behavior:'smooth',block:'start'});}
+    history.replaceState(null,'','#home');
+    document.getElementById('lsSidebar')?.classList.remove('open');
+    document.getElementById('lsMobileShade')?.classList.remove('open');
+  },true);
 })();
 </script>
 
