@@ -659,11 +659,37 @@ body.ls-page-mode .ls-side-link.active{background:linear-gradient(135deg,#4389f0
 <div class="ai-panel" id="aiPanel" role="dialog" aria-label="LearnSetu AI chat" aria-modal="true"><div class="ai-head"><div><strong>✨ LearnSetu AI Study Assistant</strong><p>Ask anything • Hindi & English • Voice enabled</p></div><button type="button" id="aiClose" aria-label="Close chat">✕</button></div><div class="ai-messages" id="aiMessages"><div class="ai-bubble bot">Namaste! 👋 Main LearnSetu AI hoon. Aap type karke ya mic se bolkar Maths, English, Reasoning, GS/GK, Coding, SSC, Railway aur kisi bhi subject ka sawal pooch sakte hain.</div></div><div class="ai-status" id="aiStatus">AI replies may take a few seconds. Do not share passwords or private information.</div><div class="ai-tools"><button type="button" id="aiListenToggle">🔊 Voice replies: On</button><button type="button" id="aiStopVoice">⏹ Stop voice</button><small id="aiVoiceHint">Mic needs browser permission</small></div><form class="ai-compose" id="aiForm"><button class="ai-voice-btn" type="button" id="aiMic" title="Speak your question">🎙️</button><textarea id="aiInput" rows="2" maxlength="10000" placeholder="Type your question or tap the mic..." required></textarea><button id="aiSend" type="submit">Send</button></form></div>
 
 <script type="module">
-import { supabase } from './supabase.js';
+// Load Supabase safely. A missing/misnamed file must not stop the entire site UI.
+let supabase;
+let supabaseLoadError = null;
+try {
+  const supabaseModule = await import('./supabase.js');
+  supabase = supabaseModule.supabase || supabaseModule.default;
+  if (!supabase || !supabase.auth || !supabase.functions) {
+    throw new Error('supabase.js must export a Supabase client as `supabase` (named or default export).');
+  }
+} catch (loadError) {
+  supabaseLoadError = loadError?.message || 'Could not load ./supabase.js';
+  console.error('LearnSetu Supabase client failed to load:', loadError);
+  const unavailable = async () => ({ data: null, error: new Error('Supabase is not connected. Check supabase.js and redeploy it.') });
+  supabase = {
+    auth: {
+      signUp: unavailable,
+      signInWithPassword: unavailable,
+      signInWithOtp: unavailable,
+      verifyOtp: unavailable,
+      signOut: unavailable,
+      getSession: async () => ({ data: { session: null }, error: null }),
+      onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } })
+    },
+    functions: { invoke: async () => ({ data: null, error: new Error('Supabase client unavailable: ' + supabaseLoadError) }) }
+  };
+}
 window.learnsetuSupabase = supabase;
+window.learnsetuSupabaseLoadError = supabaseLoadError;
 // Fast, validated AI test generation shared by both test studios.
 window.learnsetuGenerateTestBatches = async function(client, details, onProgress) {
-  if (!client?.functions?.invoke) throw new Error('Supabase AI connection unavailable.');
+  if (!client?.functions?.invoke || window.learnsetuSupabaseLoadError) throw new Error('Supabase client load नहीं हुआ: ' + (window.learnsetuSupabaseLoadError || 'supabase.js में valid client export नहीं मिला।'));
   const total = Math.max(1, Math.min(100, Number(details.count) || 10));
   const sizes = [];
   for (let left = total; left > 0; left -= 10) sizes.push(Math.min(10, left));
@@ -712,6 +738,7 @@ window.learnsetuGenerateTestBatches = async function(client, details, onProgress
 };
 
 const $ = id => document.getElementById(id);
+if (supabaseLoadError && $('aiStatus')) $('aiStatus').textContent = 'Supabase connection missing: ' + supabaseLoadError + '. Site navigation remains available; login and AI need supabase.js.';
 let mode='signup',pendingPhone='',activeTest=null,currentQuestion=0,answers={},timerHandle=null,secondsLeft=600,markedQuestions=[];
 const MOCK_PROGRESS_KEY='learnsetu-mock-progress-v2';
 function saveMockProgress(){if(!activeTest)return;try{localStorage.setItem(MOCK_PROGRESS_KEY,JSON.stringify({test:activeTest,currentQuestion,answers,secondsLeft,markedQuestions,updatedAt:Date.now()}));$('resumeSavedTest')?.removeAttribute('hidden')}catch(e){console.warn('Could not save mock progress',e)}}
@@ -961,6 +988,7 @@ if('IntersectionObserver' in window){const lsObserver=new IntersectionObserver(e
 document.getElementById('lsSideSettings')?.addEventListener('click',()=>document.getElementById('settingsLaunch')?.click());
 
 function showMessage(message){$('authMessage').textContent=message}
+if (supabaseLoadError) showMessage('Supabase setup issue: ' + supabaseLoadError + '. Please check the supabase.js file.');
 window.openAuth=function(selectedMode){setMode(selectedMode);$('authModal').style.display='block'};
 function setMode(selectedMode){
  mode=selectedMode;
