@@ -2171,5 +2171,57 @@ body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador > *{
 })();
 </script>
 
+<!-- Global fallback: keeps Academic Hub test generation available even if the main module loads late. -->
+<script id="learnsetu-test-generator-fallback">
+(function () {
+  if (typeof window.learnsetuGenerateTestBatches === 'function') return;
+  window.learnsetuGenerateTestBatches = async function (client, details, onProgress) {
+    client = client || window.learnsetuSupabase;
+    if (!client && window.learnsetuSupabase) client = window.learnsetuSupabase;
+    if (!client || !client.functions || typeof client.functions.invoke !== 'function') {
+      throw new Error('Supabase AI client load नहीं हुआ। supabase.js file का नाम, export और GitHub deployment जाँचें।');
+    }
+    const total = Math.max(1, Math.min(100, Number(details && details.count) || 10));
+    const batchSizes = [];
+    for (let left = total; left > 0; left -= 10) batchSizes.push(Math.min(10, left));
+    const results = new Array(batchSizes.length);
+    let completed = 0;
+    async function generateBatch(count) {
+      let lastError;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const response = await client.functions.invoke('learnsetu-ai', {
+            body: { task: 'generate_test', test: Object.assign({}, details, { count: count }) }
+          });
+          if (response.error) throw response.error;
+          const questions = response.data && response.data.questions;
+          if (!Array.isArray(questions)) throw new Error((response.data && response.data.error) || 'AI ने valid question list नहीं भेजी।');
+          const valid = questions.filter(function (q) {
+            return q && typeof q.question === 'string' && q.question.trim() &&
+              Array.isArray(q.options) && q.options.length === 4 &&
+              q.options.every(function (o) { return typeof o === 'string' && o.trim(); }) &&
+              Number.isInteger(Number(q.answerIndex)) && Number(q.answerIndex) >= 0 && Number(q.answerIndex) <= 3;
+          }).map(function (q) { return Object.assign({}, q, { answerIndex: Number(q.answerIndex) }); });
+          if (valid.length !== count) throw new Error('AI ने अधूरे प्रश्न भेजे (' + valid.length + '/' + count + ').');
+          return valid;
+        } catch (error) { lastError = error; }
+      }
+      throw lastError || new Error('Question batch generate नहीं हुआ।');
+    }
+    for (let i = 0; i < batchSizes.length; i += 2) {
+      const group = batchSizes.slice(i, i + 2);
+      const batchResults = await Promise.all(group.map(generateBatch));
+      batchResults.forEach(function (batch, offset) {
+        results[i + offset] = batch;
+        completed += batch.length;
+      });
+      if (typeof onProgress === 'function') onProgress(completed, total);
+    }
+    const all = results.flat();
+    if (all.length !== total) throw new Error('Test incomplete: ' + all.length + '/' + total + ' questions.');
+    return all;
+  };
+})();
+</script>
 </body>
 </html>
