@@ -659,8 +659,58 @@ body.ls-page-mode .ls-side-link.active{background:linear-gradient(135deg,#4389f0
 <div class="ai-panel" id="aiPanel" role="dialog" aria-label="LearnSetu AI chat" aria-modal="true"><div class="ai-head"><div><strong>✨ LearnSetu AI Study Assistant</strong><p>Ask anything • Hindi & English • Voice enabled</p></div><button type="button" id="aiClose" aria-label="Close chat">✕</button></div><div class="ai-messages" id="aiMessages"><div class="ai-bubble bot">Namaste! 👋 Main LearnSetu AI hoon. Aap type karke ya mic se bolkar Maths, English, Reasoning, GS/GK, Coding, SSC, Railway aur kisi bhi subject ka sawal pooch sakte hain.</div></div><div class="ai-status" id="aiStatus">AI replies may take a few seconds. Do not share passwords or private information.</div><div class="ai-tools"><button type="button" id="aiListenToggle">🔊 Voice replies: On</button><button type="button" id="aiStopVoice">⏹ Stop voice</button><small id="aiVoiceHint">Mic needs browser permission</small></div><form class="ai-compose" id="aiForm"><button class="ai-voice-btn" type="button" id="aiMic" title="Speak your question">🎙️</button><textarea id="aiInput" rows="2" maxlength="10000" placeholder="Type your question or tap the mic..." required></textarea><button id="aiSend" type="submit">Send</button></form></div>
 
 <script type="module">
-import { supabase } from './superbase.js';
+import { supabase } from './supabase.js';
 window.learnsetuSupabase = supabase;
+// Fast, validated AI test generation shared by both test studios.
+window.learnsetuGenerateTestBatches = async function(client, details, onProgress) {
+  if (!client?.functions?.invoke) throw new Error('Supabase AI connection unavailable.');
+  const total = Math.max(1, Math.min(100, Number(details.count) || 10));
+  const sizes = [];
+  for (let left = total; left > 0; left -= 10) sizes.push(Math.min(10, left));
+  const output = new Array(sizes.length);
+  let completed = 0;
+
+  async function makeBatch(count) {
+    let lastError;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const { data, error } = await client.functions.invoke('learnsetu-ai', {
+          body: { task: 'generate_test', test: { ...details, count } }
+        });
+        if (error) throw error;
+        const list = data?.questions;
+        if (!Array.isArray(list)) throw new Error(data?.error || 'AI returned an invalid batch.');
+        const valid = list.filter(q =>
+          typeof q?.question === 'string' && q.question.trim() &&
+          Array.isArray(q.options) && q.options.length === 4 &&
+          q.options.every(o => typeof o === 'string' && o.trim()) &&
+          Number.isInteger(Number(q.answerIndex)) &&
+          Number(q.answerIndex) >= 0 && Number(q.answerIndex) <= 3
+        ).map(q => ({ ...q, answerIndex: Number(q.answerIndex) }));
+        if (valid.length !== count) throw new Error(`Incomplete batch: ${valid.length}/${count} valid questions.`);
+        return valid;
+      } catch (err) {
+        lastError = err;
+      }
+    }
+    throw lastError || new Error('Question batch failed.');
+  }
+
+  // Two concurrent batches balance speed and API load; results retain original order.
+  for (let i = 0; i < sizes.length; i += 2) {
+    const group = sizes.slice(i, i + 2);
+    const batchResults = await Promise.all(group.map(makeBatch));
+    batchResults.forEach((questions, offset) => {
+      output[i + offset] = questions;
+      completed += questions.length;
+    });
+    if (typeof onProgress === 'function') onProgress(completed, total);
+  }
+  const all = output.flat();
+  if (all.length !== total) throw new Error(`Test incomplete: ${all.length}/${total} questions.`);
+  return all;
+};
+
 const $ = id => document.getElementById(id);
 let mode='signup',pendingPhone='',activeTest=null,currentQuestion=0,answers={},timerHandle=null,secondsLeft=600,markedQuestions=[];
 const MOCK_PROGRESS_KEY='learnsetu-mock-progress-v2';
@@ -849,28 +899,39 @@ function bankForCustomTest(category,subject){
  if(category==='College')return banks.College||banks.Maths||[];
  return [...(banks.Maths||[]),...(banks.Reasoning||[]),...(banks.English||[]),...(banks.GS||[]),...(banks.Computer||[])];
 }
-$('generateAiTest').addEventListener('click',async()=>{
- const category=$('aiTestCategory').value,subject=$('aiTestSubject').value,count=Number($('aiTestCount').value),difficulty=$('aiTestDifficulty').value;
+$('generateAiTest').addEventListener('click', async () => {
+ const category=$('aiTestCategory').value;
+ const subject=$('aiTestSubject').value;
+ const count=Number($('aiTestCount').value);
+ const difficulty=$('aiTestDifficulty').value;
  const name=`${category} ${subject==='Mixed'?'Mixed':subject} ${difficulty} AI Practice Test`;
- $('generateAiTest').disabled=true;$('aiTestStatus').textContent='🤖 AI se aapke selection ke hisaab se questions banaye ja rahe hain...';
+ const button=$('generateAiTest');
+ const status=$('aiTestStatus');
+ button.disabled=true;
+ status.textContent='🤖 Preparing your questions...';
  let questions=null;
- try{
-  const prompt=`Create exactly ${count} original multiple-choice exam practice questions for ${category}, subject ${subject}, difficulty ${difficulty}. Return ONLY valid JSON, no markdown, with this exact shape: {"questions":[{"question":"...","options":["A...","B...","C...","D..."],"answerIndex":0,"explanation":"..."}]}. answerIndex must be 0,1,2,or 3. Questions must be factually correct, unambiguous, and suitable for Indian learners. Do not claim these are official PYQs.`;
-  const {data,error}=await supabase.functions.invoke('learnsetu-ai',{body:{message:prompt,history:[]}});
-  if(error)throw error;
-  let raw=(data?.answer||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
-  const parsed=JSON.parse(raw);const arr=parsed.questions||parsed;
-  if(!Array.isArray(arr)||arr.length<1)throw new Error('AI response mein valid questions nahi mile.');
-  questions=arr.slice(0,count).map(q=>[String(q.question||q.q||''),q.options||q.choices,Number(q.answerIndex??q.correctIndex??q.answer),String(q.explanation||'Review the relevant concept in your notes.')]).filter(q=>q[0]&&Array.isArray(q[1])&&q[1].length===4&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<=3);
-  if(!questions.length)throw new Error('AI questions ka format valid nahi tha.');
-  $('aiTestStatus').textContent=`✨ AI ne ${questions.length} custom questions banaye. Test opening...`;
- }catch(err){
+ try {
+  const generated=await window.learnsetuGenerateTestBatches(supabase,
+   {category,subject,count,difficulty},
+   (done,total)=>{status.textContent=`🤖 ${done}/${total} questions ready...`;}
+  );
+  questions=generated.map(q=>[
+   String(q.question), q.options, Number(q.answerIndex),
+   String(q.explanation||'Review the relevant concept in your notes.')
+  ]);
+  status.textContent=`✨ ${questions.length} AI questions ready. Opening your test...`;
+ } catch(err) {
   const pool=bankForCustomTest(category,subject);
-  if(!pool||!pool.length){$('aiTestStatus').textContent='AI service abhi available nahi hai aur is subject ka local question bank bhi nahi mila. Mixed Practice try karein.';}
-  else{questions=shuffleQuestions(pool).slice(0,Math.min(count,pool.length));$('aiTestStatus').textContent=`AI service abhi connect nahi hui; available practice bank se ${questions.length} questions ka test banaya gaya. (${err?.message||'Connection issue'})`;}
+  if(pool?.length) {
+   questions=shuffleQuestions(pool).slice(0,Math.min(count,pool.length));
+   status.textContent=`AI generation failed; using ${questions.length} questions from the available practice bank. ${err?.message||''}`;
+  } else {
+   status.textContent='Test generate nahi ho paya: '+(err?.message||'Please try again.');
+  }
+ } finally {
+  button.disabled=false;
  }
- $('generateAiTest').disabled=false;
- if(questions?.length)startTest({name,questions,subject,difficulty});
+ if(questions?.length) startTest({name,questions,subject,difficulty});
 });
 $('viewMyAnalysis').addEventListener('click',()=>{
  let h=[];try{h=JSON.parse(localStorage.getItem('learnsetu-test-history')||'[]')}catch(e){}
@@ -2069,7 +2130,42 @@ body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador > *{
  $('ahCourse').addEventListener('change',()=>{selected=null;updateBranches();updateTerms();});$('ahBranch').addEventListener('change',()=>{selected=null;renderSubjects();});$('ahTerm').addEventListener('change',()=>{selected=null;renderSubjects();});$('ahSubjectSearch').addEventListener('input',()=>{selected=null;renderSubjects();});$('ahSubjectList').addEventListener('click',e=>{const b=e.target.closest('[data-ah-subject]');if(b)selectSubject(b.dataset.ahSubject);});document.querySelectorAll('[data-ah-course]').forEach(b=>b.addEventListener('click',()=>{$('ahCourse').value=b.dataset.ahCourse;selected=null;updateBranches();updateTerms();}));document.querySelectorAll('[data-ah-tab]').forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.ahTab)));
  $('ahGenerateSyllabus').addEventListener('click',()=>{if(!selected)return;askAI(`Create a study outline for the subject ${selected.name}, ${selected.course}, ${selected.term}${selected.course==='AKTU B.Tech'?', branch '+selected.branch:''}. Do not invent official subject codes or claim exact university syllabus. Clearly label this as an indicative study outline, list likely units/topics, and state that the latest official syllabus must be checked.`, $('ahSubjectMeta'),$('ahSyllabusOutput'));});
  $('ahGenerateNotes').addEventListener('click',()=>{if(!selected)return;activateTab('notes');askAI(`Prepare detailed unit-wise learning notes for ${selected.name}, ${selected.course}, ${selected.term}${selected.course==='AKTU B.Tech'?', branch '+selected.branch:''}. Use clear headings, definitions, explanations, examples and short revision points. Do not claim this is an official syllabus or official university material. Write in simple English and include Hindi explanations where useful.`, $('ahTestStatus'),$('ahNotesOutput'));});
- $('ahStartTest').addEventListener('click',async()=>{if(!selected){$('ahTestStatus').textContent='Please select a subject first.';return;}const count=Number($('ahQuestionCount').value);$('ahStartTest').disabled=true;$('ahTestArea').innerHTML='';const status=$('ahTestStatus');status.textContent='Generating '+count+' subject-wise practice questions...';const out={textContent:'',hidden:true};const prompt=`Create exactly ${count} multiple-choice practice questions for the subject ${selected.name}, course ${selected.course}, term ${selected.term}${selected.course==='AKTU B.Tech'?', branch '+selected.branch:''}. Return ONLY JSON: {"questions":[{"question":"...","options":["...","...","...","..."],"answerIndex":0,"explanation":"..."}]}. Use four options, answerIndex 0-3, accurate explanations. These are AI practice questions, NOT official PYQs. If exact curriculum details are uncertain, focus on foundational concepts and avoid false claims.`;try{const answer=await askAI(prompt,status,out);if(!answer)return;let raw=answer.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');const first=raw.indexOf('{'),last=raw.lastIndexOf('}');if(first>=0&&last>first)raw=raw.slice(first,last+1);const parsed=JSON.parse(raw);const list=Array.isArray(parsed)?parsed:parsed.questions;currentQuestions=(Array.isArray(list)?list:[]).slice(0,count).filter(q=>q.question&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(Number(q.answerIndex))&&Number(q.answerIndex)>=0&&Number(q.answerIndex)<=3).map(q=>({...q,answerIndex:Number(q.answerIndex)}));if(currentQuestions.length!==count)throw new Error('AI ने '+currentQuestions.length+' valid questions दिए; '+count+' मांगे गए थे। दोबारा Generate करें।');renderTest();}catch(e){status.textContent='Test could not be prepared: '+e.message;}finally{$('ahStartTest').disabled=false;}});
+ $('ahStartTest').addEventListener('click', async () => {
+  if (!selected) {
+    $('ahTestStatus').textContent = 'Please select a subject first.';
+    return;
+  }
+  const count = Number($('ahQuestionCount').value);
+  const button = $('ahStartTest');
+  const status = $('ahTestStatus');
+  button.disabled = true;
+  $('ahTestArea').innerHTML = '';
+  currentQuestions = [];
+  try {
+    const generated = await window.learnsetuGenerateTestBatches(
+      window.learnsetuSupabase,
+      {
+        count,
+        course: selected.course,
+        branch: selected.branch,
+        term: selected.term,
+        subject: selected.name,
+        difficulty: 'Medium',
+        category: selected.course
+      },
+      (done, total) => {
+        status.textContent = `Generating subject-wise questions: ${done}/${total} ready...`;
+      }
+    );
+    currentQuestions = generated;
+    status.textContent = `${currentQuestions.length} AI practice questions ready. Start your test.`;
+    renderTest();
+  } catch (e) {
+    status.textContent = 'Test could not be prepared: ' + (e?.message || 'Please try again.');
+  } finally {
+    button.disabled = false;
+  }
+ });
  function renderTest(){let answers={};$('ahTestArea').innerHTML=currentQuestions.map((q,i)=>`<div class="ah-test-question"><b>Q${i+1}. ${safe(q.question)}</b>${q.options.map((o,j)=>`<label><input type="radio" name="ahq${i}" value="${j}"> ${safe(o)}</label>`).join('')}</div>`).join('')+'<button type="button" class="ah-action" id="ahSubmitTest">Submit Test</button><div id="ahTestResult"></div>'; $('ahTestArea').querySelector('#ahSubmitTest').addEventListener('click',()=>{let score=0;currentQuestions.forEach((q,i)=>{const chosen=$('ahTestArea').querySelector(`input[name="ahq${i}"]:checked`);if(chosen&&Number(chosen.value)===Number(q.answerIndex))score++;});const pct=Math.round(score/currentQuestions.length*100);$('ahTestResult').className='ah-result';$('ahTestResult').textContent=`Your score: ${score}/${currentQuestions.length} (${pct}%). Review the explanations with your notes.`;currentQuestions.forEach((q,i)=>{const box=$('ahTestArea').querySelectorAll('.ah-test-question')[i];const exp=document.createElement('p');exp.className='ah-muted';exp.textContent='Correct answer: '+q.options[Number(q.answerIndex)]+' — '+(q.explanation||'');box.appendChild(exp);});});}
  updateBranches();updateTerms();
 })();
