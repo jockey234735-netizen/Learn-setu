@@ -4,7 +4,7 @@
 <head>
  <meta name="google-site-verification" content="PWo6HEt5CslvM5FI4tPJiUnt-XZjRBQm6tUn9azA1BI" />
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="LearnSetu - Learn, Grow, Succeed">
 <title>LearnSetu | Learn, Grow, Succeed</title>
  
@@ -407,7 +407,6 @@ body.ls-page-mode .ls-side-link.active{background:linear-gradient(135deg,#4389f0
 
 <aside class="ls-sidebar" id="lsSidebar" aria-label="LearnSetu main navigation">
  <div class="ls-side-brand"><span class="ls-brand-mark">LS</span><span><b>LearnSetu</b><small>Learn · Grow · Succeed</small></span></div>
- <button type="button" id="lsSidebarBackHome" aria-label="Back to LearnSetu main page">← Back to Main Page</button>
  <div class="ls-side-label">WORKSPACE</div>
  <a class="ls-side-link active" href="#home" data-page="home"><span>⌂</span> Dashboard</a>
  <div class="ls-side-label">LEARNING</div>
@@ -1288,42 +1287,6 @@ function downloadTestReport(report,questions,userAnswers){
 
 
 
-
-
-<style id="learnsetu-back-home-and-zoom-patch">
- #lsSidebarBackHome{
-   display:flex;align-items:center;justify-content:flex-start;gap:10px;
-   width:100%;min-height:46px;margin:2px 0 12px;padding:11px 14px;
-   border:1px solid #9fc4ff88;border-radius:12px;
-   background:#eef4ff;color:#173b73;font:800 13px Arial,sans-serif;
-   cursor:pointer;box-shadow:0 3px 10px #07152b35;
- }
- #lsSidebarBackHome:hover{background:#fff;filter:brightness(1.02)}
- #lsSidebarBackHome:focus-visible{outline:3px solid #54d6ff;outline-offset:3px}
- html{touch-action:auto}
- body,main{touch-action:pan-y pinch-zoom}
- @media(max-width:850px){
-   #lsSidebarBackHome{min-height:48px;font-size:14px}
- }
-</style>
-<script id="learnsetu-back-home-and-zoom-script">
-(function(){
-  const backHome = document.getElementById('lsSidebarBackHome');
-  if (!backHome) return;
-  backHome.addEventListener('click', function(){
-    const pageBack = document.getElementById('lsPageBack');
-    if (pageBack && !pageBack.hidden) {
-      pageBack.click();
-    } else {
-      document.querySelector('#lsSidebar [data-page="home"]')?.click();
-    }
-    document.getElementById('lsSidebar')?.classList.remove('open');
-    document.getElementById('lsMobileShade')?.classList.remove('open');
-    document.getElementById('menuToggle')?.setAttribute('aria-expanded','false');
-    window.scrollTo({top:0,behavior:'smooth'});
-  });
-})();
-</script>
 
 </body></html>`);w.document.close();
 }
