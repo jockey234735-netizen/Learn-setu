@@ -424,6 +424,11 @@ body.ls-page-mode .ls-side-link.active{background:linear-gradient(135deg,#4389f0
 @media(max-width:700px){.ai-face-panel{width:calc(100vw - 12px)!important;height:calc(100dvh - 12px)!important;border-radius:16px!important}.ai-face-layout{grid-template-columns:1fr!important;grid-template-rows:minmax(190px,34vh) minmax(230px,1fr)!important;overflow:auto!important;padding:9px!important;gap:9px!important}.ai-avatar-stage{min-height:190px!important}.ai-human-avatar{transform:scale(.72);transform-origin:center center}.ai-head-main strong{font-size:14px}.ai-back-site{font-size:11px!important}.ai-call-controls{padding:9px!important}.ai-face-compose{gap:6px!important}.ai-face-compose textarea{font-size:14px!important}}
 @media(prefers-reduced-motion:reduce){.ai-voice-btn.listening{animation:none}}
 </style>
+
+<style id="ls-money-tools-style">
+.ls-money-tools{margin:34px 0 20px;color:var(--text,#17233c)}.ls-money-heading{margin:0 0 18px}.ls-money-kicker{font-size:11px;font-weight:800;letter-spacing:1.6px;color:#7467e8}.ls-money-heading h2{margin:7px 0;font-size:clamp(22px,3vw,30px)}.ls-money-heading p,.ls-money-title p{margin:5px 0;color:var(--muted,#64748b);font-size:13px}.ls-money-card{background:var(--card,#fff);border:1px solid var(--line,#e3e8f2);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 8px 26px #25345a0b}.ls-money-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}.ls-money-title h3{display:inline-block;margin:0 0 0 8px;font-size:18px}.ls-money-icon{font-size:25px;vertical-align:middle}.ls-money-reset{border:1px solid #d8dcef;background:#f5f6ff;color:#5144ba;border-radius:10px;padding:8px 13px;font-weight:700;cursor:pointer}.ls-cash-groups{display:grid;grid-template-columns:1fr 1fr;gap:22px}.ls-cash-groups h4{margin:0 0 12px}.ls-denom-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ls-denom-item{border:1px solid var(--line,#e3e8f2);border-radius:12px;padding:10px;background:var(--surface,#f8faff)}.ls-denom-item label{display:block;font-size:12px;font-weight:750;margin-bottom:7px}.ls-denom-item input,.ls-metal-card input,.ls-metal-card select{width:100%;min-width:0;border:1px solid #d8deeb;border-radius:9px;padding:10px;background:#fff;color:#17233c;font:inherit;box-sizing:border-box}.ls-denom-item input{font-size:16px;font-weight:700}.ls-cash-total{display:flex;justify-content:space-between;gap:15px;align-items:center;background:linear-gradient(110deg,#29225f,#5548bd);color:#fff;border-radius:14px;padding:17px 20px;margin-top:18px}.ls-cash-total span,.ls-metal-result span{display:block;font-size:12px;opacity:.85}.ls-cash-total strong{display:block;font-size:clamp(23px,4vw,30px);margin-top:3px}.ls-money-note{font-size:12px;line-height:1.55;color:var(--muted,#64748b);margin:12px 2px}.ls-metal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ls-metal-card label{display:block;font-size:12px;font-weight:750;margin:12px 0}.ls-metal-card label input,.ls-metal-card label select{display:block;margin-top:6px}.ls-metal-result{background:#f2f0ff;border:1px solid #e1dcff;border-radius:13px;padding:14px;margin-top:16px;color:#2b245d}.ls-metal-result strong{display:block;font-size:25px;margin:5px 0}.ls-metal-result small{display:block;color:#625b86;line-height:1.5}.ls-money-tools button:focus-visible,.ls-money-tools input:focus-visible,.ls-money-tools select:focus-visible{outline:3px solid #8b80ff;outline-offset:2px}
+@media(max-width:700px){.ls-cash-groups,.ls-metal-grid{grid-template-columns:1fr}.ls-denom-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ls-money-card{padding:15px}.ls-cash-total{padding:14px}}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -625,6 +630,38 @@ body.ls-page-mode .ls-side-link.active{background:linear-gradient(135deg,#4389f0
     <div class="quick-card"><div class="quick-icon">🔎</div><div><h3>Google</h3><p>Search for information and study resources.</p><a href="https://www.google.com/" target="_blank" rel="noopener">Visit Google ↗</a></div></div>
     <div class="quick-card"><div class="quick-icon">🤖</div><div><h3>ChatGPT</h3><p>AI assistant for learning and explanations.</p><a href="https://chatgpt.com/" target="_blank" rel="noopener">Visit ChatGPT ↗</a></div></div>
     <div class="quick-card"><div class="quick-icon">✨</div><div><h3>Google Gemini</h3><p>Google's AI assistant.</p><a href="https://gemini.google.com/" target="_blank" rel="noopener">Visit Gemini ↗</a></div></div>
+  </div>
+
+  <div class="ls-money-tools" id="money-tools">
+    <div class="ls-money-heading"><span class="ls-money-kicker">LEARNSETU QUICK CALCULATORS</span><h2>💵 Cash & Precious Metal Calculator</h2><p>अपने नोट और सिक्कों की संख्या डालें या सोने-चाँदी का वजन और भाव भरकर कुल रकम निकालें।</p></div>
+    <div class="ls-money-card">
+      <div class="ls-money-title"><div><span class="ls-money-icon">💰</span><h3>Indian Notes & Coins Counter</h3><p>हर denomination की quantity भरें। Total अपने-आप अपडेट होगा।</p></div><button type="button" class="ls-money-reset" id="lsCashReset">Reset</button></div>
+      <div class="ls-cash-groups">
+        <div><h4>नोट (Banknotes)</h4><div class="ls-denom-grid" id="lsNoteInputs"></div></div>
+        <div><h4>सिक्के (Coins)</h4><div class="ls-denom-grid" id="lsCoinInputs"></div></div>
+      </div>
+      <div class="ls-cash-total"><div><span>Total Cash</span><strong id="lsCashTotal">₹0</strong></div><div><span>Total Pieces</span><strong id="lsCashPieces">0</strong></div></div>
+      <p class="ls-money-note">नोट: ₹2,000 का नोट circulation से वापस लिया गया है, लेकिन अभी legal tender है। ₹50 coin को अलग optional entry के रूप में रखा है।</p>
+    </div>
+    <div class="ls-metal-grid">
+      <div class="ls-money-card ls-metal-card"><div class="ls-money-title"><div><span class="ls-money-icon">🥇</span><h3>Gold Calculator</h3><p>सोने का वजन और आज का प्रति ग्राम भाव डालें।</p></div></div>
+        <label>Weight (grams)<input type="number" min="0" step="0.001" id="lsGoldWeight" placeholder="जैसे 10"></label>
+        <label>Rate per gram (₹)<input type="number" min="0" step="0.01" id="lsGoldRate" placeholder="आज का gold rate"></label>
+        <label>Purity<select id="lsGoldPurity"><option value="24K">24K</option><option value="22K" selected>22K</option><option value="18K">18K</option><option value="14K">14K</option><option value="Custom">Custom / जैसा rate भरा है</option></select></label>
+        <label>Making charges (%)<input type="number" min="0" step="0.01" id="lsGoldMaking" value="0"></label>
+        <label>GST (%)<input type="number" min="0" step="0.01" id="lsGoldGst" value="3"></label>
+        <div class="ls-metal-result"><span>Estimated Gold Value</span><strong id="lsGoldTotal">₹0.00</strong><small id="lsGoldBreakdown">Metal value: ₹0 · Making: ₹0 · GST: ₹0</small></div>
+      </div>
+      <div class="ls-money-card ls-metal-card"><div class="ls-money-title"><div><span class="ls-money-icon">🥈</span><h3>Silver Calculator</h3><p>चाँदी का वजन और प्रति ग्राम भाव डालें।</p></div></div>
+        <label>Weight (grams)<input type="number" min="0" step="0.001" id="lsSilverWeight" placeholder="जैसे 100"></label>
+        <label>Rate per gram (₹)<input type="number" min="0" step="0.01" id="lsSilverRate" placeholder="आज का silver rate"></label>
+        <label>Purity<select id="lsSilverPurity"><option value="999">999 Fine</option><option value="925">925 Sterling</option><option value="800">800</option><option value="Custom">Custom / जैसा rate भरा है</option></select></label>
+        <label>Making charges (%)<input type="number" min="0" step="0.01" id="lsSilverMaking" value="0"></label>
+        <label>GST (%)<input type="number" min="0" step="0.01" id="lsSilverGst" value="3"></label>
+        <div class="ls-metal-result"><span>Estimated Silver Value</span><strong id="lsSilverTotal">₹0.00</strong><small id="lsSilverBreakdown">Metal value: ₹0 · Making: ₹0 · GST: ₹0</small></div>
+      </div>
+    </div>
+    <p class="ls-money-note">Gold/Silver calculator में भाव खुद भरें। यह live market rate नहीं दिखाता। अंतिम बिल में दुकानदार के नियम, wastage, hallmarking और अन्य charges के कारण अंतर हो सकता है।</p>
   </div>
 </section>
 
@@ -2327,6 +2364,24 @@ body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador > *{
     if (all.length !== total) throw new Error('Test incomplete: ' + all.length + '/' + total + ' questions.');
     return all;
   };
+})();
+</script>
+
+<script id="ls-money-tools-script">
+(()=>{
+ const notes=[500,200,100,50,20,10,2000,5,2,1];
+ const coins=[20,10,5,2,1,50];
+ const fmt=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+ const noteBox=document.getElementById('lsNoteInputs'),coinBox=document.getElementById('lsCoinInputs');
+ if(!noteBox||!coinBox)return;
+ function makeDenoms(arr,kind){return arr.map(v=>`<div class="ls-denom-item"><label for="ls${kind}${v}">₹${v} ${kind==='Note'?'note':'coin'}</label><input type="number" min="0" step="1" inputmode="numeric" value="0" id="ls${kind}${v}" data-denom="${v}" aria-label="Quantity of rupees ${v} ${kind.toLowerCase()}s"></div>`).join('')}
+ noteBox.innerHTML=makeDenoms(notes,'Note');coinBox.innerHTML=makeDenoms(coins,'Coin');
+ function updateCash(){let total=0,pieces=0;document.querySelectorAll('#lsNoteInputs input,#lsCoinInputs input').forEach(el=>{let q=Math.max(0,Math.floor(Number(el.value)||0));total+=q*Number(el.dataset.denom);pieces+=q});document.getElementById('lsCashTotal').textContent=fmt(total);document.getElementById('lsCashPieces').textContent=pieces.toLocaleString('en-IN')}
+ document.querySelectorAll('#lsNoteInputs input,#lsCoinInputs input').forEach(el=>el.addEventListener('input',updateCash));
+ document.getElementById('lsCashReset').addEventListener('click',()=>{document.querySelectorAll('#lsNoteInputs input,#lsCoinInputs input').forEach(el=>el.value=0);updateCash()});
+ function metal(prefix){const val=id=>Math.max(0,Number(document.getElementById(prefix+id).value)||0);const weight=val('Weight'),rate=val('Rate'),makingPct=val('Making'),gstPct=val('Gst');const metalValue=weight*rate,making=metalValue*makingPct/100,taxBase=metalValue+making,gst=taxBase*gstPct/100,total=taxBase+gst;document.getElementById(prefix+'Total').textContent=fmt(total);document.getElementById(prefix+'Breakdown').textContent=`Metal value: ${fmt(metalValue)} · Making: ${fmt(making)} · GST: ${fmt(gst)}`}
+ ['lsGold','lsSilver'].forEach(prefix=>{document.querySelectorAll('#'+prefix+'Weight,#'+prefix+'Rate,#'+prefix+'Making,#'+prefix+'Gst').forEach(el=>el.addEventListener('input',()=>metal(prefix)));});
+ updateCash();metal('lsGold');metal('lsSilver');
 })();
 </script>
 </body>
