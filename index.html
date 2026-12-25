@@ -390,6 +390,30 @@ body.ls-page-mode .ls-side-link.active{background:linear-gradient(135deg,#4389f0
 
 
 <style id="learnsetu-mock-upgrade">.ls-question-palette{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}.ls-question-palette button{width:36px;height:36px;padding:0;border:0;border-radius:9px;background:#edf1f7;color:#334155;font-weight:800;cursor:pointer}.ls-question-palette button.answered{background:#d8f5e3;color:#126334}.ls-question-palette button.current{outline:3px solid #1765c1}.ls-question-palette button.marked{background:#fff0c2;color:#7a5300}.test-count-select{width:100%;padding:9px;border:1px solid #d7e0ec;border-radius:9px;margin:8px 0;background:#fff;color:#183153}.mock-progress-note{font-size:12px;color:#64748b;margin-top:8px}</style>
+
+<style id="learnsetu-homepage-refresh">
+:root{--ls-navy:#102746;--ls-blue:#245b9d;--ls-violet:#6558d8;--ls-mint:#21b69a}
+.ls-update-ticker{display:flex;align-items:stretch;min-height:46px;background:#101f3b;color:#fff;overflow:hidden;border-top:1px solid #ffffff12}
+.ls-ticker-label{flex:none;display:flex;align-items:center;gap:9px;padding:0 19px;background:#1c3760;font-size:10px;font-weight:900;letter-spacing:1.2px;z-index:1}
+.ls-live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#32d6a0;box-shadow:0 0 0 4px #32d6a022;flex:none}
+.ls-ticker-window{min-width:0;overflow:hidden;display:flex;align-items:center;flex:1}
+.ls-ticker-track{display:flex;align-items:center;gap:27px;width:max-content;white-space:nowrap;padding-left:22px;animation:lsTickerMove 48s linear infinite;font-size:12px;font-weight:650;color:#e8efff}
+.ls-ticker-track i{font-style:normal;color:#f5bd59}
+.ls-update-ticker:hover .ls-ticker-track{animation-play-state:paused}
+@keyframes lsTickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ls-home-hero{position:relative;isolation:isolate;text-align:left;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:28px;align-items:center;text-align:left;min-height:410px;padding:58px clamp(22px,7vw,100px);overflow:hidden;background:radial-gradient(circle at 82% 22%,#5479c966,transparent 28%),linear-gradient(115deg,#0d203d 0%,#173c6b 54%,#4b4bc1 100%);color:#fff}
+.ls-home-hero:before{content:"";position:absolute;z-index:-1;width:540px;height:540px;border:1px solid #ffffff18;border-radius:50%;right:4%;top:-210px;box-shadow:0 0 0 45px #ffffff08,0 0 0 95px #ffffff06}
+.ls-hero-copy{max-width:680px;position:relative;z-index:1}.ls-hero-kicker{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #ffffff35;border-radius:999px;background:#ffffff12;color:#e7edff;font-size:10px;font-weight:900;letter-spacing:1.5px}
+.ls-home-hero h1{font-size:clamp(38px,5.2vw,66px);line-height:1.05;letter-spacing:-2px;margin:21px 0 16px;font-weight:900}.ls-home-hero h1 span{color:#ffd37c}.ls-home-hero p{max-width:620px;color:#dbe7fb;font-size:16px;line-height:1.8;margin:0 0 23px}
+.ls-hero-actions{display:flex;gap:11px;flex-wrap:wrap}.ls-hero-actions button{width:auto;min-height:47px;padding:12px 18px;border-radius:12px;font-size:13px}.ls-hero-primary{background:#ffcf70;color:#172a49}.ls-hero-primary span{font-size:18px;margin-left:10px}.ls-hero-secondary{background:#ffffff14;color:#fff;border:1px solid #ffffff55}.ls-hero-trust{display:flex;gap:15px;flex-wrap:wrap;margin-top:22px;color:#d8e5fa;font-size:11px;font-weight:650}.ls-hero-trust span{white-space:nowrap}
+.ls-hero-visual{position:relative;min-height:285px;display:grid;place-items:center}.ls-hero-glow{position:absolute;width:245px;height:245px;border-radius:50%;background:#8b8bff55;filter:blur(22px)}.ls-hero-main-card{position:relative;width:min(310px,90%);padding:20px;border:1px solid #ffffff55;border-radius:22px;background:linear-gradient(145deg,#ffffffed,#eef2ffed);color:#182b4a;box-shadow:0 25px 65px #07152f66;transform:rotate(2deg)}.ls-hero-card-top{display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:900;letter-spacing:.8px;color:#52617c}.ls-hero-card-top b{color:#138d70;font-size:9px}.ls-hero-book{display:grid;place-items:center;margin:17px auto 12px;width:84px;height:84px;border-radius:24px;background:linear-gradient(145deg,#e7e7ff,#d9f5f0);font-size:43px}.ls-hero-main-card h3{font-size:20px;line-height:1.2}.ls-hero-main-card p{color:#66728a;font-size:12px;margin:6px 0 14px}.ls-hero-progress{height:7px;border-radius:20px;background:#e4e8f2;overflow:hidden}.ls-hero-progress span{display:block;width:72%;height:100%;border-radius:20px;background:linear-gradient(90deg,#6558d8,#21b69a)}.ls-hero-main-card small{display:block;margin-top:8px;color:#6c7890;font-size:10px}.ls-float-chip{position:absolute;padding:11px 14px;border:1px solid #ffffff55;border-radius:13px;background:#ffffffed;color:#23375a;font-size:11px;font-weight:900;box-shadow:0 12px 28px #07152f44;white-space:nowrap}.ls-chip-one{top:23px;right:0}.ls-chip-two{bottom:20px;left:0}
+.ls-home-shortcuts{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1160px;margin:-1px auto 0;padding:0 22px 25px}.ls-home-shortcuts a{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:14px 13px;background:#fff;border:1px solid #e7eaf3;border-radius:14px;box-shadow:0 8px 24px #172b4d0b;text-decoration:none;color:#1d2d49;transition:transform .18s,border-color .18s}.ls-home-shortcuts a:hover{transform:translateY(-3px);border-color:#aaa4f2}.ls-home-shortcuts a>span{grid-row:span 2;font-size:25px}.ls-home-shortcuts b{font-size:12px}.ls-home-shortcuts small{font-size:10px;color:#7b8497}
+@media(max-width:850px){.ls-home-hero{grid-template-columns:1fr minmax(220px,.65fr);padding:44px 5%;gap:12px}.ls-hero-visual{min-height:240px}.ls-home-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.ls-update-ticker{min-height:42px}.ls-ticker-label{padding:0 10px;font-size:9px}.ls-ticker-track{font-size:11px;gap:18px;animation-duration:38s}.ls-home-hero{grid-template-columns:1fr;padding:36px 6% 30px;min-height:0}.ls-home-hero h1{font-size:clamp(38px,11vw,52px);letter-spacing:-1.5px;margin:17px 0 12px}.ls-home-hero p{font-size:14px}.ls-hero-visual{min-height:225px;margin-top:5px}.ls-hero-main-card{width:min(290px,82%)}.ls-chip-one{right:2%;top:12px}.ls-chip-two{left:1%;bottom:10px}.ls-hero-trust{gap:8px 12px;font-size:10px}.ls-home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 13px 20px;gap:8px}.ls-home-shortcuts a{padding:11px 9px}.ls-home-shortcuts b{font-size:11px}.ls-home-shortcuts small{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.ls-ticker-track{animation:none}.ls-home-shortcuts a{transition:none}}
+/* Social/contact side rail intentionally removed; the study voice dock remains available. */
+</style>
+
 </head>
 <body>
 <header class="site-header">
@@ -447,11 +471,44 @@ body.ls-page-mode .ls-side-link.active{background:linear-gradient(135deg,#4389f0
  <p class="search-hint">Type and press Enter, click 🔍, or tap 🎙️ to search all LearnSetu content.</p>
 </div>
 
-<div class="hero" id="home">
-  <h1>Learn Today. <span>Lead Tomorrow.</span></h1>
-  <p>Learn new skills, prepare for college and competitive exams, and practise with online tests on LearnSetu.</p>
-  <button class="primary" onclick="openAuth('signup')">Start Learning</button>
-  <button class="light" onclick="document.querySelector('#tests').scrollIntoView({behavior:'smooth'})">Explore LearnSetu Mock Tests</button>
+<div class="ls-update-ticker" role="region" aria-label="LearnSetu updates">
+  <div class="ls-ticker-label"><span class="ls-live-dot"></span> LEARNSETU UPDATES</div>
+  <div class="ls-ticker-window"><div class="ls-ticker-track">
+    <span>📢 SSC • Railway • Defence exam preparation in one place</span><i>✦</i>
+    <span>📝 Practice mock tests and review your performance</span><i>✦</i>
+    <span>🎓 Explore AKTU B.Tech and college learning resources</span><i>✦</i>
+    <span>🤖 Ask LearnSetu AI your study doubts in Hindi or English</span><i>✦</i>
+    <span>📰 Visit the Daily Current Affairs Study Desk</span><i>✦</i>
+    <span>📢 SSC • Railway • Defence exam preparation in one place</span><i>✦</i>
+    <span>📝 Practice mock tests and review your performance</span><i>✦</i>
+    <span>🎓 Explore AKTU B.Tech and college learning resources</span><i>✦</i>
+    <span>🤖 Ask LearnSetu AI your study doubts in Hindi or English</span><i>✦</i>
+    <span>📰 Visit the Daily Current Affairs Study Desk</span><i>✦</i>
+  </div></div>
+</div>
+<div class="hero ls-home-hero" id="home">
+  <div class="ls-hero-copy">
+    <span class="ls-hero-kicker"><span class="ls-live-dot"></span> YOUR LEARNING • YOUR FUTURE</span>
+    <h1>Prepare smarter.<br><span>Achieve bigger.</span></h1>
+    <p>SSC, Railway, college studies, skill courses aur daily current affairs — apni preparation ko ek organised learning space mein aage badhao.</p>
+    <div class="ls-hero-actions">
+      <button class="ls-hero-primary" onclick="document.querySelector('#examFolders').scrollIntoView({behavior:'smooth'})">Explore Study Folders <span>→</span></button>
+      <button class="ls-hero-secondary" onclick="document.querySelector('#tests').scrollIntoView({behavior:'smooth'})">Start Mock Practice</button>
+    </div>
+    <div class="ls-hero-trust"><span>✓ Hindi & English learning</span><span>✓ Practice-focused</span><span>✓ Mobile friendly</span></div>
+  </div>
+  <div class="ls-hero-visual" aria-label="LearnSetu study dashboard illustration">
+    <div class="ls-hero-glow"></div>
+    <div class="ls-hero-main-card"><div class="ls-hero-card-top"><span>✦ LEARNSETU STUDY SPACE</span><b>● READY</b></div><div class="ls-hero-book">📚</div><h3>Your next chapter starts here.</h3><p>Learn · Practise · Improve</p><div class="ls-hero-progress"><span></span></div><small>Make today count</small></div>
+    <div class="ls-float-chip ls-chip-one">🎯 Mock Tests</div><div class="ls-float-chip ls-chip-two">🤖 AI Study Help</div>
+  </div>
+</div>
+<div class="ls-home-shortcuts" aria-label="Quick study shortcuts">
+  <a href="#tests"><span>📝</span><b>Mock Tests</b><small>Practice & analyse</small></a>
+  <a href="#notes"><span>📚</span><b>Notes Library</b><small>Read and revise</small></a>
+  <a href="#current-affairs"><span>📰</span><b>Current Affairs</b><small>Daily study desk</small></a>
+  <a href="#ai-doubt"><span>🤖</span><b>AI Doubt Solver</b><small>Ask your question</small></a>
+  <a href="#courses"><span>🎓</span><b>Explore Courses</b><small>Build new skills</small></a>
 </div>
 
 <section class="welcome-strip" id="examFolders">
@@ -1474,13 +1531,7 @@ updateAccount();
 
 </script>
 <!-- LearnSetu floating study voice controls: reads the open lesson and opens spoken searches -->
-<div class="ls-social-rail" aria-label="LearnSetu social shortcuts">
- <a href="https://wa.me/919140457180" target="_blank" rel="noopener noreferrer" title="WhatsApp chat" aria-label="WhatsApp chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.7 9.7 0 0 1-4.9-1.3l-.4-.2-3.6 1 1-3.5-.2-.4A9.7 9.7 0 1 1 12 21Zm5.3-7.3c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a11 11 0 0 0 4.3 3.8c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4s-.2-.2-.5-.4Z"/></svg></a>
- <a href="tel:+919140457180" title="Call LearnSetu" aria-label="Call LearnSetu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11 11 0 0 0 3.4.5 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17.8 17.8 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .5 3.4 1 1 0 0 1-.2 1Z"/></svg></a>
- <a href="https://www.instagram.com/mrcreatorpun/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7Zm5 2.3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Zm5.8-3.2a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6Z"/></svg></a>
- <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6Z"/></svg></a>
- <a href="https://t.me/" target="_blank" rel="noopener noreferrer" title="Telegram" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m21.8 3.2-3.3 17.1c-.2 1.2-.9 1.5-1.9.9l-5.2-3.8-2.5 2.4c-.3.3-.5.5-1 .5l.4-5.3 9.7-8.8c.4-.4-.1-.6-.6-.2L5.4 13.6.3 12c-1.1-.3-1.1-1 .2-1.5L20.4 2.8c.9-.3 1.7.2 1.4.4Z"/></svg></a>
-</div>
+
 <div class="ls-voice-dock" aria-label="LearnSetu voice study tools">
  <div class="ls-voice-status" id="lsVoiceStatus" role="status">📢 Notes सुनने या बोलकर course खोजने के लिए चुनें।</div>
  <button type="button" id="lsReadLesson" title="Read current notes aloud" aria-label="Read notes aloud">🔊 <span class="ls-voice-label">सुनें</span></button>
