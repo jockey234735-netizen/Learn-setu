@@ -472,6 +472,111 @@ footer a,footer a:visited{color:#2459a6!important;font-weight:700!important;text
 }
 </style>
 
+<style id="learnsetu-professional-refresh">
+
+/* LearnSetu Professional UI refresh — visual layer only; existing app logic preserved */
+:root{
+ --ls-ink:#172b49;--ls-muted:#65758b;--ls-primary:#2857a4;--ls-primary-2:#3b73c8;
+ --ls-accent:#16a39a;--ls-surface:#ffffff;--ls-page:#f3f6fb;--ls-border:#dfe7f1;
+ --ls-shadow:0 10px 28px rgba(24,48,82,.08);--ls-radius:18px;
+}
+html{scroll-behavior:smooth}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;background:var(--ls-page)!important;color:var(--ls-ink)!important;line-height:1.55;}
+button,a,input,textarea,select{font:inherit}
+button,a,[role="button"],summary{ -webkit-tap-highlight-color:transparent }
+button{transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease;cursor:pointer}
+button:hover:not(:disabled){transform:translateY(-1px)}
+button:active:not(:disabled){transform:translateY(0)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #80b5ff!important;outline-offset:2px!important}
+a{transition:color .18s ease,background-color .18s ease}
+input,textarea,select{color:#1d3150}
+::selection{background:#cfe0ff;color:#15315a}
+.site-header{background:linear-gradient(110deg,#102746,#173c69)!important;border-bottom:1px solid #345477!important;box-shadow:0 5px 20px rgba(12,34,65,.14)!important}
+.site-header nav a{border-radius:10px!important}
+.site-header nav a:hover{background:#ffffff18!important}
+.logo{letter-spacing:-.6px}
+section:not(.ai-doubt-section){scroll-margin-top:90px}
+.course,.feature,.test-card,.quick-card,.folder-card,.note-card,.ls-hub-card,.ls-pw-card{border:1px solid var(--ls-border)!important;border-radius:17px!important;box-shadow:var(--ls-shadow)!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.course:hover,.feature:hover,.test-card:hover,.quick-card:hover,.folder-card:hover,.note-card:hover,.ls-hub-card:hover,.ls-pw-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(24,48,82,.12)!important;border-color:#c7d8ef!important}
+.primary,.course button,.test-card button{border-radius:11px!important}
+input,textarea,select{border-radius:11px}
+/* Sidebar desktop collapse control */
+#lsSidebar{transition:width .24s ease,transform .24s ease!important}
+#lsSidebar .ls-sidebar-toggle{width:100%;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;margin:0 0 7px;border-radius:11px;border:1px solid #ffffff25;background:#ffffff12;color:#eef5ff;font-weight:800;font-size:12px;box-shadow:none}
+#lsSidebar .ls-sidebar-toggle:hover{background:#ffffff20;box-shadow:0 5px 14px #06152c40}
+#lsSidebar .ls-sidebar-toggle .ls-toggle-arrow{font-size:19px;line-height:1;transition:transform .22s ease}
+body.ls-sidebar-collapsed{--ls-sidebar-width:76px!important}
+body.ls-sidebar-collapsed #lsSidebar{width:76px!important;padding:18px 9px!important;overflow-x:hidden}
+body.ls-sidebar-collapsed #lsSidebar .ls-side-brand{justify-content:center;padding:6px 0 18px!important}
+body.ls-sidebar-collapsed #lsSidebar .ls-side-brand>span:not(.ls-brand-mark),
+body.ls-sidebar-collapsed #lsSidebar .ls-side-label,
+body.ls-sidebar-collapsed #lsSidebar .ls-side-link .ls-link-label{display:none!important}
+body.ls-sidebar-collapsed #lsSidebar .ls-side-link{justify-content:center!important;padding:12px 5px!important;min-height:46px!important;font-size:0!important;gap:0!important}
+body.ls-sidebar-collapsed #lsSidebar .ls-side-link>span:first-child{font-size:19px!important;width:auto!important;flex:0 0 auto!important}
+body.ls-sidebar-collapsed #lsSidebar .ls-sidebar-toggle{justify-content:center;padding:8px 4px}
+body.ls-sidebar-collapsed #lsSidebar .ls-sidebar-toggle .ls-toggle-text{display:none}
+body.ls-sidebar-collapsed #lsSidebar .ls-sidebar-toggle .ls-toggle-arrow{transform:rotate(180deg)}
+body.ls-sidebar-collapsed #lsSidebar .ls-side-bottom{padding-left:0;padding-right:0}
+@media(max-width:850px){body{padding-left:0!important}body.ls-sidebar-collapsed{--ls-sidebar-width:248px!important}body.ls-sidebar-collapsed #lsSidebar{width:min(290px,86vw)!important;padding:22px 13px 18px!important}body.ls-sidebar-collapsed #lsSidebar .ls-side-brand>span:not(.ls-brand-mark),body.ls-sidebar-collapsed #lsSidebar .ls-side-label,body.ls-sidebar-collapsed #lsSidebar .ls-side-link .ls-link-label{display:initial!important}body.ls-sidebar-collapsed #lsSidebar .ls-side-link{justify-content:flex-start!important;font-size:13px!important;gap:12px!important}body.ls-sidebar-collapsed #lsSidebar .ls-side-link>span:first-child{font-size:17px!important;width:21px!important}}
+/* AI Tutor: clean split layout, lighter composer, accessible voice controls */
+#aiPanel.ai-face-panel{width:min(1160px,calc(100vw - 36px))!important;height:min(850px,calc(100dvh - 36px))!important;border:1px solid #d9e4f1!important;border-radius:22px!important;background:#f7f9fd!important;box-shadow:0 28px 90px rgba(8,24,48,.28)!important;overflow:hidden!important}
+#aiPanel .ai-face-head{background:linear-gradient(110deg,#173b69,#285b9e)!important;padding:16px 22px!important;min-height:94px}
+#aiPanel .ai-head-main strong{font-size:19px!important;letter-spacing:-.25px}
+#aiPanel .ai-head-main p{font-size:12px;color:#dce9fb!important}
+#aiPanel .ai-back-site{min-height:34px!important;padding:7px 12px!important;border-radius:9px!important;background:#ffffff18!important;font-size:12px!important}
+#aiPanel .ai-face-layout{grid-template-columns:minmax(270px,.78fr) minmax(420px,1.22fr)!important;gap:16px!important;padding:16px!important;min-height:0!important;overflow:hidden!important}
+#aiPanel .ai-avatar-stage{min-height:360px!important;border:1px solid #314f7d!important;border-radius:18px!important;background:radial-gradient(circle at 50% 34%,#476c9f 0,#244b7c 48%,#17304f 100%)!important;box-shadow:inset 0 1px 0 #ffffff18!important}
+#aiPanel .ai-avatar-label{top:16px!important;left:16px!important;right:16px!important;font-size:13px!important}
+#aiPanel .ai-avatar-glow{width:220px!important;height:220px!important;top:74px!important}
+#aiPanel .ai-human-avatar{width:min(84%,300px)!important;margin-top:28px!important;filter:drop-shadow(0 16px 20px #06172c55)!important;transform:none!important}
+#aiPanel .ai-speaking-bars{margin-top:2px}
+#aiPanel .ai-avatar-caption{color:#dce9fb!important;font-size:12px!important}
+#aiPanel .ai-chat-column,#aiPanel .ai-chat-stage{min-width:0;min-height:0}
+#aiPanel .ai-messages{background:#fff!important;border:1px solid #e0e8f2!important;border-radius:16px!important;padding:18px!important;box-shadow:0 5px 18px rgba(22,48,82,.04)!important}
+#aiPanel .ai-bubble{max-width:90%!important;padding:12px 15px!important;border-radius:14px!important;font-size:14px!important;line-height:1.65!important}
+#aiPanel .ai-bubble.bot{background:#eef4fb!important;color:#203a5c!important;border:1px solid #e1eaf5!important}
+#aiPanel .ai-bubble.user{background:#285ca4!important;color:#fff!important}
+#aiPanel .ai-tools{display:flex!important;align-items:center!important;gap:9px!important;flex-wrap:wrap!important;padding:12px 14px!important;background:#f7f9fd!important;border:0!important}
+#aiPanel .ai-tools button,#aiPanel #aiListenToggle,#aiPanel #aiStopVoice{min-height:40px!important;padding:9px 14px!important;border-radius:10px!important;background:#eaf1fa!important;color:#254c7c!important;border:1px solid #d5e1f0!important;font-size:12px!important;font-weight:800!important}
+#aiPanel #aiListenToggle[aria-pressed="true"]{background:#e7f7f2!important;color:#087b67!important;border-color:#bce9dc!important}
+#aiPanel #aiVoiceLanguage{min-height:40px!important;padding:8px 34px 8px 12px!important;border:1px solid #d5e1f0!important;border-radius:10px!important;background:#fff!important;color:#203a5c!important;font-weight:700!important}
+#aiPanel .ai-status{background:#f7f9fd!important;color:#65758b!important;border-top:1px solid #e5ebf3!important;padding:9px 14px!important;font-size:11px!important}
+#aiPanel .ai-face-compose{display:grid!important;grid-template-columns:58px minmax(0,1fr) 100px!important;align-items:stretch!important;gap:10px!important;padding:13px!important;background:#fff!important;border:1px solid #dce6f1!important;border-radius:16px!important;box-shadow:0 6px 20px rgba(24,48,82,.06)!important}
+#aiPanel .ai-face-compose textarea,#aiPanel #aiInput{width:100%!important;min-height:58px!important;max-height:170px!important;resize:vertical!important;padding:15px 16px!important;border:1px solid #d6e1ee!important;border-radius:12px!important;background:#f7f9fc!important;color:#1b3150!important;font-size:14px!important;line-height:1.55!important;box-shadow:none!important;outline:none!important}
+#aiPanel .ai-face-compose textarea::placeholder{color:#8796aa!important;opacity:1}
+#aiPanel .ai-face-compose textarea:focus{background:#fff!important;border-color:#6d9bd6!important;box-shadow:0 0 0 3px #3d79c51a!important}
+#aiPanel #aiMic{width:58px!important;min-width:58px!important;min-height:58px!important;display:grid!important;place-items:center!important;border-radius:14px!important;background:#e8f1fc!important;color:#235a9b!important;border:1px solid #cbdcf0!important;font-size:25px!important;box-shadow:none!important}
+#aiPanel #aiMic:hover{background:#dceafd!important;border-color:#9dbde2!important}
+#aiPanel #aiMic.listening{background:#fff0f0!important;color:#c83242!important;border-color:#f0b8be!important;box-shadow:0 0 0 4px #e24b5b18!important;animation:aiMicPulse 1s infinite}
+#aiPanel #aiSend{min-width:100px!important;min-height:58px!important;padding:12px 16px!important;border-radius:12px!important;background:linear-gradient(135deg,#285ca4,#3678c8)!important;color:#fff!important;border:1px solid #285ca4!important;font-size:14px!important;font-weight:850!important;box-shadow:0 5px 13px #285ca42b!important}
+#aiPanel #aiSend:hover{background:linear-gradient(135deg,#214e8d,#2c68b3)!important}
+#aiPanel .ai-head-actions button{width:38px!important;height:38px!important;border-radius:10px!important;background:#ffffff18!important;color:#fff!important;border:1px solid #ffffff38!important}
+#aiPanel .ai-live-dot{font-size:12px!important}
+@media(max-width:850px){#aiPanel.ai-face-panel{width:calc(100vw - 16px)!important;height:calc(100dvh - 16px)!important}#aiPanel .ai-face-layout{grid-template-columns:1fr!important;grid-template-rows:minmax(170px,28vh) minmax(0,1fr)!important;overflow:auto!important;padding:10px!important;gap:10px!important}#aiPanel .ai-avatar-stage{min-height:170px!important}#aiPanel .ai-human-avatar{width:min(44%,190px)!important;margin-top:22px!important}#aiPanel .ai-face-compose{grid-template-columns:52px minmax(0,1fr) 78px!important;gap:7px!important;padding:9px!important}#aiPanel #aiMic{width:52px!important;min-width:52px!important;min-height:54px!important}#aiPanel #aiSend{min-width:78px!important;min-height:54px!important;padding:8px!important}#aiPanel .ai-face-compose textarea{min-height:54px!important;font-size:14px!important}}
+@media(max-width:520px){#aiPanel .ai-face-head{padding:12px 14px!important}#aiPanel .ai-head-main strong{font-size:15px!important}#aiPanel .ai-head-main p{font-size:11px!important}#aiPanel .ai-tools{gap:6px!important;padding:8px!important}#aiPanel .ai-tools button,#aiPanel #aiListenToggle,#aiPanel #aiStopVoice,#aiPanel #aiVoiceLanguage{min-height:36px!important;padding:7px 9px!important;font-size:11px!important}#aiPanel .ai-face-compose{grid-template-columns:48px minmax(0,1fr) 66px!important}#aiPanel #aiMic{width:48px!important;min-width:48px!important;min-height:50px!important;font-size:22px!important}#aiPanel #aiSend{min-width:66px!important;min-height:50px!important;font-size:12px!important}#aiPanel .ai-human-avatar{width:min(48%,160px)!important}}
+/* Footer like a polished product site */
+footer{background:linear-gradient(115deg,#102746,#173b66)!important;color:#eef5ff!important;padding:30px 22px 24px!important;border-top:1px solid #2b4e78!important;text-align:center!important}
+footer h2{font-size:23px!important;letter-spacing:-.5px;color:#fff!important;margin-bottom:2px}
+footer p{color:#d7e4f5!important;font-size:13px!important;margin:5px 0!important}
+footer a{color:#fff!important;text-decoration:none!important}
+footer a:hover{text-decoration:underline!important;color:#a9d5ff!important}
+footer .ls-footer-links{display:flex;justify-content:center;align-items:center;gap:9px 18px;flex-wrap:wrap;margin:17px auto 12px;max-width:900px}
+footer .ls-footer-links button,footer .ls-footer-links a{background:transparent!important;border:0!important;color:#e8f1ff!important;padding:5px 3px!important;font-size:12px!important;font-weight:750!important;text-decoration:none!important}
+footer .ls-footer-links button:hover,footer .ls-footer-links a:hover{color:#8fd5ff!important;text-decoration:underline!important}
+footer .ls-footer-copy{border-top:1px solid #ffffff20;padding-top:13px;margin-top:10px!important;font-size:12px!important;color:#c8d8ec!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* AI conversation panel structure */
+#aiPanel .ai-conversation{display:flex!important;flex-direction:column!important;min-width:0!important;min-height:0!important;overflow:hidden!important;background:#fff!important;border:1px solid #e0e8f2!important;border-radius:16px!important;padding:12px!important;box-shadow:0 5px 18px rgba(22,48,82,.04)!important}
+#aiPanel .ai-conversation-title{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;padding:3px 3px 10px!important;border-bottom:1px solid #e8eef5!important}
+#aiPanel .ai-conversation-title strong{font-size:14px!important;color:#203a5c!important}
+#aiPanel .ai-conversation-title small{display:block!important;font-size:11px!important;color:#7b8ba0!important}
+#aiPanel .ai-clear-btn{min-height:34px!important;padding:7px 10px!important;border-radius:9px!important;background:#f1f5fa!important;color:#526982!important;border:1px solid #e0e8f1!important;font-size:11px!important}
+#aiPanel .ai-messages{flex:1!important;min-height:130px!important}
+#aiPanel .ai-call-controls{padding:10px 16px 12px!important;background:#f7f9fd!important;border-top:1px solid #e4ebf4!important}
+#aiPanel .ai-privacy-note{display:block!important;text-align:center!important;color:#7a8ba0!important;font-size:10px!important;padding:7px 10px 0!important}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -505,7 +610,6 @@ footer a,footer a:visited{color:#2459a6!important;font-weight:700!important;text
 
 <aside class="ls-sidebar" id="lsSidebar" aria-label="LearnSetu main navigation">
  <div class="ls-side-brand"><span class="ls-brand-mark">LS</span><span><b>LearnSetu</b><small>Learn · Grow · Succeed</small></span></div>
- <button type="button" id="lsSidebarToggle" class="ls-sidebar-toggle" aria-label="Collapse tools" aria-expanded="true" title="Hide tools">‹</button>
  <div class="ls-side-label">WORKSPACE</div>
  <a class="ls-side-link active" href="#home" data-page="home"><span>⌂</span> Dashboard</a>
  <div class="ls-side-label">LEARNING</div>
@@ -704,18 +808,18 @@ footer a,footer a:visited{color:#2459a6!important;font-weight:700!important;text
 
 <section><div class="cta"><h2>Start Your Learning Journey</h2><p>Create your free account with LearnSetu.</p><button class="light" onclick="openAuth('signup')">Create Free Account</button></div></section>
 
-<footer>
-  <h2>LearnSetu</h2><p>Learn, Grow, Succeed.</p>
-  <p>Website Owner: Vipin Kumar Upadhyay</p>
-  <p>WhatsApp: <a style="color:white" href="https://wa.me/919140457180">9140457180</a> | <a style="color:white" href="https://wa.me/919236149221">9236149221</a></p>
-  <nav class="ls-footer-links" aria-label="Footer links">
-   <a href="#terms" data-footer-view="terms">Terms</a>
-   <a href="#privacy" data-footer-view="privacy">Privacy Policy</a>
-   <a href="#refund" data-footer-view="refund">Refund Policy</a>
-   <a href="https://pib.gov.in/" target="_blank" rel="noopener">Govt. Information Sources</a>
-   <a href="https://wa.me/919140457180" target="_blank" rel="noopener">Help · 24×7</a>
-  </nav>
-  <p>© 2026 LearnSetu. All rights reserved.</p>
+<footer id="learnsetuFooter">
+<h2>LearnSetu</h2><p>Learn, Grow, Succeed.</p>
+<p>Website Owner: Vipin Kumar Upadhyay</p>
+<p>WhatsApp: <a href="https://wa.me/919140457180" target="_blank" rel="noopener">9140457180</a> | <a href="https://wa.me/919236149221" target="_blank" rel="noopener">9236149221</a></p>
+<div class="ls-footer-links" aria-label="Footer links">
+<button type="button" data-profile-view="terms">Terms &amp; Conditions</button>
+<button type="button" data-profile-view="privacy">Privacy Policy</button>
+<button type="button" data-profile-view="refund">Refund Policy</button>
+<a href="#govHub">Govt. Information Sources</a>
+<a href="https://wa.me/919140457180" target="_blank" rel="noopener">Help · 24×7</a>
+</div>
+<p class="ls-footer-copy">© 2026 LearnSetu. All rights reserved.</p>
 </footer>
 
 <div class="modal course-reader" id="courseModal"><div class="modal-box">
@@ -1450,9 +1554,6 @@ function downloadTestReport(report,questions,userAnswers){
 
 
 
-
-
-
 </body></html>`);w.document.close();
 }
 
@@ -1649,7 +1750,13 @@ updateAccount();
 
 </script>
 <!-- LearnSetu floating study voice controls: reads the open lesson and opens spoken searches -->
-<div class="ls-social-rail" aria-label="LearnSetu WhatsApp contact"><a href="https://wa.me/919140457180" target="_blank" rel="noopener noreferrer" title="WhatsApp chat" aria-label="WhatsApp chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.7 9.7 0 0 1-4.9-1.3l-.4-.2-3.6 1 1-3.5-.2-.4A9.7 9.7 0 1 1 12 21Zm5.3-7.3c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a11 11 0 0 0 4.3 3.8c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4s-.2-.2-.5-.4Z"/></svg></a></div>
+<div class="ls-social-rail" aria-label="LearnSetu social shortcuts">
+ <a href="https://wa.me/919140457180" target="_blank" rel="noopener noreferrer" title="WhatsApp chat" aria-label="WhatsApp chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.7 9.7 0 0 1-4.9-1.3l-.4-.2-3.6 1 1-3.5-.2-.4A9.7 9.7 0 1 1 12 21Zm5.3-7.3c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a11 11 0 0 0 4.3 3.8c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4s-.2-.2-.5-.4Z"/></svg></a>
+ <a href="tel:+919140457180" title="Call LearnSetu" aria-label="Call LearnSetu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11 11 0 0 0 3.4.5 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17.8 17.8 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .5 3.4 1 1 0 0 1-.2 1Z"/></svg></a>
+ <a href="https://www.instagram.com/mrcreatorpun/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7Zm5 2.3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Zm5.8-3.2a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6Z"/></svg></a>
+ <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6Z"/></svg></a>
+ <a href="https://t.me/" target="_blank" rel="noopener noreferrer" title="Telegram" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m21.8 3.2-3.3 17.1c-.2 1.2-.9 1.5-1.9.9l-5.2-3.8-2.5 2.4c-.3.3-.5.5-1 .5l.4-5.3 9.7-8.8c.4-.4-.1-.6-.6-.2L5.4 13.6.3 12c-1.1-.3-1.1-1 .2-1.5L20.4 2.8c.9-.3 1.7.2 1.4.4Z"/></svg></a>
+</div>
 <div class="ls-voice-dock" aria-label="LearnSetu voice study tools">
  <div class="ls-voice-status" id="lsVoiceStatus" role="status">📢 Notes सुनने या बोलकर course खोजने के लिए चुनें।</div>
  <button type="button" id="lsReadLesson" title="Read current notes aloud" aria-label="Read notes aloud">🔊 <span class="ls-voice-label">सुनें</span></button>
@@ -2443,78 +2550,44 @@ body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador > *{
  $('baStart').addEventListener('click',start);$('baAgain').addEventListener('click',start);$('baNext').addEventListener('click',next);$('baQuit').addEventListener('click',finish);$('baCategories').addEventListener('click',e=>{let b=e.target.closest('[data-cat]');if(!b||active)return;category=b.dataset.cat;document.querySelectorAll('#baCategories .ba-cat').forEach(x=>x.classList.toggle('active',x===b));$('baQuestion').textContent=category+' battle selected. Ready?';$('baOptions').innerHTML='<button class="ba-option" disabled>Press Start Battle to begin.</button>';});stats();
 })();
 </script>
-<style id="learnsetu-reference-layout-update">
-/* Sidebar expand/collapse like the reference interface */
-:root{--ls-sidebar-open:248px;--ls-sidebar-closed:66px}
-body{padding-left:var(--ls-sidebar-open)!important;transition:padding-left .22s ease}
-#lsSidebar{width:var(--ls-sidebar-open)!important;transition:width .22s ease,transform .25s ease!important;overflow-x:hidden!important;box-sizing:border-box!important}
-#lsSidebar .ls-sidebar-toggle{position:sticky;top:8px;align-self:flex-end;z-index:5;flex:0 0 auto;width:28px;height:34px;margin:-4px -4px 2px 0;border:1px solid #ffffff35;border-radius:10px;background:#ffffff16;color:#fff;font-size:25px;line-height:1;cursor:pointer}
-#lsSidebar .ls-sidebar-toggle:hover{background:#ffffff2b}
-#lsSidebar .ls-side-link{white-space:nowrap;overflow:hidden;min-height:40px;display:flex;align-items:center;gap:11px}
-#lsSidebar .ls-side-link>span{width:22px;min-width:22px;text-align:center;font-size:17px}
-#lsSidebar .ls-side-label{white-space:nowrap}
-body.ls-sidebar-collapsed{padding-left:var(--ls-sidebar-closed)!important}
-body.ls-sidebar-collapsed #lsSidebar{width:var(--ls-sidebar-closed)!important;padding-left:9px!important;padding-right:9px!important}
-body.ls-sidebar-collapsed #lsSidebar .ls-side-brand{justify-content:center;padding:8px 0 14px!important}
-body.ls-sidebar-collapsed #lsSidebar .ls-side-brand>span:last-child,
-body.ls-sidebar-collapsed #lsSidebar .ls-side-label,
-body.ls-sidebar-collapsed #lsSidebar .ls-side-link{font-size:0!important}
-body.ls-sidebar-collapsed #lsSidebar .ls-side-link{justify-content:center;padding:9px 0!important;margin:3px 0!important;gap:0!important}
-body.ls-sidebar-collapsed #lsSidebar .ls-side-link>span{font-size:18px!important;width:100%;min-width:100%}
-body.ls-sidebar-collapsed #lsSidebar .ls-sidebar-toggle{align-self:center;margin:0 0 8px;transform:rotate(180deg)}
-/* Only WhatsApp remains in the floating side dock */
-.ls-social-rail{right:18px!important;top:auto!important;bottom:28px!important;gap:0!important}
-.ls-social-rail a{width:52px!important;height:52px!important;border-radius:50%!important;background:#16a765!important;color:#fff!important;animation:none!important;box-shadow:0 8px 22px #102b2340!important}
-.ls-social-rail a:hover{background:#128c56!important;color:#fff!important}
-.ls-voice-dock{display:none!important}
-/* Footer inspired by the supplied reference: clear links, no harsh black */
-footer{background:linear-gradient(110deg,#10213b,#183454)!important;color:#eef4ff!important;padding:22px 24px!important;border-top:1px solid #38516e!important}
-footer h2,footer p{color:#eef4ff!important}
-footer a,footer a:visited{color:#f6d27a!important}
-.ls-footer-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px 22px;margin:14px auto 12px}
-.ls-footer-links a{font-size:13px;font-weight:650;text-decoration:none!important;white-space:nowrap}
-.ls-footer-links a:hover{text-decoration:underline!important;color:#fff!important}
-@media(max-width:850px){
- body,body.ls-sidebar-collapsed{padding-left:0!important}
- #lsSidebar{width:min(290px,86vw)!important}
- #lsSidebar .ls-sidebar-toggle{display:none}
- body.ls-sidebar-collapsed #lsSidebar{width:min(290px,86vw)!important}
-}
-@media(max-width:600px){.ls-footer-links{gap:9px 14px}.ls-footer-links a{font-size:12px}.ls-social-rail{right:12px!important;bottom:18px!important}.ls-social-rail a{width:46px!important;height:46px!important}}
-</style>
-<script id="learnsetu-sidebar-collapse-controller">
-(function(){
+<script id="learnsetu-professional-ui-script">
+(()=>{
  const sidebar=document.getElementById('lsSidebar');
- const toggle=document.getElementById('lsSidebarToggle');
- if(!sidebar||!toggle)return;
- const key='learnsetu-sidebar-collapsed';
- function setCollapsed(value){
-   document.body.classList.toggle('ls-sidebar-collapsed',value);
-   toggle.setAttribute('aria-expanded',String(!value));
-   toggle.setAttribute('aria-label',value?'Expand tools':'Collapse tools');
-   toggle.title=value?'Show all tools':'Hide tools';
-   toggle.textContent=value?'›':'‹';
+ if(sidebar && !sidebar.querySelector('.ls-sidebar-toggle')){
+   const toggle=document.createElement('button');
+   toggle.type='button'; toggle.className='ls-sidebar-toggle';
+   toggle.setAttribute('aria-label','Collapse sidebar'); toggle.setAttribute('aria-expanded','true');
+   toggle.innerHTML='<span class="ls-toggle-text">Collapse menu</span><span class="ls-toggle-arrow" aria-hidden="true">‹</span>';
+   const brand=sidebar.querySelector('.ls-side-brand');
+   if(brand) brand.insertAdjacentElement('afterend',toggle); else sidebar.prepend(toggle);
+   toggle.addEventListener('click',()=>{
+     if(window.matchMedia('(max-width: 850px)').matches){
+       sidebar.classList.toggle('open');
+       return;
+     }
+     const collapsed=document.body.classList.toggle('ls-sidebar-collapsed');
+     toggle.setAttribute('aria-expanded',String(!collapsed));
+     toggle.setAttribute('aria-label',collapsed?'Expand sidebar':'Collapse sidebar');
+     const label=toggle.querySelector('.ls-toggle-text'); if(label) label.textContent=collapsed?'Expand menu':'Collapse menu';
+     const arrow=toggle.querySelector('.ls-toggle-arrow'); if(arrow) arrow.textContent=collapsed?'›':'‹';
+   });
  }
- let saved=false;try{saved=localStorage.getItem(key)==='true'}catch(e){}
- setCollapsed(saved);
- toggle.addEventListener('click',function(){
-   const collapsed=!document.body.classList.contains('ls-sidebar-collapsed');
-   setCollapsed(collapsed);
-   try{localStorage.setItem(key,String(collapsed))}catch(e){}
- });
- // Footer policy shortcuts use the existing account drawer when available.
- document.querySelectorAll('[data-footer-view]').forEach(link=>{
-   link.addEventListener('click',function(e){
-     e.preventDefault();
-     const view=this.dataset.footerView;
-     const target=document.querySelector('[data-profile-view="'+view+'"]');
-     if(target) target.click();
-     else if(view==='terms'||view==='privacy'||view==='refund'){
-       const drawer=document.getElementById('profileDrawer');
-       if(drawer){drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');}
+ // Keep sidebar icon and label separately accessible in collapsed mode.
+ if(sidebar){
+   sidebar.querySelectorAll('.ls-side-link').forEach(link=>{
+     if(link.querySelector('.ls-link-label')) return;
+     const icon=link.querySelector('span:first-child');
+     if(!icon) return;
+     const nodes=[...link.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE && n.textContent.trim());
+     if(nodes.length){
+       const label=document.createElement('span'); label.className='ls-link-label';
+       label.textContent=nodes.map(n=>n.textContent.trim()).join(' ');
+       nodes.forEach(n=>n.remove()); link.appendChild(label);
+       link.setAttribute('aria-label',label.textContent);
+       link.title=label.textContent;
      }
    });
- });
+ }
 })();
 </script>
 </body>
