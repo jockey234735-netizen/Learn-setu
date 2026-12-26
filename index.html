@@ -505,6 +505,7 @@ footer a,footer a:visited{color:#2459a6!important;font-weight:700!important;text
 
 <aside class="ls-sidebar" id="lsSidebar" aria-label="LearnSetu main navigation">
  <div class="ls-side-brand"><span class="ls-brand-mark">LS</span><span><b>LearnSetu</b><small>Learn · Grow · Succeed</small></span></div>
+ <button type="button" id="lsSidebarToggle" class="ls-sidebar-toggle" aria-label="Collapse tools" aria-expanded="true" title="Hide tools">‹</button>
  <div class="ls-side-label">WORKSPACE</div>
  <a class="ls-side-link active" href="#home" data-page="home"><span>⌂</span> Dashboard</a>
  <div class="ls-side-label">LEARNING</div>
@@ -707,6 +708,13 @@ footer a,footer a:visited{color:#2459a6!important;font-weight:700!important;text
   <h2>LearnSetu</h2><p>Learn, Grow, Succeed.</p>
   <p>Website Owner: Vipin Kumar Upadhyay</p>
   <p>WhatsApp: <a style="color:white" href="https://wa.me/919140457180">9140457180</a> | <a style="color:white" href="https://wa.me/919236149221">9236149221</a></p>
+  <nav class="ls-footer-links" aria-label="Footer links">
+   <a href="#terms" data-footer-view="terms">Terms</a>
+   <a href="#privacy" data-footer-view="privacy">Privacy Policy</a>
+   <a href="#refund" data-footer-view="refund">Refund Policy</a>
+   <a href="https://pib.gov.in/" target="_blank" rel="noopener">Govt. Information Sources</a>
+   <a href="https://wa.me/919140457180" target="_blank" rel="noopener">Help · 24×7</a>
+  </nav>
   <p>© 2026 LearnSetu. All rights reserved.</p>
 </footer>
 
@@ -1442,6 +1450,9 @@ function downloadTestReport(report,questions,userAnswers){
 
 
 
+
+
+
 </body></html>`);w.document.close();
 }
 
@@ -1638,13 +1649,7 @@ updateAccount();
 
 </script>
 <!-- LearnSetu floating study voice controls: reads the open lesson and opens spoken searches -->
-<div class="ls-social-rail" aria-label="LearnSetu social shortcuts">
- <a href="https://wa.me/919140457180" target="_blank" rel="noopener noreferrer" title="WhatsApp chat" aria-label="WhatsApp chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.7 9.7 0 0 1-4.9-1.3l-.4-.2-3.6 1 1-3.5-.2-.4A9.7 9.7 0 1 1 12 21Zm5.3-7.3c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a11 11 0 0 0 4.3 3.8c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4s-.2-.2-.5-.4Z"/></svg></a>
- <a href="tel:+919140457180" title="Call LearnSetu" aria-label="Call LearnSetu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11 11 0 0 0 3.4.5 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17.8 17.8 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .5 3.4 1 1 0 0 1-.2 1Z"/></svg></a>
- <a href="https://www.instagram.com/mrcreatorpun/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7Zm5 2.3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Zm5.8-3.2a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6Z"/></svg></a>
- <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6Z"/></svg></a>
- <a href="https://t.me/" target="_blank" rel="noopener noreferrer" title="Telegram" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m21.8 3.2-3.3 17.1c-.2 1.2-.9 1.5-1.9.9l-5.2-3.8-2.5 2.4c-.3.3-.5.5-1 .5l.4-5.3 9.7-8.8c.4-.4-.1-.6-.6-.2L5.4 13.6.3 12c-1.1-.3-1.1-1 .2-1.5L20.4 2.8c.9-.3 1.7.2 1.4.4Z"/></svg></a>
-</div>
+<div class="ls-social-rail" aria-label="LearnSetu WhatsApp contact"><a href="https://wa.me/919140457180" target="_blank" rel="noopener noreferrer" title="WhatsApp chat" aria-label="WhatsApp chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.7 9.7 0 0 1-4.9-1.3l-.4-.2-3.6 1 1-3.5-.2-.4A9.7 9.7 0 1 1 12 21Zm5.3-7.3c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a11 11 0 0 0 4.3 3.8c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4s-.2-.2-.5-.4Z"/></svg></a></div>
 <div class="ls-voice-dock" aria-label="LearnSetu voice study tools">
  <div class="ls-voice-status" id="lsVoiceStatus" role="status">📢 Notes सुनने या बोलकर course खोजने के लिए चुनें।</div>
  <button type="button" id="lsReadLesson" title="Read current notes aloud" aria-label="Read notes aloud">🔊 <span class="ls-voice-label">सुनें</span></button>
@@ -2436,6 +2441,80 @@ body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador > *{
  function next(){if(!answered)return;if(round<questions.length-1){round++;show()}else finish();}
  function finish(){active=false;stop();best=Math.max(best,score);level=Math.floor(best/100)+1;localStorage.setItem('lsBattleBest',best);localStorage.setItem('lsBattleCoins',coins);stats();$('baGame').style.display='none';$('baResult').style.display='block';$('baTrophy').textContent=score>=100?'🏆':score>=60?'🥇':'🎯';$('baResultTitle').textContent=score>=100?'Arena Champion!':score>=60?'Great Battle!':'Good Practice!';$('baResultText').textContent='Your score: '+score+' points. Coins earned and saved on this device: '+coins+'. Keep practising to level up!';$('baQuit').hidden=true;}
  $('baStart').addEventListener('click',start);$('baAgain').addEventListener('click',start);$('baNext').addEventListener('click',next);$('baQuit').addEventListener('click',finish);$('baCategories').addEventListener('click',e=>{let b=e.target.closest('[data-cat]');if(!b||active)return;category=b.dataset.cat;document.querySelectorAll('#baCategories .ba-cat').forEach(x=>x.classList.toggle('active',x===b));$('baQuestion').textContent=category+' battle selected. Ready?';$('baOptions').innerHTML='<button class="ba-option" disabled>Press Start Battle to begin.</button>';});stats();
+})();
+</script>
+<style id="learnsetu-reference-layout-update">
+/* Sidebar expand/collapse like the reference interface */
+:root{--ls-sidebar-open:248px;--ls-sidebar-closed:66px}
+body{padding-left:var(--ls-sidebar-open)!important;transition:padding-left .22s ease}
+#lsSidebar{width:var(--ls-sidebar-open)!important;transition:width .22s ease,transform .25s ease!important;overflow-x:hidden!important;box-sizing:border-box!important}
+#lsSidebar .ls-sidebar-toggle{position:sticky;top:8px;align-self:flex-end;z-index:5;flex:0 0 auto;width:28px;height:34px;margin:-4px -4px 2px 0;border:1px solid #ffffff35;border-radius:10px;background:#ffffff16;color:#fff;font-size:25px;line-height:1;cursor:pointer}
+#lsSidebar .ls-sidebar-toggle:hover{background:#ffffff2b}
+#lsSidebar .ls-side-link{white-space:nowrap;overflow:hidden;min-height:40px;display:flex;align-items:center;gap:11px}
+#lsSidebar .ls-side-link>span{width:22px;min-width:22px;text-align:center;font-size:17px}
+#lsSidebar .ls-side-label{white-space:nowrap}
+body.ls-sidebar-collapsed{padding-left:var(--ls-sidebar-closed)!important}
+body.ls-sidebar-collapsed #lsSidebar{width:var(--ls-sidebar-closed)!important;padding-left:9px!important;padding-right:9px!important}
+body.ls-sidebar-collapsed #lsSidebar .ls-side-brand{justify-content:center;padding:8px 0 14px!important}
+body.ls-sidebar-collapsed #lsSidebar .ls-side-brand>span:last-child,
+body.ls-sidebar-collapsed #lsSidebar .ls-side-label,
+body.ls-sidebar-collapsed #lsSidebar .ls-side-link{font-size:0!important}
+body.ls-sidebar-collapsed #lsSidebar .ls-side-link{justify-content:center;padding:9px 0!important;margin:3px 0!important;gap:0!important}
+body.ls-sidebar-collapsed #lsSidebar .ls-side-link>span{font-size:18px!important;width:100%;min-width:100%}
+body.ls-sidebar-collapsed #lsSidebar .ls-sidebar-toggle{align-self:center;margin:0 0 8px;transform:rotate(180deg)}
+/* Only WhatsApp remains in the floating side dock */
+.ls-social-rail{right:18px!important;top:auto!important;bottom:28px!important;gap:0!important}
+.ls-social-rail a{width:52px!important;height:52px!important;border-radius:50%!important;background:#16a765!important;color:#fff!important;animation:none!important;box-shadow:0 8px 22px #102b2340!important}
+.ls-social-rail a:hover{background:#128c56!important;color:#fff!important}
+.ls-voice-dock{display:none!important}
+/* Footer inspired by the supplied reference: clear links, no harsh black */
+footer{background:linear-gradient(110deg,#10213b,#183454)!important;color:#eef4ff!important;padding:22px 24px!important;border-top:1px solid #38516e!important}
+footer h2,footer p{color:#eef4ff!important}
+footer a,footer a:visited{color:#f6d27a!important}
+.ls-footer-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px 22px;margin:14px auto 12px}
+.ls-footer-links a{font-size:13px;font-weight:650;text-decoration:none!important;white-space:nowrap}
+.ls-footer-links a:hover{text-decoration:underline!important;color:#fff!important}
+@media(max-width:850px){
+ body,body.ls-sidebar-collapsed{padding-left:0!important}
+ #lsSidebar{width:min(290px,86vw)!important}
+ #lsSidebar .ls-sidebar-toggle{display:none}
+ body.ls-sidebar-collapsed #lsSidebar{width:min(290px,86vw)!important}
+}
+@media(max-width:600px){.ls-footer-links{gap:9px 14px}.ls-footer-links a{font-size:12px}.ls-social-rail{right:12px!important;bottom:18px!important}.ls-social-rail a{width:46px!important;height:46px!important}}
+</style>
+<script id="learnsetu-sidebar-collapse-controller">
+(function(){
+ const sidebar=document.getElementById('lsSidebar');
+ const toggle=document.getElementById('lsSidebarToggle');
+ if(!sidebar||!toggle)return;
+ const key='learnsetu-sidebar-collapsed';
+ function setCollapsed(value){
+   document.body.classList.toggle('ls-sidebar-collapsed',value);
+   toggle.setAttribute('aria-expanded',String(!value));
+   toggle.setAttribute('aria-label',value?'Expand tools':'Collapse tools');
+   toggle.title=value?'Show all tools':'Hide tools';
+   toggle.textContent=value?'›':'‹';
+ }
+ let saved=false;try{saved=localStorage.getItem(key)==='true'}catch(e){}
+ setCollapsed(saved);
+ toggle.addEventListener('click',function(){
+   const collapsed=!document.body.classList.contains('ls-sidebar-collapsed');
+   setCollapsed(collapsed);
+   try{localStorage.setItem(key,String(collapsed))}catch(e){}
+ });
+ // Footer policy shortcuts use the existing account drawer when available.
+ document.querySelectorAll('[data-footer-view]').forEach(link=>{
+   link.addEventListener('click',function(e){
+     e.preventDefault();
+     const view=this.dataset.footerView;
+     const target=document.querySelector('[data-profile-view="'+view+'"]');
+     if(target) target.click();
+     else if(view==='terms'||view==='privacy'||view==='refund'){
+       const drawer=document.getElementById('profileDrawer');
+       if(drawer){drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');}
+     }
+   });
+ });
 })();
 </script>
 </body>
