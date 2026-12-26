@@ -451,6 +451,27 @@ body.ls-page-mode.ls-page-battle-arena #battle-arena .ba-option:hover:not(:disab
 body.ls-page-mode.ls-page-battle-arena #battle-arena .ba-head{margin-bottom:10px}
 @media(max-width:760px){body.ls-page-mode.ls-page-battle-arena #battle-arena{margin:12px 8px 35px;padding:20px 14px;min-height:calc(100vh - 120px)}}
 </style>
+<style id="learnsetu-ui-polish-20261227">
+/* Government notification filters: tidy grid with breathing room */
+.gov-notification-panel{width:min(760px,calc(100vw - 28px))!important;max-height:min(86vh,820px)!important;border-radius:20px!important}
+.gov-notice-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;padding:4px 18px 14px!important;overflow:visible!important;}
+.gov-notice-tabs button{width:100%!important;min-width:0!important;min-height:40px!important;margin:0!important;padding:9px 8px!important;border-radius:12px!important;white-space:normal!important;line-height:1.2!important;text-align:center!important;font-size:12px!important;display:flex!important;align-items:center!important;justify-content:center!important;}
+.gov-notice-list{min-height:0!important;}
+/* Calm, light footer; keep every line readable */
+footer{background:linear-gradient(135deg,#f4f7fc,#eaf1fb)!important;color:#24344d!important;padding:30px 20px!important;text-align:center!important;line-height:1.8!important;border-top:1px solid #dce6f3!important;box-shadow:0 -8px 24px rgba(28,55,92,.05)!important;}
+footer h2{color:#183b68!important;margin:0 0 8px!important;}
+footer p{color:#43536b!important;margin:6px 0!important;}
+footer a,footer a:visited{color:#2459a6!important;font-weight:700!important;text-decoration:underline!important;}
+/* The floating tutor launcher was covering the footer text. */
+#aiLaunch.ai-launch{display:none!important;}
+@media(max-width:600px){
+ .gov-notice-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:4px 12px 12px!important;}
+ .gov-notice-tabs button{font-size:11px!important;min-height:38px!important;}
+ .gov-notice-list{grid-template-columns:1fr!important;}
+ footer{padding:24px 14px!important;}
+}
+</style>
+
 </head>
 <body>
 <header class="site-header">
