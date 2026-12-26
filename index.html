@@ -358,11 +358,12 @@ body.ls-page-mode section:has(.cta){display:none!important}
 body.ls-page-mode #aiTestStudio{display:none!important}
 body.ls-page-mode.ls-show-ai-generator #aiTestStudio{display:block!important}
 body.ls-page-mode.ls-show-ai-generator #mockFolderGrid,body.ls-page-mode.ls-show-ai-generator .test-toolbar,body.ls-page-mode.ls-show-ai-generator #testFilters,body.ls-page-mode.ls-show-ai-generator .active-folder-note,body.ls-page-mode.ls-show-ai-generator .test-grid{display:none!important}
-body.ls-page-mode #examFolders,body.ls-page-mode #current-affairs,body.ls-page-mode #notes,body.ls-page-mode #academicHub,body.ls-page-mode #courses,body.ls-page-mode #tests,body.ls-page-mode #quicklinks,body.ls-page-mode #learnsetu-video,body.ls-page-mode #features,body.ls-page-mode #ai-doubt,body.ls-page-mode #studyPlanner,body.ls-page-mode #pyqLibrary{display:none!important}
+body.ls-page-mode #battle-arena,body.ls-page-mode #examFolders,body.ls-page-mode #current-affairs,body.ls-page-mode #notes,body.ls-page-mode #academicHub,body.ls-page-mode #courses,body.ls-page-mode #tests,body.ls-page-mode #quicklinks,body.ls-page-mode #learnsetu-video,body.ls-page-mode #features,body.ls-page-mode #ai-doubt,body.ls-page-mode #studyPlanner,body.ls-page-mode #pyqLibrary{display:none!important}
 body.ls-page-mode #entertainment{display:none!important}
 body.ls-page-mode.ls-page-govHub #govHub{display:block!important}
 body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador{display:block!important}
 body.ls-page-mode.ls-page-home #home{display:block!important}
+body.ls-page-mode.ls-page-battle-arena #battle-arena{display:block!important;visibility:visible!important;opacity:1!important}
 body.ls-page-mode.ls-page-examFolders #examFolders{display:block!important}
 body.ls-page-mode.ls-page-current-affairs #current-affairs{display:block!important}
 body.ls-page-mode.ls-page-notes #notes{display:block!important}
@@ -436,6 +437,19 @@ body.ls-page-mode .ls-side-link.active{background:linear-gradient(135deg,#4389f0
 .gov-notification-panel[hidden]{display:none}.gov-panel-head{padding:17px 18px 14px;margin:0;background:linear-gradient(115deg,#102746,#244b82);color:white;gap:12px}.gov-panel-head>div{display:flex;flex-direction:column;gap:4px}.gov-panel-head strong{font-size:18px}.gov-panel-head small{font-size:11px;color:#d9e7ff}.gov-panel-head button{background:#ffffff1c!important;color:#fff!important;border:1px solid #ffffff55!important}.gov-eyebrow{font-size:9px;letter-spacing:1.5px;font-weight:900;color:#a9ceff}.gov-panel-search{display:flex;align-items:center;gap:9px;margin:13px 15px 9px;padding:0 12px;background:white;border:1px solid #dce5f2;border-radius:11px;color:#64748b}.gov-panel-search input{width:100%;min-width:0;border:0!important;outline:0!important;background:transparent!important;padding:12px 0!important;color:#17243b!important;box-shadow:none!important}.gov-notice-tabs{display:flex;gap:7px;padding:2px 15px 12px;overflow-x:auto;scrollbar-width:thin}.gov-notice-tabs button{flex:none;padding:8px 11px;border:1px solid #dbe4f1;border-radius:20px;background:white;color:#334155;font-size:11px;font-weight:800}.gov-notice-tabs button.active{background:#2459a6;color:white;border-color:#2459a6}.gov-notice-list{overflow:auto;padding:0 14px 12px;display:grid;grid-template-columns:1fr 1fr;gap:9px}.gov-notice-card{background:#fff;border:1px solid #e1e8f3;border-radius:13px;padding:12px;min-width:0;box-shadow:0 3px 10px #142c4c08}.gov-notice-card[hidden]{display:none}.gov-notice-card h3{font-size:13px;line-height:1.35;margin:7px 0 5px;color:#172b4d}.gov-notice-card p{font-size:11px;line-height:1.5;color:#64748b;margin:0 0 9px}.gov-notice-card a{display:inline-block;font-size:11px;font-weight:850;color:#2459a6;text-decoration:none}.gov-notice-card a:hover{text-decoration:underline}.gov-tag{display:inline-block;padding:4px 7px;border-radius:5px;font-size:8px;letter-spacing:.65px;font-weight:900;background:#e8f0ff;color:#2459a6}.tag-rail{background:#e8f6ff;color:#08749b}.tag-up{background:#fff3df;color:#a65a08}.tag-exam{background:#f0eaff;color:#7041b5}.tag-defence{background:#e8f5ec;color:#247344}.gov-panel-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 15px;border-top:1px solid #e0e8f3;background:#fff;font-size:10px;color:#64748b}.gov-panel-foot a{font-weight:800;color:#2459a6;text-decoration:none;white-space:nowrap}.gov-panel-foot span{line-height:1.4}
 body.night-mode .gov-notification-panel{background:#171f32;color:#edf3ff;border-color:#354360}body.night-mode .gov-notice-card,body.night-mode .gov-panel-search,body.night-mode .gov-notice-tabs button,body.night-mode .gov-panel-foot{background:#202b43;color:#eaf1ff;border-color:#3a4a68}body.night-mode .gov-notice-card h3,body.night-mode .gov-panel-search input{color:#edf3ff!important}body.night-mode .gov-notice-card p{color:#bac8df}body.night-mode .gov-notice-card a,body.night-mode .gov-panel-foot a{color:#9fc5ff}body.night-mode .gov-notice-tabs button.active{background:#3974c5;color:white}
 @media(max-width:560px){.gov-notification-panel{right:8px;top:66px;width:calc(100vw - 16px);max-height:84vh}.gov-notice-list{grid-template-columns:1fr;padding:0 10px 10px}.gov-panel-head{padding:14px}.gov-panel-foot{align-items:flex-start;flex-direction:column}.gov-panel-foot a{white-space:normal}}
+</style>
+
+<style id="learnsetu-battle-arena-page-style">
+body.ls-page-mode.ls-page-battle-arena #battle-arena{display:block!important;max-width:1320px;margin:24px auto 60px;min-height:calc(100vh - 150px);padding:clamp(22px,4vw,48px);border-radius:28px;background:radial-gradient(circle at 85% 10%,#8b5cf655,transparent 28%),radial-gradient(circle at 10% 90%,#06b6d433,transparent 28%),linear-gradient(135deg,#10172f,#21164e 55%,#3b217a);box-shadow:0 25px 70px #15103935}
+body.ls-page-mode.ls-page-battle-arena #battle-arena .ba-panel{background:#ffffff14;border-color:#ffffff35}
+body.ls-page-mode.ls-page-battle-arena #battle-arena .ba-cat{cursor:pointer;font-weight:800;transition:transform .18s,background .18s}
+body.ls-page-mode.ls-page-battle-arena #battle-arena .ba-cat:hover{transform:translateY(-2px);background:#ffffff30}
+body.ls-page-mode.ls-page-battle-arena #battle-arena .ba-primary,body.ls-page-mode.ls-page-battle-arena #battle-arena .ba-secondary{cursor:pointer;font-weight:900;padding:12px 18px;border-radius:12px;transition:transform .18s,filter .18s}
+body.ls-page-mode.ls-page-battle-arena #battle-arena .ba-primary:hover,body.ls-page-mode.ls-page-battle-arena #battle-arena .ba-secondary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+body.ls-page-mode.ls-page-battle-arena #battle-arena .ba-option{cursor:pointer;font-weight:700;transition:transform .16s,box-shadow .16s}
+body.ls-page-mode.ls-page-battle-arena #battle-arena .ba-option:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 20px #08051e30}
+body.ls-page-mode.ls-page-battle-arena #battle-arena .ba-head{margin-bottom:10px}
+@media(max-width:760px){body.ls-page-mode.ls-page-battle-arena #battle-arena{margin:12px 8px 35px;padding:20px 14px;min-height:calc(100vh - 120px)}}
 </style>
 </head>
 <body>
@@ -1402,28 +1416,7 @@ function downloadTestReport(report,questions,userAnswers){
 
 
 
-<script id="learnsetu-battle-arena-script">
-(function(){
- const bank={
- Maths:[['25% of 240 is?',['40','50','60','80'],2],['12 × 8 = ?',['86','96','108','88'],1],['If x + 7 = 15, x = ?',['6','7','8','9'],2],['A train covers 120 km in 2 hours. Speed?',['40 km/h','50 km/h','60 km/h','70 km/h'],2],['Average of 4, 8 and 12?',['6','8','10','12'],1],['3/4 of 100 = ?',['25','50','75','80'],2],['Square of 13?',['156','159','169','179'],2],['Simple interest on ₹1000 at 5% for 2 years?',['₹50','₹100','₹150','₹200'],1],['LCM of 6 and 8?',['12','18','24','48'],2],['15% of 200?',['15','20','30','35'],2]],
- Reasoning:[['Find the next number: 2, 4, 8, 16, ?',['20','24','30','32'],3],['Odd one out: Apple, Mango, Carrot, Banana',['Apple','Mango','Carrot','Banana'],2],['If CAT = DBU, then DOG = ?',['EPH','EOG','FPH','DPH'],0],['Which direction is opposite to North-East?',['North-West','South-East','South-West','East'],2],['Book is to Read as Food is to…',['Cook','Eat','Buy','Serve'],1],['Complete: A, C, E, G, ?',['H','I','J','K'],1],['If today is Monday, day after 10 days?',['Wednesday','Thursday','Friday','Saturday'],1],['Which is smallest?',['0.5','0.05','0.55','0.505'],1],['Arrange: Seed, Plant, Fruit, Flower',['Seed-Plant-Flower-Fruit','Plant-Seed-Fruit-Flower','Flower-Seed-Plant-Fruit','Fruit-Flower-Plant-Seed'],0],['Mirror image reasoning: left becomes…',['Up','Down','Right','Same'],2]],
- GK:[['What is the capital of India?',['Mumbai','New Delhi','Kolkata','Chennai'],1],['Which planet is known as the Red Planet?',['Venus','Jupiter','Mars','Saturn'],2],['The Constitution of India came into effect on…',['15 Aug 1947','26 Jan 1950','2 Oct 1950','26 Nov 1949'],1],['Largest ocean in the world?',['Atlantic','Indian','Arctic','Pacific'],3],['Who is known as the Father of the Indian Constitution?',['Mahatma Gandhi','B. R. Ambedkar','Jawaharlal Nehru','Sardar Patel'],1],['Which gas do plants absorb?',['Oxygen','Nitrogen','Carbon dioxide','Hydrogen'],2],['National animal of India?',['Lion','Tiger','Elephant','Peacock'],1],['RBI was established in…',['1935','1947','1950','1969'],0],['How many spokes are in the Ashoka Chakra?',['20','22','24','26'],2],['Which is the longest river in India?',['Godavari','Ganga','Narmada','Krishna'],1]],
- English:[['Choose the synonym of “Rapid”.',['Slow','Fast','Weak','Late'],1],['Choose the antonym of “Ancient”.',['Old','Historic','Modern','Past'],2],['She ___ to school every day.',['go','goes','going','gone'],1],['Correct spelling:',['Accomodation','Accommodation','Acommodation','Acomodation'],1],['Plural of “Child” is…',['Childs','Childes','Children','Childrens'],2],['Identify the noun: “Honesty is the best policy.”',['Best','Is','Honesty','The'],2],['He is good ___ Mathematics.',['in','at','on','for'],1],['Past tense of “Write”.',['Writed','Written','Wrote','Writing'],2],['Choose the article: ___ honest man.',['A','An','The','No article'],1],['Meaning of “Benevolent”.',['Kind','Angry','Careless','Lazy'],0]]
- };
- const $=id=>document.getElementById(id); if(!$('battle-arena'))return;
- let category='Mixed',questions=[],round=0,score=0,coins=Number(localStorage.getItem('lsBattleCoins')||0),best=Number(localStorage.getItem('lsBattleBest')||0),level=1,streak=0,timer=null,left=20,active=false,answered=false;
- const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
- function stats(){ $('baCoins').textContent=coins;$('baBest').textContent=best;$('baLevel').textContent=level; }
- function stop(){if(timer){clearInterval(timer);timer=null;}}
- function pick(){let pool=category==='Mixed'?Object.values(bank).flat():bank[category];return shuffle(pool).slice(0,10);}
- function start(){stop();questions=pick();round=0;score=0;streak=0;active=true;$('baGame').style.display='block';$('baResult').style.display='none';$('baStart').hidden=true;$('baQuit').hidden=false;show();}
- function show(){answered=false;left=20;$('baRound').textContent='ROUND '+(round+1)+' / '+questions.length;$('baTimer').textContent='⏱ '+left+'s';$('baTimer').classList.remove('ba-timer-low');$('baProgress').style.width=(round/questions.length*100)+'%';$('baQuestion').textContent=questions[round][0];$('baFeedback').textContent='Choose the correct answer.';$('baNext').hidden=true;$('baOptions').innerHTML='';questions[round][1].forEach((o,i)=>{let b=document.createElement('button');b.className='ba-option';b.textContent=String.fromCharCode(65+i)+'. '+o;b.addEventListener('click',()=>answer(i));$('baOptions').appendChild(b)});stop();timer=setInterval(()=>{left--;$('baTimer').textContent='⏱ '+left+'s';if(left<=5)$('baTimer').classList.add('ba-timer-low');if(left<=0)answer(-1)},1000);}
- function answer(i){if(answered||!active)return;answered=true;stop();let correct=questions[round][2],buttons=[...$('baOptions').children];buttons.forEach((b,n)=>{b.disabled=true;if(n===correct)b.classList.add('correct');if(n===i&&i!==correct)b.classList.add('wrong')});if(i===correct){streak++;let gain=10+Math.max(0,left);score+=gain;coins+=10+Math.floor(left/5);$('baFeedback').textContent='✅ Correct! +'+gain+' points · streak '+streak;}else{streak=0;$('baFeedback').textContent=i===-1?'⏰ Time up! Correct answer: '+questions[round][1][correct]:'❌ Not quite. Correct answer: '+questions[round][1][correct];}level=Math.max(1,Math.floor((best+score)/100)+1);localStorage.setItem('lsBattleCoins',coins);stats();$('baNext').hidden=false;$('baNext').textContent=round===questions.length-1?'See Results →':'Next Question →';$('baProgress').style.width=((round+1)/questions.length*100)+'%';}
- function next(){if(!answered)return;if(round<questions.length-1){round++;show()}else finish();}
- function finish(){active=false;stop();best=Math.max(best,score);level=Math.floor(best/100)+1;localStorage.setItem('lsBattleBest',best);localStorage.setItem('lsBattleCoins',coins);stats();$('baGame').style.display='none';$('baResult').style.display='block';$('baTrophy').textContent=score>=100?'🏆':score>=60?'🥇':'🎯';$('baResultTitle').textContent=score>=100?'Arena Champion!':score>=60?'Great Battle!':'Good Practice!';$('baResultText').textContent='Your score: '+score+' points. Coins earned and saved on this device: '+coins+'. Keep practising to level up!';$('baQuit').hidden=true;}
- $('baStart').addEventListener('click',start);$('baAgain').addEventListener('click',start);$('baNext').addEventListener('click',next);$('baQuit').addEventListener('click',finish);$('baCategories').addEventListener('click',e=>{let b=e.target.closest('[data-cat]');if(!b||active)return;category=b.dataset.cat;document.querySelectorAll('#baCategories .ba-cat').forEach(x=>x.classList.toggle('active',x===b));$('baQuestion').textContent=category+' battle selected. Ready?';$('baOptions').innerHTML='<button class="ba-option" disabled>Press Start Battle to begin.</button>';});stats();
-})();
-<\/script>
+
 
 
 
@@ -1760,7 +1753,7 @@ body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador>*{visibility:visible!import
 <script>
 (function(){
  const body=document.body;
- const pages=['home','examFolders','current-affairs','notes','academicHub','courses','tests','quicklinks','learnsetu-video','ai-doubt','studyPlanner','pyqLibrary','entertainment','govHub','pwAmbassador'];
+ const pages=['home','battle-arena','examFolders','current-affairs','notes','academicHub','courses','tests','quicklinks','learnsetu-video','ai-doubt','studyPlanner','pyqLibrary','entertainment','govHub','pwAmbassador'];
  const links=[...document.querySelectorAll('#lsSidebar [data-page]')];
  const back=document.getElementById('lsPageBack');
  function openPage(page,action){
@@ -1783,6 +1776,7 @@ body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador>*{visibility:visible!import
      const target=action==='editorials'?'editorialsDesk':action==='sources'?'trustedReadingSources':'gkDailyDesk';
      setTimeout(()=>document.getElementById(target)?.scrollIntoView({behavior:'smooth',block:'start'}),60);
    }
+   if(page==='battle-arena') setTimeout(()=>document.getElementById('battle-arena')?.scrollIntoView({behavior:'smooth',block:'start'}),50);
    if(page==='notes') setTimeout(()=>document.getElementById('notes')?.scrollIntoView({behavior:'smooth',block:'start'}),50);
    if(page==='learnsetu-video') setTimeout(()=>document.getElementById('learnsetu-video')?.scrollIntoView({behavior:'smooth',block:'start'}),50);
    if(page==='examFolders') setTimeout(()=>document.getElementById('examFolders')?.scrollIntoView({behavior:'smooth',block:'start'}),50);
@@ -1795,7 +1789,7 @@ body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador>*{visibility:visible!import
  links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openPage(a.dataset.page,a.dataset.action||'');}));
  // Connect the top navigation to the same page router used by the sidebar.
  const topNavMap={
-   '#home':['home',''], '#examFolders':['examFolders',''], '#notes':['notes',''], '#academicHub':['academicHub',''],
+   '#home':['home',''], '#battle-arena':['battle-arena',''], '#examFolders':['examFolders',''], '#notes':['notes',''], '#academicHub':['academicHub',''],
    '#current-affairs':['current-affairs',''], '#tests':['tests',''],
    '#courses':['courses',''], '#quicklinks':['quicklinks',''],
    '#ai-doubt':['ai-doubt',''], '#learnsetu-video':['learnsetu-video',''], '#govHub':['govHub',''], '#pwAmbassador':['pwAmbassador','']
@@ -2399,6 +2393,28 @@ body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador > *{
     if (all.length !== total) throw new Error('Test incomplete: ' + all.length + '/' + total + ' questions.');
     return all;
   };
+})();
+</script>
+<script id="learnsetu-battle-arena-script">
+(function(){
+ const bank={
+ Maths:[['25% of 240 is?',['40','50','60','80'],2],['12 × 8 = ?',['86','96','108','88'],1],['If x + 7 = 15, x = ?',['6','7','8','9'],2],['A train covers 120 km in 2 hours. Speed?',['40 km/h','50 km/h','60 km/h','70 km/h'],2],['Average of 4, 8 and 12?',['6','8','10','12'],1],['3/4 of 100 = ?',['25','50','75','80'],2],['Square of 13?',['156','159','169','179'],2],['Simple interest on ₹1000 at 5% for 2 years?',['₹50','₹100','₹150','₹200'],1],['LCM of 6 and 8?',['12','18','24','48'],2],['15% of 200?',['15','20','30','35'],2]],
+ Reasoning:[['Find the next number: 2, 4, 8, 16, ?',['20','24','30','32'],3],['Odd one out: Apple, Mango, Carrot, Banana',['Apple','Mango','Carrot','Banana'],2],['If CAT = DBU, then DOG = ?',['EPH','EOG','FPH','DPH'],0],['Which direction is opposite to North-East?',['North-West','South-East','South-West','East'],2],['Book is to Read as Food is to…',['Cook','Eat','Buy','Serve'],1],['Complete: A, C, E, G, ?',['H','I','J','K'],1],['If today is Monday, day after 10 days?',['Wednesday','Thursday','Friday','Saturday'],1],['Which is smallest?',['0.5','0.05','0.55','0.505'],1],['Arrange: Seed, Plant, Fruit, Flower',['Seed-Plant-Flower-Fruit','Plant-Seed-Fruit-Flower','Flower-Seed-Plant-Fruit','Fruit-Flower-Plant-Seed'],0],['Mirror image reasoning: left becomes…',['Up','Down','Right','Same'],2]],
+ GK:[['What is the capital of India?',['Mumbai','New Delhi','Kolkata','Chennai'],1],['Which planet is known as the Red Planet?',['Venus','Jupiter','Mars','Saturn'],2],['The Constitution of India came into effect on…',['15 Aug 1947','26 Jan 1950','2 Oct 1950','26 Nov 1949'],1],['Largest ocean in the world?',['Atlantic','Indian','Arctic','Pacific'],3],['Who is known as the Father of the Indian Constitution?',['Mahatma Gandhi','B. R. Ambedkar','Jawaharlal Nehru','Sardar Patel'],1],['Which gas do plants absorb?',['Oxygen','Nitrogen','Carbon dioxide','Hydrogen'],2],['National animal of India?',['Lion','Tiger','Elephant','Peacock'],1],['RBI was established in…',['1935','1947','1950','1969'],0],['How many spokes are in the Ashoka Chakra?',['20','22','24','26'],2],['Which is the longest river in India?',['Godavari','Ganga','Narmada','Krishna'],1]],
+ English:[['Choose the synonym of “Rapid”.',['Slow','Fast','Weak','Late'],1],['Choose the antonym of “Ancient”.',['Old','Historic','Modern','Past'],2],['She ___ to school every day.',['go','goes','going','gone'],1],['Correct spelling:',['Accomodation','Accommodation','Acommodation','Acomodation'],1],['Plural of “Child” is…',['Childs','Childes','Children','Childrens'],2],['Identify the noun: “Honesty is the best policy.”',['Best','Is','Honesty','The'],2],['He is good ___ Mathematics.',['in','at','on','for'],1],['Past tense of “Write”.',['Writed','Written','Wrote','Writing'],2],['Choose the article: ___ honest man.',['A','An','The','No article'],1],['Meaning of “Benevolent”.',['Kind','Angry','Careless','Lazy'],0]]
+ };
+ const $=id=>document.getElementById(id); if(!$('battle-arena'))return;
+ let category='Mixed',questions=[],round=0,score=0,coins=Number(localStorage.getItem('lsBattleCoins')||0),best=Number(localStorage.getItem('lsBattleBest')||0),level=1,streak=0,timer=null,left=20,active=false,answered=false;
+ const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+ function stats(){ $('baCoins').textContent=coins;$('baBest').textContent=best;$('baLevel').textContent=level; }
+ function stop(){if(timer){clearInterval(timer);timer=null;}}
+ function pick(){let pool=category==='Mixed'?Object.values(bank).flat():bank[category];return shuffle(pool).slice(0,10);}
+ function start(){stop();questions=pick();round=0;score=0;streak=0;active=true;$('baGame').style.display='block';$('baResult').style.display='none';$('baStart').hidden=true;$('baQuit').hidden=false;show();}
+ function show(){answered=false;left=20;$('baRound').textContent='ROUND '+(round+1)+' / '+questions.length;$('baTimer').textContent='⏱ '+left+'s';$('baTimer').classList.remove('ba-timer-low');$('baProgress').style.width=(round/questions.length*100)+'%';$('baQuestion').textContent=questions[round][0];$('baFeedback').textContent='Choose the correct answer.';$('baNext').hidden=true;$('baOptions').innerHTML='';questions[round][1].forEach((o,i)=>{let b=document.createElement('button');b.className='ba-option';b.textContent=String.fromCharCode(65+i)+'. '+o;b.addEventListener('click',()=>answer(i));$('baOptions').appendChild(b)});stop();timer=setInterval(()=>{left--;$('baTimer').textContent='⏱ '+left+'s';if(left<=5)$('baTimer').classList.add('ba-timer-low');if(left<=0)answer(-1)},1000);}
+ function answer(i){if(answered||!active)return;answered=true;stop();let correct=questions[round][2],buttons=[...$('baOptions').children];buttons.forEach((b,n)=>{b.disabled=true;if(n===correct)b.classList.add('correct');if(n===i&&i!==correct)b.classList.add('wrong')});if(i===correct){streak++;let gain=10+Math.max(0,left);score+=gain;coins+=10+Math.floor(left/5);$('baFeedback').textContent='✅ Correct! +'+gain+' points · streak '+streak;}else{streak=0;$('baFeedback').textContent=i===-1?'⏰ Time up! Correct answer: '+questions[round][1][correct]:'❌ Not quite. Correct answer: '+questions[round][1][correct];}level=Math.max(1,Math.floor((best+score)/100)+1);localStorage.setItem('lsBattleCoins',coins);stats();$('baNext').hidden=false;$('baNext').textContent=round===questions.length-1?'See Results →':'Next Question →';$('baProgress').style.width=((round+1)/questions.length*100)+'%';}
+ function next(){if(!answered)return;if(round<questions.length-1){round++;show()}else finish();}
+ function finish(){active=false;stop();best=Math.max(best,score);level=Math.floor(best/100)+1;localStorage.setItem('lsBattleBest',best);localStorage.setItem('lsBattleCoins',coins);stats();$('baGame').style.display='none';$('baResult').style.display='block';$('baTrophy').textContent=score>=100?'🏆':score>=60?'🥇':'🎯';$('baResultTitle').textContent=score>=100?'Arena Champion!':score>=60?'Great Battle!':'Good Practice!';$('baResultText').textContent='Your score: '+score+' points. Coins earned and saved on this device: '+coins+'. Keep practising to level up!';$('baQuit').hidden=true;}
+ $('baStart').addEventListener('click',start);$('baAgain').addEventListener('click',start);$('baNext').addEventListener('click',next);$('baQuit').addEventListener('click',finish);$('baCategories').addEventListener('click',e=>{let b=e.target.closest('[data-cat]');if(!b||active)return;category=b.dataset.cat;document.querySelectorAll('#baCategories .ba-cat').forEach(x=>x.classList.toggle('active',x===b));$('baQuestion').textContent=category+' battle selected. Ready?';$('baOptions').innerHTML='<button class="ba-option" disabled>Press Start Battle to begin.</button>';});stats();
 })();
 </script>
 </body>
