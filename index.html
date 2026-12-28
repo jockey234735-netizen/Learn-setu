@@ -1136,7 +1136,6 @@ try {
 }
 window.learnsetuSupabase = supabase;
 window.learnsetuSupabaseLoadError = supabaseLoadError;
-window.dispatchEvent(new Event('learnsetu:supabase-ready'));
 // Fast, validated AI test generation shared by both test studios.
 window.learnsetuGenerateTestBatches = async function(client, details, onProgress) {
   if (!client?.functions?.invoke || window.learnsetuSupabaseLoadError) throw new Error('Supabase client load नहीं हुआ: ' + (window.learnsetuSupabaseLoadError || 'supabase.js में valid client export नहीं मिला।'));
@@ -1462,7 +1461,7 @@ $('phoneTab').addEventListener('click',()=>setAuthMethod('phone'));
 $('loginBtn').addEventListener('click',()=>{setAuthMethod('email');openAuth('login')});
 $('signupBtn').addEventListener('click',()=>{setAuthMethod('email');openAuth('signup')});
 $('accountBtn').addEventListener('click',openProfileDrawer);
-$('closeModal').addEventListener('click',async()=>{const {data:{session}}=await supabase.auth.getSession();if(session){$('authModal').style.display='none'}else{showMessage('LearnSetu इस्तेमाल करने के लिए पहले Login या Create Account करें।')}});
+$('closeModal').addEventListener('click',()=>$('authModal').style.display='none');
 $('closeAccount').addEventListener('click',()=>$('accountModal').style.display='none');
 $('switchAuth').addEventListener('click',()=>setMode(mode==='signup'?'login':'signup'));
 
@@ -2990,126 +2989,5 @@ footer a,footer a:visited{color:#f6d27a!important}
  },true);
 })();
 </script>
-<script id="learnsetu-login-mandatory-gate">
-/* LearnSetu: one platform-wide login gate.
-   Visitors must authenticate once before using any part of the app.
-   After authentication, all sections and buttons work normally without
-   asking for another login. Supabase session persistence handles returning users. */
-(function () {
-  'use strict';
-  let client = window.learnsetuSupabase || null;
-  const authModal = document.getElementById('authModal');
-  const closeButton = document.getElementById('closeModal');
-  let session = null;
-  let ready = false;
-
-  function lockVisitor() {
-    if (authModal) {
-      authModal.style.display = 'block';
-      authModal.style.zIndex = '99999';
-      authModal.setAttribute('aria-modal', 'true');
-      authModal.setAttribute('role', 'dialog');
-    }
-    document.body.style.overflow = 'hidden';
-    if (closeButton) closeButton.style.display = 'none';
-    try {
-      if (location.hash && location.hash !== '#home') history.replaceState(null, '', location.pathname + location.search);
-    } catch (_) {}
-  }
-
-  function unlockVisitor() {
-    if (authModal) authModal.style.display = 'none';
-    document.body.style.overflow = '';
-    if (closeButton) closeButton.style.display = '';
-    document.documentElement.classList.add('learnsetu-authenticated');
-  }
-
-  function applyAuthState(nextSession) {
-    session = nextSession || null;
-    ready = true;
-    if (session) unlockVisitor();
-    else lockVisitor();
-  }
-
-  // While signed out, block all app interaction except the login/signup dialog.
-  // This is one global gate, not a separate login check for each menu item.
-  document.addEventListener('click', function (event) {
-    if (!ready || session) return;
-    const target = event.target instanceof Element ? event.target : event.target?.parentElement;
-    if (target && authModal && authModal.contains(target)) return;
-    event.preventDefault();
-    event.stopPropagation();
-    if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
-    lockVisitor();
-  }, true);
-
-  document.addEventListener('keydown', function (event) {
-    if (!ready || session) return;
-    if (event.key === 'Escape' || event.key === 'Tab') {
-      if (event.key === 'Escape') event.preventDefault();
-    }
-  }, true);
-
-  // Do not allow a signed-out visitor to bypass the gate with a direct hash URL.
-  window.addEventListener('hashchange', function () {
-    if (!ready || session) return;
-    try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
-    lockVisitor();
-  });
-
-  async function waitForSupabaseClient() {
-    if (window.learnsetuSupabase?.auth) return window.learnsetuSupabase;
-    // The Supabase loader is a module and may execute after this classic script.
-    return await new Promise(resolve => {
-      let finished = false;
-      const finish = () => {
-        if (finished) return;
-        finished = true;
-        window.removeEventListener('learnsetu:supabase-ready', check);
-        clearInterval(poll);
-        resolve(window.learnsetuSupabase || null);
-      };
-      const check = () => { if (window.learnsetuSupabase?.auth) finish(); };
-      window.addEventListener('learnsetu:supabase-ready', check);
-      const poll = setInterval(check, 100);
-      setTimeout(finish, 12000);
-      check();
-    });
-  }
-
-  async function initializeLoginGate() {
-    client = await waitForSupabaseClient();
-    if (!client?.auth?.getSession) {
-      ready = true;
-      lockVisitor();
-      const message = document.getElementById('authMessage');
-      if (message) message.textContent = 'Login सेवा उपलब्ध नहीं है। कृपया Supabase connection जाँचें।';
-      return;
-    }
-    if (client.auth.onAuthStateChange) {
-      client.auth.onAuthStateChange(function (_event, nextSession) {
-        applyAuthState(nextSession);
-      });
-    }
-    try {
-      const result = await client.auth.getSession();
-      applyAuthState(result?.data?.session || null);
-    } catch (error) {
-      console.error('LearnSetu session check failed:', error);
-      applyAuthState(null);
-    }
-  }
-
-  // Expose state for other LearnSetu scripts if they need to inspect it.
-  window.learnsetuLoginGate = {
-    isLoggedIn: () => !!session,
-    isReady: () => ready
-  };
-
-  lockVisitor();
-  initializeLoginGate();
-})();
-</script>
-
 </body>
 </html>
