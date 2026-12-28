@@ -2989,5 +2989,149 @@ footer a,footer a:visited{color:#f6d27a!important}
  },true);
 })();
 </script>
+<script id="learnsetu-login-mandatory-gate">
+/* LearnSetu Login Mandatory Gate
+   Public: Home + Login/Signup.
+   Protected: all internal learning/workspace sections and course entry points.
+   This is a front-end navigation guard; private course files and paid entitlements
+   must additionally be enforced by Supabase RLS / server-side verification. */
+(function () {
+  'use strict';
+  const client = window.learnsetuSupabase;
+  let session = null;
+  let ready = false;
+  let pendingElement = null;
+  let authPromptOpen = false;
+
+  function getRoute(element) {
+    if (!element) return '';
+    const pageLink = element.closest('#lsSidebar [data-page], #mainNav [href], [data-nav-target]');
+    if (pageLink) {
+      const page = pageLink.dataset.page || pageLink.dataset.navTarget || '';
+      if (page) return page;
+      const href = pageLink.getAttribute('href') || '';
+      if (href === '#home' || href === '/') return 'home';
+      return href.startsWith('#') ? href.slice(1) : '';
+    }
+    const hashLink = element.closest('a[href^="#"]');
+    if (hashLink) {
+      const href = hashLink.getAttribute('href') || '';
+      return href === '#home' ? 'home' : href.slice(1);
+    }
+    return '';
+  }
+
+  function isProtectedClick(target) {
+    const route = getRoute(target);
+    if (route) return route !== 'home';
+    if (target.closest('.open-course, .folder-card, #lsSideSettings, #settingsLaunch, #accountBtn, #menuToggle')) return true;
+    if (target.closest('.hero button[onclick*="#tests"]')) return true;
+    return false;
+  }
+
+  function showLoginPrompt(element) {
+    pendingElement = element && element.isConnected ? element : null;
+    authPromptOpen = true;
+    if (typeof window.openAuth === 'function') window.openAuth('login');
+    const message = document.getElementById('authMessage');
+    if (message) message.textContent = 'इस सेक्शन को खोलने के लिए पहले अपने LearnSetu अकाउंट में लॉगिन करें। अकाउंट नहीं है तो Join Free चुनें।';
+  }
+
+  function replayPendingAction() {
+    if (!pendingElement || !pendingElement.isConnected) {
+      pendingElement = null;
+      return;
+    }
+    const element = pendingElement;
+    pendingElement = null;
+    authPromptOpen = false;
+    window.setTimeout(() => element.click(), 0);
+  }
+
+  document.addEventListener('click', function (event) {
+    const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+    if (!target || !isProtectedClick(target)) return;
+    if (ready && session) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+    if (ready && !session) showLoginPrompt(target.closest('a,button') || target);
+    else {
+      pendingElement = target.closest('a,button') || target;
+      const message = document.getElementById('authMessage');
+      if (typeof window.openAuth === 'function') window.openAuth('login');
+      if (message) message.textContent = 'Account status check हो रहा है। एक पल बाद फिर कोशिश करें।';
+    }
+  }, true);
+
+  document.addEventListener('submit', function (event) {
+    if (event.target?.id !== 'globalSearchForm') return;
+    if (ready && session) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+    showLoginPrompt(event.target.querySelector('button[type="submit"]') || event.target);
+  }, true);
+
+  async function refreshSession() {
+    if (!client?.auth?.getSession) {
+      ready = true;
+      session = null;
+      return;
+    }
+    try {
+      const result = await client.auth.getSession();
+      session = result?.data?.session || null;
+    } catch (error) {
+      console.error('LearnSetu login gate could not read session:', error);
+      session = null;
+    } finally {
+      ready = true;
+      if (session && pendingElement) replayPendingAction();
+    }
+  }
+
+  if (client?.auth?.onAuthStateChange) {
+    client.auth.onAuthStateChange(function (_event, nextSession) {
+      session = nextSession || null;
+      ready = true;
+      if (session && pendingElement) replayPendingAction();
+      if (!session) {
+        pendingElement = null;
+        authPromptOpen = false;
+        const courseModal = document.getElementById('courseModal');
+        if (courseModal) courseModal.style.display = 'none';
+        const accountModal = document.getElementById('accountModal');
+        if (accountModal) accountModal.style.display = 'none';
+        const backToDashboard = document.getElementById('lsPageBack');
+        if (backToDashboard && !backToDashboard.hidden) backToDashboard.click();
+        else {
+          try { history.replaceState(null, '', '#home'); } catch (_) {}
+        }
+      }
+    });
+  }
+
+  window.addEventListener('hashchange', function () {
+    const route = (window.location.hash || '').replace(/^#/, '');
+    if (route && route !== 'home' && !(ready && session)) {
+      history.replaceState(null, '', '#home');
+      showLoginPrompt(null);
+    }
+  });
+
+  refreshSession();
+  window.learnsetuLoginGate = {
+    isLoggedIn: () => !!session,
+    isReady: () => ready,
+    requireLogin: (element) => {
+      if (ready && session) return true;
+      showLoginPrompt(element || null);
+      return false;
+    }
+  };
+})();
+</script>
+
 </body>
 </html>
