@@ -118,7 +118,8 @@ footer{background:#15182a;color:white;padding:28px;text-align:center;line-height
  .test-section .filters button{white-space:nowrap}
 }
 @media(min-width:721px) and (max-width:900px){.site-header nav{order:3;grid-column:1/-1}.site-header{display:flex;flex-wrap:wrap}}
-\n
+
+
 /* LearnSetu paid course checkout */
 .course .course-actions{display:grid;gap:9px;margin-top:12px}
 .course .course-actions button{width:100%;margin:0}
@@ -337,7 +338,10 @@ body{padding-left:var(--ls-sidebar-width)!important}
 .global-search .search-symbol svg{width:25px;height:25px;display:block}
 #globalSearchButton,#globalMic{display:grid;place-items:center}
 #globalSearchButton svg{width:22px;height:22px;stroke:currentColor}
-#globalMic svg{width:21px;height:21px;stroke:currentColor}\n#globalSearchButton{background:#4285f4!important;color:#fff!important;border-radius:12px!important}\n#globalMic{background:#f1f5ff!important;color:#2563eb!important;border-radius:12px!important}\n#globalSearchButton:hover,#globalMic:hover{filter:brightness(.96)}
+#globalMic svg{width:21px;height:21px;stroke:currentColor}
+#globalSearchButton{background:#4285f4!important;color:#fff!important;border-radius:12px!important}
+#globalMic{background:#f1f5ff!important;color:#2563eb!important;border-radius:12px!important}
+#globalSearchButton:hover,#globalMic:hover{filter:brightness(.96)}
 @media(max-width:850px){
  body{padding-left:0!important}
  #lsSidebar{width:min(290px,86vw);transform:translateX(-105%);transition:transform .25s ease;z-index:220}
@@ -484,6 +488,200 @@ footer a,footer a:visited{color:#2459a6!important;font-weight:700!important;text
 .profile-avatar-edit:hover{transform:translateY(-1px);box-shadow:0 5px 16px #5145cd35!important}
 .profile-avatar-edit:focus-visible,.profile-photo-link:focus-visible{outline:3px solid #a5b4fc!important;outline-offset:3px!important}
 body.night-mode .profile-camera-badge{background:#252a40!important;color:#e8eaff!important;border-color:#454c69!important}
+</style>
+
+
+<style id="learnsetu-professional-polish">
+:root {
+  --ls-brand-dark: #0f172a;
+  --ls-brand-navy: #1e293b;
+  --ls-brand-primary: #4f46e5;
+  --ls-brand-primary-hover: #4338ca;
+  --ls-brand-accent: #f59e0b;
+  --ls-brand-success: #10b981;
+  --ls-surface: #ffffff;
+  --ls-bg-soft: #f8fafc;
+  --ls-border: #e2e8f0;
+  --ls-text-main: #0f172a;
+  --ls-text-muted: #475569;
+}
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  background: var(--ls-bg-soft);
+  color: var(--ls-text-main);
+  -webkit-font-smoothing: antialiased;
+}
+/* Refined Course Grid */
+.visual-courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 22px;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+.visual-course {
+  background: var(--ls-surface);
+  border-radius: 18px;
+  border: 1px solid var(--ls-border);
+  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.visual-course:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(79, 70, 229, 0.14);
+}
+/* Professional Footer */
+.ls-pro-footer {
+  background: linear-gradient(135deg, #0b162c 0%, #16294a 100%) !important;
+  color: #e2e8f0 !important;
+  padding: 48px 5% 24px !important;
+  border-top: 3px solid var(--ls-brand-accent) !important;
+  text-align: left !important;
+  margin-top: 40px;
+}
+.ls-pro-footer-grid {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 32px;
+}
+.ls-pro-footer h2 {
+  color: #ffffff !important;
+  font-size: 26px !important;
+  margin: 0 0 8px !important;
+  letter-spacing: -0.5px;
+}
+.ls-pro-footer h2 span {
+  color: var(--ls-brand-accent);
+}
+.ls-pro-footer h3 {
+  color: #f8fafc !important;
+  font-size: 14px !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 14px !important;
+}
+.ls-pro-footer p {
+  color: #cbd5e1 !important;
+  font-size: 13.5px !important;
+  line-height: 1.7 !important;
+  margin: 6px 0 !important;
+}
+.ls-pro-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 9px;
+}
+.ls-pro-footer a,
+.ls-pro-footer a:visited {
+  color: #cbd5e1 !important;
+  text-decoration: none !important;
+  font-weight: 500 !important;
+  font-size: 13.5px !important;
+  transition: color 0.15s ease;
+}
+.ls-pro-footer a:hover {
+  color: #fbbf24 !important;
+  text-decoration: underline !important;
+}
+.ls-pro-footer-bottom {
+  max-width: 1240px;
+  margin: 34px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  color: #94a3b8;
+}
+/* Legal Policy Modal */
+.ls-legal-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.72);
+  z-index: 300;
+  padding: 20px;
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+}
+.ls-legal-modal.open {
+  display: flex;
+}
+.ls-legal-box {
+  background: #ffffff;
+  color: #1e293b;
+  width: min(760px, 100%);
+  max-height: 86vh;
+  overflow-y: auto;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+  position: relative;
+}
+.ls-legal-box h2 {
+  color: #0f172a;
+  font-size: 24px;
+  margin: 0 0 6px;
+}
+.ls-legal-box .ls-legal-updated {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 18px;
+  display: block;
+}
+.ls-legal-box h3 {
+  color: #1e3a8a;
+  font-size: 16px;
+  margin: 18px 0 6px;
+}
+.ls-legal-box p, .ls-legal-box li {
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 6px 0;
+}
+.ls-legal-box ul {
+  padding-left: 20px;
+}
+.ls-legal-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 8px 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ls-legal-close:hover {
+  background: #e2e8f0;
+}
+body.night-mode .ls-legal-box {
+  background: #171a2b;
+  color: #e2e8f0;
+}
+body.night-mode .ls-legal-box h2 { color: #ffffff; }
+body.night-mode .ls-legal-box h3 { color: #93c5fd; }
+body.night-mode .ls-legal-box p, body.night-mode .ls-legal-box li { color: #cbd5e1; }
+body.night-mode .ls-legal-close { background: #262c45; color: #fff; border-color: #3f4769; }
+@media (max-width: 820px) {
+  .ls-pro-footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) {
+  .ls-pro-footer-grid { grid-template-columns: 1fr; gap: 24px; }
+  .ls-pro-footer-bottom { flex-direction: column; text-align: center; }
+  .ls-legal-box { padding: 20px; }
+}
 </style>
 
 </head>
@@ -636,10 +834,10 @@ body.night-mode .profile-camera-badge{background:#252a40!important;color:#e8eaff
     <article class="course visual-course" data-course-type="free"><div class="course-cover cover-reason"><img src="https://images.unsplash.com/photo-1453738773917-9c3eff1db985?auto=format&fit=crop&w=900&q=85" alt="Notebook and study desk"><span class="cover-label">COMPETITIVE EXAMS</span><span class="cover-icon">🧩</span></div><div class="visual-course-body"><div class="course-meta"><span class="free-chip">FREE NOTES</span><span>🧩 Aptitude</span></div><h3>Reasoning Ability</h3><p>Series, analogy, coding-decoding, directions, ranking and syllogism.</p><div class="course-bottom"><strong class="free-price">Free</strong><button class="primary open-course" data-course="reasoning">Explore Notes <span>→</span></button></div></div></article>
     <article class="course visual-course" data-course-type="free"><div class="course-cover cover-english"><img src="https://images.unsplash.com/photo-1455390582262-044c436d6a8f?auto=format&fit=crop&w=900&q=85" alt="Notebook and pen for English study"><span class="cover-label">LANGUAGE SKILLS</span><span class="cover-icon">A↗Z</span></div><div class="visual-course-body"><div class="course-meta"><span class="free-chip">FREE NOTES</span><span>✍️ Language</span></div><h3>English Language</h3><p>Grammar, tenses, vocabulary, comprehension and exam practice.</p><div class="course-bottom"><strong class="free-price">Free</strong><button class="primary open-course" data-course="english">Explore Notes <span>→</span></button></div></div></article>
     <article class="course visual-course" data-course-type="free"><div class="course-cover cover-gk"><img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=85" alt="Books in a library"><span class="cover-label">GENERAL AWARENESS</span><span class="cover-icon">🌍</span></div><div class="visual-course-body"><div class="course-meta"><span class="free-chip">FREE NOTES</span><span>🌏 General Studies</span></div><h3>GS & General Knowledge</h3><p>History, Polity, Geography, Economics, Science, Static GK and Current Affairs.</p><div class="course-bottom"><strong class="free-price">Free</strong><button class="primary open-course" data-course="gsgk">Explore Notes <span>→</span></button></div></div></article>
-  </div>
     <article class="course visual-course" data-course-type="paid"><div class="course-cover"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85" alt="Excel data dashboard"><span class="cover-label premium-label">PREMIUM SKILL</span><span class="cover-icon">▥</span></div><div class="visual-course-body"><div class="course-meta"><span class="paid-chip">PREMIUM COURSE</span><span>📊 Career Skills</span></div><h3>Advanced MS Excel</h3><p>Formulas, functions, charts, PivotTables, dashboards and projects.</p><div class="course-bottom"><strong class="paid-price">₹500 <small>one-time</small></strong><button class="primary open-course" data-course="excel">View Preview <span>→</span></button></div></div><a class="buy-course" href="https://razorpay.me/@vipinkumarupadhyay?amount=bd6mwPoVV2sRePhB8DGUcw%3D%3D" target="_blank" rel="noopener noreferrer">Unlock Full Course — ₹500</a></article>
     <article class="course visual-course" data-course-type="paid"><div class="course-cover"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85" alt="Power BI analytics"><span class="cover-label premium-label">PREMIUM SKILL</span><span class="cover-icon">📈</span></div><div class="visual-course-body"><div class="course-meta"><span class="paid-chip">PREMIUM COURSE</span><span>📉 Analytics</span></div><h3>Power BI & Data Analytics</h3><p>Data cleaning, modelling, DAX basics, visual reports and dashboards.</p><div class="course-bottom"><strong class="paid-price">₹500 <small>one-time</small></strong><button class="primary open-course" data-course="powerbi">View Preview <span>→</span></button></div></div><a class="buy-course" href="https://razorpay.me/@vipinkumarupadhyay?amount=bd6mwPoVV2sRePhB8DGUcw%3D%3D" target="_blank" rel="noopener noreferrer">Unlock Full Course — ₹500</a></article>
     <article class="course visual-course" data-course-type="paid"><div class="course-cover"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=85" alt="Cyber security technology"><span class="cover-label premium-label">PREMIUM SKILL</span><span class="cover-icon">🛡️</span></div><div class="visual-course-body"><div class="course-meta"><span class="paid-chip">PREMIUM COURSE</span><span>🛡️ Technology</span></div><h3>Cyber Security Basics</h3><p>Security principles, safe networks, threat awareness and defensive practices.</p><div class="course-bottom"><strong class="paid-price">₹500 <small>one-time</small></strong><button class="primary open-course" data-course="cyber">View Preview <span>→</span></button></div></div><a class="buy-course" href="https://razorpay.me/@vipinkumarupadhyay?amount=bd6mwPoVV2sRePhB8DGUcw%3D%3D" target="_blank" rel="noopener noreferrer">Unlock Full Course — ₹500</a></article>
+  </div>
   <p class="payment-note">Every premium course is priced at ₹500. Payment verification is required before full course access is enabled.</p>
 </section>
 
@@ -718,18 +916,50 @@ body.night-mode .profile-camera-badge{background:#252a40!important;color:#e8eaff
 
 <section><div class="cta"><h2>Start Your Learning Journey</h2><p>Create your free account with LearnSetu.</p><button class="light" onclick="openAuth('signup')">Create Free Account</button></div></section>
 
-<footer>
-  <h2>LearnSetu</h2><p>Learn, Grow, Succeed.</p>
-  <p>Website Owner: Vipin Kumar Upadhyay</p>
-  <p>WhatsApp: <a style="color:white" href="https://wa.me/919140457180">9140457180</a> | <a style="color:white" href="https://wa.me/919236149221">9236149221</a></p>
-  <nav class="ls-footer-links" aria-label="Footer links">
-   <a href="#terms" data-footer-view="terms">Terms</a>
-   <a href="#privacy" data-footer-view="privacy">Privacy Policy</a>
-   <a href="#refund" data-footer-view="refund">Refund Policy</a>
-   <a href="https://pib.gov.in/" target="_blank" rel="noopener">Govt. Information Sources</a>
-   <a href="https://wa.me/919140457180" target="_blank" rel="noopener">Help · 24×7</a>
-  </nav>
-  <p>© 2026 LearnSetu. All rights reserved.</p>
+<footer class="ls-pro-footer" role="contentinfo">
+  <div class="ls-pro-footer-grid">
+    <div>
+      <h2>LearnSetu<span>.</span></h2>
+      <p>Learn · Grow · Succeed — Your unified platform for SSC, Railway, Defence, B.Tech, College, Polytechnic courses, notes, and mock tests.</p>
+      <p style="margin-top:12px!important;"><strong>Website Owner:</strong> Vipin Kumar Upadhyay</p>
+      <p><strong>Support (WhatsApp):</strong> <a href="https://wa.me/919140457180" target="_blank" rel="noopener noreferrer">+91 9140457180</a> | <a href="https://wa.me/919236149221" target="_blank" rel="noopener noreferrer">+91 9236149221</a></p>
+      <p><strong>Support Hours:</strong> 10:00 AM – 7:00 PM IST</p>
+    </div>
+    <div>
+      <h3>Quick Navigation</h3>
+      <ul>
+        <li><a href="#home">Home / Dashboard</a></li>
+        <li><a href="#courses">Free &amp; Paid Courses</a></li>
+        <li><a href="#tests">Mock Test Arena</a></li>
+        <li><a href="#notes">Notes Library</a></li>
+        <li><a href="#current-affairs">Daily Current Affairs</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Official Resources</h3>
+      <ul>
+        <li><a href="https://pib.gov.in/" target="_blank" rel="noopener noreferrer">PIB Official Releases ↗</a></li>
+        <li><a href="https://ssc.gov.in/" target="_blank" rel="noopener noreferrer">SSC Official Portal ↗</a></li>
+        <li><a href="https://www.rrbapply.gov.in/" target="_blank" rel="noopener noreferrer">RRB Apply Portal ↗</a></li>
+        <li><a href="https://upsc.gov.in/" target="_blank" rel="noopener noreferrer">UPSC Official Website ↗</a></li>
+        <li><a href="https://wa.me/919140457180" target="_blank" rel="noopener noreferrer">Help Desk · WhatsApp ↗</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Legal &amp; Policies</h3>
+      <ul>
+        <li><a href="#terms" data-legal-open="terms">Terms &amp; Conditions</a></li>
+        <li><a href="#privacy" data-legal-open="privacy">Privacy Policy</a></li>
+        <li><a href="#refund" data-legal-open="refund">Refund &amp; Cancellation Policy</a></li>
+        <li><a href="#disclaimer" data-legal-open="disclaimer">Disclaimer</a></li>
+        <li><a href="#copyright" data-legal-open="copyright">Copyright Notice</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ls-pro-footer-bottom">
+    <span>© 2026 LearnSetu. All Rights Reserved.</span>
+    <span>Managed by Vipin Kumar Upadhyay · Uttar Pradesh, India</span>
+  </div>
 </footer>
 
 <div class="modal course-reader" id="courseModal"><div class="modal-box">
@@ -953,7 +1183,7 @@ const banks={
  ],
  Maths:[
   ['15% of 200 equals:',['15','20','30','40'],2,'0.15 × 200 = 30.'],
-  ['The value of 12 × 8 is:',['86','96','108',' દ'],1,'12 × 8 = 96.'],
+  ['The value of 12 × 8 is:',['86','96','108','112'],1,'12 × 8 = 96.'],
   ['The square of 13 is:',['139','159','169','179'],2,'13 × 13 = 169.'],
   ['If x + 7 = 15, x equals:',['6','7','8','9'],2,'x = 15 − 7 = 8.'],
   ['LCM of 4 and 6 is:',['8','10','12','24'],2,'12 is the smallest common multiple.'],
@@ -1466,6 +1696,114 @@ function downloadTestReport(report,questions,userAnswers){
 
 
 
+
+
+<!-- LearnSetu Legal & Policy Modal -->
+<div class="ls-legal-modal" id="lsLegalModal" role="dialog" aria-modal="true" aria-labelledby="lsLegalTitle">
+  <div class="ls-legal-box">
+    <button type="button" class="ls-legal-close" id="lsLegalClose" aria-label="Close policy">✕ Close</button>
+    <h2 id="lsLegalTitle">Legal Policy</h2>
+    <span class="ls-legal-updated">Last Updated: December 2026 · LearnSetu</span>
+    <div id="lsLegalBody"></div>
+  </div>
+</div>
+<script id="learnsetu-legal-modal-script">
+(function(){
+  const modal = document.getElementById('lsLegalModal');
+  const titleEl = document.getElementById('lsLegalTitle');
+  const bodyEl = document.getElementById('lsLegalBody');
+  const closeBtn = document.getElementById('lsLegalClose');
+  const policies = {
+    terms: {
+      title: 'Terms & Conditions',
+      html: `
+        <p>Welcome to <strong>LearnSetu</strong>. By accessing or using our website, courses, notes, mock tests, or AI study tools, you agree to be bound by these Terms &amp; Conditions.</p>
+        <h3>1. Use of Platform</h3>
+        <ul>
+          <li>LearnSetu is an educational platform intended solely for personal, lawful learning and exam preparation.</li>
+          <li>You must not copy, redistribute, resell, or publicly reproduce paid course material, mock tests, or proprietary notes without prior written permission.</li>
+        </ul>
+        <h3>2. Accounts &amp; Security</h3>
+        <p>You are responsible for maintaining the confidentiality of your account credentials (email, password, or OTP). LearnSetu will never ask for your password or OTP outside official login screens.</p>
+        <h3>3. Paid Courses &amp; Access</h3>
+        <p>Premium courses are priced as displayed on the platform. Access to full course content is granted only after successful payment verification.</p>
+        <h3>4. Modifications</h3>
+        <p>LearnSetu reserves the right to update courses, features, pricing, or these terms at any time. Continued use of the website constitutes acceptance of updated terms.</p>
+      `
+    },
+    privacy: {
+      title: 'Privacy Policy',
+      html: `
+        <p>LearnSetu respects your privacy and is committed to protecting your personal information.</p>
+        <h3>1. Information We Collect</h3>
+        <ul>
+          <li><strong>Account Details:</strong> Name, email address, or mobile number provided during sign-up/login.</li>
+          <li><strong>Local Preferences:</strong> Theme mode, brightness, study planner tasks, and mock test history saved in your browser's local storage.</li>
+        </ul>
+        <h3>2. How We Use Information</h3>
+        <p>We use your information solely to provide account access, save your learning preferences, deliver purchased courses, and respond to support requests.</p>
+        <h3>3. Third-Party Services</h3>
+        <p>Authentication, payments, and embedded videos may use trusted third-party services (such as Supabase, Razorpay, and YouTube). Their respective privacy policies govern data processed on their platforms.</p>
+        <h3>4. Data Safety &amp; Contact</h3>
+        <p>We do not sell or rent your personal data to third parties. For privacy or account deletion requests, contact us via WhatsApp at <strong>+91 9140457180</strong>.</p>
+      `
+    },
+    refund: {
+      title: 'Refund & Cancellation Policy',
+      html: `
+        <p>Please read this policy carefully before purchasing any paid course or digital study material on LearnSetu.</p>
+        <h3>1. Digital Products</h3>
+        <p>Because LearnSetu provides instant digital access to educational content, notes, and course materials, purchases are generally non-refundable once full access has been enabled.</p>
+        <h3>2. Duplicate or Failed Transactions</h3>
+        <p>If money is deducted from your account for a failed transaction or duplicate payment, please contact our support team within <strong>7 days</strong> with your payment reference/transaction ID. Verified excess amounts will be refunded to the original payment method within 5–7 business days.</p>
+        <h3>3. Support Before Purchase</h3>
+        <p>Every paid course includes a free preview chapter so you can review the quality and structure before purchasing. For any queries, contact us on WhatsApp at <strong>+91 9140457180</strong> or <strong>+91 9236149221</strong>.</p>
+      `
+    },
+    disclaimer: {
+      title: 'Disclaimer',
+      html: `
+        <p>LearnSetu is an independent private educational platform managed by <strong>Vipin Kumar Upadhyay</strong>.</p>
+        <ul>
+          <li>LearnSetu is <strong>not</strong> affiliated with, endorsed by, or an official portal of any government department (SSC, RRB, UPSC, UPPSC, UPSSSC, NTA, etc.).</li>
+          <li>All government job notifications and links provided on LearnSetu are for informational convenience only. Always verify dates, eligibility, fees, and rules on the respective official government website before applying.</li>
+          <li>Practice questions and mock tests are starter/sample questions prepared for learning and revision purposes.</li>
+        </ul>
+      `
+    },
+    copyright: {
+      title: 'Copyright Notice',
+      html: `
+        <p><strong>© 2026 LearnSetu. All Rights Reserved.</strong></p>
+        <p>All original text, design, layout, study guides, notes, graphics, and source code on LearnSetu are the intellectual property of LearnSetu (Website Owner: Vipin Kumar Upadhyay), unless otherwise stated.</p>
+        <p>Unauthorized copying, reproduction, redistribution, or commercial exploitation of any content from this website is strictly prohibited without prior written permission.</p>
+        <p>Third-party trademarks, logos, exam names (SSC, RRB, UPSC, etc.), and external links belong to their respective owners and are used strictly for identification and educational reference.</p>
+      `
+    }
+  };
+  function openLegal(key) {
+    const p = policies[key];
+    if (!p || !modal) return;
+    titleEl.textContent = p.title;
+    bodyEl.innerHTML = p.html;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLegal() {
+    modal?.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('[data-legal-open]').forEach(el => {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      openLegal(el.getAttribute('data-legal-open'));
+    });
+  });
+  closeBtn?.addEventListener('click', closeLegal);
+  modal?.addEventListener('click', e => { if (e.target === modal) closeLegal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal?.classList.contains('open')) closeLegal(); });
+})();
+</script>
 
 </body></html>`);w.document.close();
 }
@@ -2126,7 +2464,7 @@ body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador>*{visibility:visible!import
 </script>
 
 
-<style id="learnsetu-interface-visibility-fix">
+<style id="learnsetu-interface-visibility-fix-2">
 /* Improve header contrast and keep navigation inside the available page width. */
 .site-header{
   box-sizing:border-box!important;
@@ -2238,7 +2576,7 @@ body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador > *{
 </style>
 
 
-<script id="learnsetu-back-navigation-repair">
+<script id="learnsetu-back-navigation-repair-2">
 (function(){
   const body=document.body;
   const pageNames=['home','examFolders','current-affairs','notes','academicHub','courses','tests','quicklinks','learnsetu-video','ai-doubt','studyPlanner','pyqLibrary','entertainment','govHub','pwAmbassador'];
@@ -2263,7 +2601,7 @@ body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador > *{
 </script>
 
 
-<style id="learnsetu-interface-visibility-fix">
+<style id="learnsetu-interface-visibility-fix-3">
 .site-header{box-sizing:border-box!important;width:100%!important;min-height:76px!important;background:#102746!important;color:#fff!important;border-bottom:1px solid #345477!important;box-shadow:0 5px 18px rgba(8,24,48,.22)!important}
 .site-header .logo,.site-header .logo *, .site-header nav a,.site-header nav a:visited{color:#f8fbff!important;opacity:1!important;font-weight:800!important;text-shadow:none!important}
 .site-header nav a{display:inline-flex!important;align-items:center!important;min-height:38px!important;padding:8px 10px!important;border-radius:9px!important}
