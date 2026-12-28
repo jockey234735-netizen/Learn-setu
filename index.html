@@ -684,6 +684,55 @@ body.night-mode .ls-legal-close { background: #262c45; color: #fff; border-color
 }
 </style>
 
+
+<style id="learnsetu-final-layout-fixes">
+/* Footer: keep the complete ownership line visible and uncluttered. */
+.ls-pro-footer-bottom{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 22px;padding:18px 16px 8px;margin-top:28px;min-width:0}
+.ls-pro-footer-bottom span{display:block;max-width:100%;overflow-wrap:anywhere;white-space:normal;line-height:1.65}
+.ls-pro-footer-bottom span:last-child{font-size:13px;color:#e2e8f0;font-weight:600;text-align:right}
+.ls-pro-footer{padding-bottom:26px}
+.ls-pro-footer-grid a{display:inline-block;min-height:28px;line-height:1.55;cursor:pointer}
+.ls-pro-footer-grid a:focus-visible{outline:2px solid #fbbf24;outline-offset:3px;border-radius:4px}
+
+/* AI tutor: compact right-side drawer, with all headings and text visible. */
+.ai-panel.ai-face-panel{display:none;position:fixed!important;left:auto!important;right:12px!important;top:12px!important;bottom:12px!important;transform:none!important;width:min(900px,calc(100vw - 24px))!important;height:auto!important;max-height:calc(100dvh - 24px)!important;z-index:301!important;border-radius:20px!important;overflow:hidden!important;flex-direction:column!important}
+.ai-panel.ai-face-panel.open{display:flex!important}
+.ai-face-head{flex:0 0 auto;min-width:0;gap:12px;padding:13px 16px!important}
+.ai-head-main{min-width:0;flex:1 1 auto}
+.ai-head-main strong,.ai-head-main p{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+.ai-head-main strong{font-size:clamp(14px,1.5vw,18px)}
+.ai-head-main p{font-size:12px!important;margin:4px 0 0!important}
+.ai-head-actions{flex:0 0 auto}
+.ai-face-layout{grid-template-columns:minmax(190px,.68fr) minmax(0,1.32fr)!important;gap:12px!important;padding:12px!important;flex:1 1 auto;min-height:0;overflow:hidden}
+.ai-avatar-stage{min-width:0;min-height:0!important;height:100%;padding:44px 10px 12px}
+.ai-avatar-label{top:12px;left:12px;right:12px;gap:5px;font-size:12px;flex-wrap:wrap}
+.ai-avatar-label small{font-size:10px}
+.ai-avatar-glow{width:170px;height:170px;top:60px}
+.ai-human-avatar{width:min(76%,220px)!important;max-height:52%;margin-top:12px!important}
+.ai-human-avatar svg{max-height:100%;object-fit:contain}
+.ai-avatar-caption{font-size:11px;text-align:center;margin:6px 4px 8px}
+.ai-conversation{min-width:0;min-height:0;height:100%}
+.ai-conversation-title{gap:8px;padding:11px 12px;min-width:0}
+.ai-conversation-title>div{min-width:0}
+.ai-conversation-title strong,.ai-conversation-title small{overflow-wrap:anywhere}
+.ai-conversation .ai-messages{min-width:0;overflow-y:auto;overflow-x:hidden}
+.ai-compose,.ai-tools{min-width:0;flex-wrap:wrap}
+.ai-compose textarea{min-width:0;max-width:100%}
+@media(max-width:700px){
+ .ls-pro-footer-bottom{justify-content:flex-start}
+ .ls-pro-footer-bottom span:last-child{text-align:left}
+ .ai-panel.ai-face-panel{inset:6px!important;width:auto!important;height:auto!important;max-height:none!important;border-radius:14px!important}
+ .ai-face-layout{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(112px,25%) minmax(0,1fr)!important;gap:8px!important;padding:8px!important}
+ .ai-avatar-stage{min-height:0!important;height:auto;padding:32px 8px 6px;flex-direction:row;justify-content:flex-start;gap:10px}
+ .ai-avatar-label{top:6px;left:10px;right:10px;font-size:10px}
+ .ai-avatar-glow{width:90px;height:90px;top:20px}
+ .ai-human-avatar{width:auto!important;height:100%;max-width:100px;max-height:90px;margin:0!important}
+ .ai-human-avatar svg{height:100%;width:auto;max-width:100px}
+ .ai-avatar-caption{margin:0;font-size:10px}
+ .ai-conversation-title{padding:8px 10px}
+}
+@media(prefers-reduced-motion:reduce){.ai-panel.ai-face-panel,.ai-human-avatar{animation:none!important}}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -2077,34 +2126,7 @@ body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador>*{visibility:visible!import
  },true);
 })();
 </script>
-<style id="learnsetu-back-button-style">
-#learnsetuBackButton{position:fixed;right:18px;bottom:20px;z-index:150;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 17px;background:#173b73;color:#fff;font:600 14px Arial,sans-serif;box-shadow:0 5px 18px rgba(0,0,0,.22);cursor:pointer}
-#learnsetuBackButton:hover{background:#2458a5}
-#learnsetuBackButton:focus-visible{outline:3px solid #8bdcff;outline-offset:3px}
-@media(max-width:600px){#learnsetuBackButton{right:12px;bottom:14px;padding:11px 14px}}
-</style>
-<button id="learnsetuBackButton" type="button" aria-label="Return to LearnSetu home"><span aria-hidden="true">←</span> वापस जाएँ</button>
-<script id="learnsetu-back-button-script">
-(function(){
- const backButton=document.getElementById('learnsetuBackButton');
- if(!backButton) return;
- backButton.addEventListener('click',()=>{
-   const pageBack=document.getElementById('lsPageBack');
-   if(pageBack && !pageBack.hidden){pageBack.click();window.scrollTo({top:0,behavior:'smooth'});return;}
-   const closeSelectors=['#testModal .close','#authModal .close','#accountModal .close','.course-reader .close','#settingsClose','#profileDrawerClose','#closeAi','#aiClose'];
-   for(const selector of closeSelectors){
-     const close=document.querySelector(selector);
-     if(close && close.offsetParent!==null){close.click();return;}
-   }
-   const drawer=document.getElementById('profileDrawer');
-   if(drawer && drawer.classList.contains('open')){document.getElementById('profileDrawerClose')?.click();return;}
-   const homeLink=document.querySelector('#lsSidebar [data-page="home"]');
-   if(homeLink){homeLink.click();window.scrollTo({top:0,behavior:'smooth'});return;}
-   const home=document.getElementById('home');
-   if(home) home.scrollIntoView({behavior:'smooth',block:'start'}); else window.scrollTo({top:0,behavior:'smooth'});
- });
-})();
-</script>
+
 
 
 <script>
@@ -2943,5 +2965,29 @@ footer a,footer a:visited{color:#f6d27a!important}
 })();
 </script>
 
+
+<script id="learnsetu-footer-navigation-fix">
+(function(){
+ const targets={
+  '#home':'home',
+  '#courses':'courses',
+  '#tests':'tests',
+  '#notes':'notes',
+  '#current-affairs':'current-affairs'
+ };
+ document.addEventListener('click',function(event){
+  const link=event.target.closest('.ls-pro-footer a[href^="#"]');
+  if(!link) return;
+  const href=link.getAttribute('href');
+  const id=targets[href];
+  if(!id) return;
+  const section=document.getElementById(id);
+  if(!section) return;
+  event.preventDefault();
+  section.scrollIntoView({behavior:'smooth',block:'start'});
+  try{history.replaceState(null,'',href);}catch(_){}
+ },true);
+})();
+</script>
 </body>
 </html>
