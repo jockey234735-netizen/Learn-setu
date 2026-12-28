@@ -1023,8 +1023,16 @@ body.night-mode .ls-legal-close { background: #262c45; color: #fff; border-color
   <button class="close" id="closeModal">✕</button><h2 id="modalTitle">Create Account</h2><p id="modalDescription">Join LearnSetu and start learning.</p>
   <div class="auth-tabs"><button type="button" id="emailTab" class="active">Email</button><button type="button" id="phoneTab">Mobile OTP</button></div>
   <div class="auth-fields active" id="emailFields">
-    <input id="fullName" type="text" placeholder="Full Name"><input id="email" type="email" placeholder="Email Address"><input id="password" type="password" placeholder="Password">
+    <input id="fullName" type="text" placeholder="Full Name"><input id="email" type="email" placeholder="Email Address"><input id="password" type="password" placeholder="Password" autocomplete="current-password">
+    <button type="button" id="forgotPasswordBtn" class="light" style="display:none;text-align:right;background:transparent;color:#5145cd;padding:4px 0;margin-top:2px">Forgot Password?</button>
     <button class="primary" id="emailSubmit">Create Account</button>
+  </div>
+  <div id="passwordResetArea" style="display:none;margin-top:14px">
+    <h3 style="margin:8px 0">Create a new password</h3>
+    <p class="small-note">Enter your new password twice to update your LearnSetu account.</p>
+    <input id="newPassword" type="password" placeholder="New Password" autocomplete="new-password">
+    <input id="confirmNewPassword" type="password" placeholder="Confirm New Password" autocomplete="new-password">
+    <button type="button" class="primary" id="saveNewPasswordBtn">Update Password</button>
   </div>
   <div class="auth-fields" id="phoneFields">
     <input id="phoneName" type="text" placeholder="Full Name (for new account)"><input id="phone" type="tel" placeholder="Mobile Number (+91XXXXXXXXXX)" autocomplete="tel">
@@ -1448,6 +1456,10 @@ function setMode(selectedMode){
  $('emailSubmit').textContent=mode==='signup'?'Create Account':'Log In';
  $('sendOtpBtn').textContent=mode==='signup'?'Send OTP & Create Account':'Send OTP';
  $('switchAuth').textContent=mode==='signup'?'Already have an account? Log in':'New here? Create an account';
+ $('forgotPasswordBtn').style.display=mode==='login'?'block':'none';
+ $('passwordResetArea').style.display='none';
+ $('emailFields').style.display='';
+ $('switchAuth').style.display='';
  $('otpArea').style.display='none';$('otp').value='';pendingPhone='';showMessage('');
 }
 function setAuthMethod(method){
@@ -1465,6 +1477,54 @@ $('closeModal').addEventListener('click',()=>$('authModal').style.display='none'
 $('closeAccount').addEventListener('click',()=>$('accountModal').style.display='none');
 $('switchAuth').addEventListener('click',()=>setMode(mode==='signup'?'login':'signup'));
 
+// Email password recovery: send a Supabase recovery link to the registered email.
+$('forgotPasswordBtn').addEventListener('click',async()=>{
+ const email=$('email').value.trim();
+ if(!email){showMessage('पहले अपना registered Gmail address डालें।');$('email').focus();return}
+ $('forgotPasswordBtn').disabled=true;showMessage('Password reset link भेजा जा रहा है...');
+ try{
+  const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:'https://jockey234735-netizen.github.io/Learn-setu/'});
+  if(error)throw error;
+  showMessage('अगर इस email से account मौजूद है, तो password reset link भेज दिया गया है। अपना Inbox और Spam folder चेक करें।');
+ }catch(error){showMessage(error.message||'Reset link भेजने में समस्या हुई।')}
+ finally{$('forgotPasswordBtn').disabled=false}
+});
+
+// Supabase emits PASSWORD_RECOVERY after the user opens the recovery link.
+supabase.auth.onAuthStateChange((event)=>{
+ if(event==='PASSWORD_RECOVERY'){
+  $('authModal').style.display='block';
+  $('emailFields').style.display='none';
+  $('phoneFields').style.display='none';
+  $('emailTab').style.display='none';
+  $('phoneTab').style.display='none';
+  $('switchAuth').style.display='none';
+  $('forgotPasswordBtn').style.display='none';
+  $('modalTitle').textContent='Reset Password';
+  $('modalDescription').textContent='Choose a new password for your LearnSetu account.';
+  $('passwordResetArea').style.display='block';
+  showMessage('');
+ }
+});
+$('saveNewPasswordBtn').addEventListener('click',async()=>{
+ const password=$('newPassword').value;
+ const confirm=$('confirmNewPassword').value;
+ if(password.length<6){showMessage('Password कम से कम 6 characters का होना चाहिए।');return}
+ if(password!==confirm){showMessage('दोनों passwords match नहीं कर रहे हैं।');return}
+ $('saveNewPasswordBtn').disabled=true;showMessage('Password update हो रहा है...');
+ try{
+  const {error}=await supabase.auth.updateUser({password});
+  if(error)throw error;
+  $('newPassword').value='';$('confirmNewPassword').value='';
+  $('passwordResetArea').style.display='none';
+  $('authModal').style.display='none';
+  $('emailFields').style.display='';$('emailTab').style.display='';$('phoneTab').style.display='';$('switchAuth').style.display='';
+  await updateAccount();
+  alert('Password successfully updated. अब नए password से login कर सकते हैं।');
+ }catch(error){showMessage(error.message||'Password update नहीं हो पाया। Reset link दोबारा खोलकर कोशिश करें।')}
+ finally{$('saveNewPasswordBtn').disabled=false}
+});
+
 $('emailSubmit').addEventListener('click',async()=>{
  const email=$('email').value.trim(),password=$('password').value,fullName=$('fullName').value.trim();
  if(!email||!password){showMessage('Please enter your email and password.');return}
@@ -1473,7 +1533,7 @@ $('emailSubmit').addEventListener('click',async()=>{
  $('emailSubmit').disabled=true;showMessage('Please wait...');
  try{
   let result;
-  if(mode==='signup')result=await supabase.auth.signUp({email,password,options:{data:{full_name:fullName}}});
+  if(mode==='signup')result=await supabase.auth.signUp({email,password,options:{data:{full_name:fullName},emailRedirectTo:'https://jockey234735-netizen.github.io/Learn-setu/'}});
   else result=await supabase.auth.signInWithPassword({email,password});
   if(result.error)throw result.error;
   if(mode==='signup'&&!result.data.session)showMessage('Account created! Please confirm your email, then log in.');
@@ -2989,5 +3049,7 @@ footer a,footer a:visited{color:#f6d27a!important}
  },true);
 })();
 </script>
+
+
 </body>
 </html>
