@@ -1052,8 +1052,8 @@ body.night-mode .ls-legal-close { background: #262c45; color: #fff; border-color
    <div class="ai-status" id="aiStatus">Ready · Do not share passwords or private information.</div>
   </section>
  </div>
- <div class="ai-call-controls"><div class="ai-tools"><button type="button" id="aiListenToggle">🔊 Voice replies: On</button><button type="button" id="aiStopVoice">⏹ Stop voice</button><label class="ai-language-label" for="aiVoiceLanguage">Voice <select id="aiVoiceLanguage"><option value="hi-IN">Hindi</option><option value="en-IN">English</option></select></label><small id="aiVoiceHint">Tap mic and speak</small></div>
-  <form class="ai-compose ai-face-compose" id="aiForm"><button class="ai-voice-btn" type="button" id="aiMic" title="Speak your question">🎙️</button><textarea id="aiInput" rows="2" maxlength="10000" placeholder="Type here, or tap 🎙️ and speak. Your words will appear here..." required></textarea><button id="aiSend" type="submit">Send ↗</button></form>
+ <div class="ai-call-controls"><div class="ai-tools"><button type="button" id="aiListenToggle">🔊 Voice replies: On</button><button type="button" id="aiPauseVoice">⏸ Pause voice</button><button type="button" id="aiStopVoice">⏹ Stop voice</button><label class="ai-language-label" for="aiVoiceLanguage">Voice <select id="aiVoiceLanguage"><option value="hi-IN">Hindi</option><option value="en-IN">English</option></select></label><small id="aiVoiceHint">Tap mic and speak</small></div>
+  <form class="ai-compose ai-face-compose" id="aiForm"><button class="ai-voice-btn" type="button" id="aiMic" title="Speak your question">🎙️</button><textarea id="aiInput" rows="2" maxlength="10000" placeholder="Type here, or tap 🎙️ and speak. Your words will appear here..." required></textarea><button id="aiSend" type="submit" aria-label="Send message" title="Send message">➤</button></form>
   <small class="ai-privacy-note">Microphone and voice playback use your browser. This is an animated AI avatar, not a real human video call.</small>
  </div>
 </div>
@@ -1689,15 +1689,17 @@ const aiPanel=$('aiPanel'),aiMessages=$('aiMessages'),aiInput=$('aiInput'),aiSta
 let aiHistory=[],voiceReplies=true,recognition=null,isListening=false,voiceBaseText="";
 function openAi(){aiBackdrop.classList.add('open');aiPanel.classList.add('open');aiInput.focus();document.body.style.overflow='hidden'}
 function closeAi(){aiPanel.classList.remove('open');aiBackdrop.classList.remove('open');document.body.style.overflow='';if(recognition&&isListening)recognition.stop();if('speechSynthesis'in window)window.speechSynthesis.cancel()}
-function addAiMessage(text,who){const bubble=document.createElement('div');bubble.className='ai-bubble '+who;bubble.textContent=text;aiMessages.appendChild(bubble);aiMessages.scrollTop=aiMessages.scrollHeight;return bubble}
+function addAiMessage(text,who){const bubble=document.createElement('div');bubble.className='ai-bubble '+who;bubble.textContent=text;if(who==='user'){const actions=document.createElement('div');actions.className='ai-user-actions';const edit=document.createElement('button');edit.type='button';edit.textContent='✎ Edit';edit.addEventListener('click',()=>{if(bubble.querySelector('.ai-user-edit'))return;const editor=document.createElement('textarea');editor.className='ai-user-edit';editor.value=text;const row=document.createElement('div');row.className='ai-user-edit-actions';const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Cancel';cancel.addEventListener('click',()=>{bubble.textContent=text;bubble.appendChild(actions)});const save=document.createElement('button');save.type='button';save.textContent='Save';save.addEventListener('click',()=>{const updated=editor.value.trim();if(!updated)return;const oldText=text;bubble.textContent=updated;text=updated;const idx=aiHistory.map(x=>x.role).lastIndexOf('user');if(idx>=0&&aiHistory[idx].text===oldText)aiHistory[idx].text=updated;bubble.appendChild(actions);aiInput.value=updated;aiInput.focus();});row.append(cancel,save);bubble.textContent='';bubble.append(editor,row);editor.focus();});const del=document.createElement('button');del.type='button';del.textContent='✕ Delete';del.addEventListener('click',()=>{const idx=aiHistory.map(x=>x.role).lastIndexOf('user');if(idx>=0&&aiHistory[idx].text===text){aiHistory.splice(Math.max(0,idx),2)}bubble.remove();});actions.append(edit,del);bubble.appendChild(actions)}aiMessages.appendChild(bubble);aiMessages.scrollTop=aiMessages.scrollHeight;return bubble}
 function speakAnswer(text){if(!voiceReplies||!('speechSynthesis' in window))return;window.speechSynthesis.cancel();const face=$('aiHumanAvatar'),state=$('aiAvatarState');const utterance=new SpeechSynthesisUtterance(text);utterance.lang=/[\u0900-\u097F]/.test(text)?'hi-IN':'en-IN';utterance.rate=.96;utterance.pitch=1.02;utterance.onstart=()=>{face?.classList.add('speaking');if(state)state.textContent='Speaking…'};const finish=()=>{face?.classList.remove('speaking');if(state)state.textContent='Ready to talk'};utterance.onend=finish;utterance.onerror=finish;window.speechSynthesis.speak(utterance)}
-function setupSpeech(){const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SpeechRecognition){$('aiVoiceHint').textContent='Voice typing is not supported in this browser. Try Chrome or Edge.';$('aiMic').disabled=true;return}recognition=new SpeechRecognition();recognition.lang=$('aiVoiceLanguage')?.value||'hi-IN';recognition.interimResults=true;recognition.continuous=false;recognition.onstart=()=>{isListening=true;$('aiMic').classList.add('listening');$('aiMic').textContent='⏹ Stop';$('aiVoiceHint').textContent='Listening… your speech is being typed';$('aiAvatarState').textContent='Listening…'};recognition.onresult=e=>{let spokenText='';for(let i=0;i<e.results.length;i++)spokenText+=e.results[i][0].transcript;aiInput.value=[voiceBaseText,spokenText.trim()].filter(Boolean).join(voiceBaseText?' ':'');aiInput.dispatchEvent(new Event('input',{bubbles:true}))};recognition.onerror=e=>{$('aiVoiceHint').textContent='Mic error: '+e.error+' — allow microphone permission in browser settings'};recognition.onend=()=>{isListening=false;$('aiMic').classList.remove('listening');$('aiMic').textContent='🎙️ Speak';$('aiAvatarState').textContent='Ready to talk';$('aiVoiceHint').textContent=aiInput.value.trim()?'Speech typed. Edit if needed, then press Send.':'Tap mic and speak'};}
+function setupSpeech(){const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SpeechRecognition){$('aiVoiceHint').textContent='Voice typing is not supported in this browser. Try Chrome or Edge.';$('aiMic').disabled=true;return}recognition=new SpeechRecognition();recognition.lang=$('aiVoiceLanguage')?.value||'hi-IN';recognition.interimResults=true;recognition.continuous=true;recognition.onstart=()=>{isListening=true;$('aiMic').classList.add('listening');$('aiMic').textContent='⏹ Stop';$('aiVoiceHint').textContent='Listening… your speech is being typed';$('aiAvatarState').textContent='Listening…'};recognition.onresult=e=>{let spokenText='';for(let i=0;i<e.results.length;i++)spokenText+=e.results[i][0].transcript;aiInput.value=[voiceBaseText,spokenText.trim()].filter(Boolean).join(voiceBaseText?' ':'');aiInput.dispatchEvent(new Event('input',{bubbles:true}))};recognition.onerror=e=>{$('aiVoiceHint').textContent='Mic error: '+e.error+' — allow microphone permission in browser settings'};recognition.onend=()=>{isListening=false;$('aiMic').classList.remove('listening');$('aiMic').textContent='🎙️ Speak';$('aiAvatarState').textContent='Ready to talk';$('aiVoiceHint').textContent=aiInput.value.trim()?'Speech typed. Edit if needed, then press Send.':'Tap mic and speak'};}
 setupSpeech();
 $('aiVoiceLanguage')?.addEventListener('change',()=>{if(recognition)recognition.lang=$('aiVoiceLanguage').value});
 $('aiMic').addEventListener('click',()=>{if(!recognition)return;if(isListening){recognition.stop();return}try{voiceBaseText=aiInput.value.trim();recognition.lang=$('aiVoiceLanguage')?.value||'hi-IN';recognition.start()}catch(e){$('aiVoiceHint').textContent='Please try the mic again.'}});
 $('aiBackToSite').addEventListener('click',closeAi);
 $('aiListenToggle').addEventListener('click',()=>{voiceReplies=!voiceReplies;$('aiListenToggle').textContent=voiceReplies?'🔊 Voice replies: On':'🔇 Voice replies: Off';if(!voiceReplies&&'speechSynthesis'in window)window.speechSynthesis.cancel()});
-$('aiStopVoice').addEventListener('click',()=>{if('speechSynthesis'in window)window.speechSynthesis.cancel()});
+let aiVoicePaused=false;
+$('aiPauseVoice')?.addEventListener('click',()=>{if(!('speechSynthesis'in window))return;if(window.speechSynthesis.paused){window.speechSynthesis.resume();$('aiPauseVoice').textContent='⏸ Pause voice';}else if(window.speechSynthesis.speaking){window.speechSynthesis.pause();$('aiPauseVoice').textContent='▶ Resume voice';}});
+$('aiStopVoice').addEventListener('click',()=>{if('speechSynthesis'in window)window.speechSynthesis.cancel();$('aiPauseVoice').textContent='⏸ Pause voice';});
 $('aiClearChat')?.addEventListener('click',()=>{aiHistory=[];aiMessages.innerHTML='';addAiMessage('Namaste! 👋 Main LearnSetu Tutor hoon. Aap apna agla sawaal pooch sakte hain.','bot');if('speechSynthesis'in window)window.speechSynthesis.cancel()});
 $('aiLaunch').addEventListener('click',openAi);$('openAiFromSection').addEventListener('click',openAi);$('aiClose').addEventListener('click',closeAi);aiBackdrop.addEventListener('click',closeAi);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&aiPanel.classList.contains('open'))closeAi()});
@@ -2810,6 +2812,54 @@ footer a,footer a:visited{color:#f6d27a!important}
  body.ls-sidebar-collapsed #lsSidebar{width:min(290px,86vw)!important}
 }
 @media(max-width:600px){.ls-footer-links{gap:9px 14px}.ls-footer-links a{font-size:12px}.ls-social-rail{right:12px!important;bottom:18px!important}.ls-social-rail a{width:46px!important;height:46px!important}}
+
+/* LearnSetu AI Tutor: balanced desktop layout, readable conversation and clear controls */
+.ai-face-panel{display:flex!important;flex-direction:column!important;overflow:hidden!important;max-height:calc(100dvh - 28px)!important}
+.ai-face-head{flex:0 0 auto!important;display:flex!important;align-items:center!important;gap:12px!important}
+.ai-head-main{min-width:0!important;flex:1!important}
+.ai-head-main strong,.ai-head-main p{display:block!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.4!important}
+.ai-head-main p{margin:5px 0 0!important;font-size:13px!important;color:#e4eaff!important}
+.ai-face-layout{grid-template-columns:minmax(210px,.68fr) minmax(0,1.32fr)!important;flex:1 1 auto!important;min-height:0!important;overflow:hidden!important}
+.ai-avatar-stage{min-height:230px!important;max-height:100%!important}
+.ai-human-avatar{width:min(66%,235px)!important;max-height:65%!important;margin-top:22px!important}
+.ai-avatar-glow{width:190px!important;height:190px!important;top:54px!important}
+.ai-avatar-caption{margin:5px 0 12px!important;text-align:center!important;padding:0 10px!important}
+.ai-conversation{min-width:0!important;min-height:0!important}
+.ai-conversation .ai-messages{min-height:120px!important;overflow-y:auto!important;overflow-x:hidden!important;scroll-behavior:smooth!important}
+.ai-conversation .ai-bubble{overflow-wrap:anywhere!important;white-space:pre-wrap!important}
+.ai-call-controls{flex:0 0 auto!important;max-height:34vh!important;overflow-y:auto!important}
+.ai-call-controls .ai-tools{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:9px!important}
+.ai-call-controls .ai-tools button,.ai-language-label{min-height:40px!important;padding:9px 14px!important;font-size:13px!important;font-weight:700!important;border:1px solid #d7def1!important;background:#f4f6ff!important;color:#23366c!important;border-radius:12px!important}
+.ai-face-compose{display:grid!important;grid-template-columns:48px minmax(0,1fr) 52px!important;gap:10px!important;align-items:end!important;padding:9px!important;border:1px solid #cbd5eb!important;border-radius:18px!important;background:#fff!important;box-shadow:0 5px 20px #17255412!important}
+.ai-face-compose textarea{width:100%!important;min-width:0!important;min-height:48px!important;max-height:140px!important;resize:vertical!important;border:0!important;outline:0!important;box-shadow:none!important;font-size:15px!important;line-height:1.5!important;padding:11px 10px!important;caret-color:#245fe8!important;color:#18233c!important}
+.ai-face-compose textarea:focus{outline:0!important}
+.ai-face-compose #aiMic,.ai-face-compose #aiSend{width:48px!important;height:48px!important;min-width:48px!important;border:0!important;border-radius:15px!important;display:grid!important;place-items:center!important;font-size:21px!important;font-weight:800!important}
+.ai-face-compose #aiMic{background:#edf2ff!important;color:#244b9b!important}
+.ai-face-compose #aiSend{background:#2563eb!important;color:#fff!important;box-shadow:0 5px 13px #2563eb45!important;font-size:24px!important;cursor:pointer!important}
+.ai-face-compose #aiSend:hover{background:#174fc7!important;transform:translateY(-1px)}
+.ai-face-compose #aiSend:disabled{opacity:.55!important;cursor:not-allowed!important}
+.ai-user-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:7px}
+.ai-user-actions button{border:1px solid #ffffff55;background:#ffffff18;color:#fff;border-radius:8px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer}
+.ai-user-actions button:hover{background:#ffffff30}
+.ai-user-edit{width:100%;min-height:72px;border:1px solid #c9d5f2;border-radius:10px;padding:9px;font:inherit;color:#1d2b4d}
+.ai-user-edit-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:7px}
+.ai-user-edit-actions button{border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer}
+.ai-caret-hint{animation:lsCaretBlink 1s steps(2,start) infinite}
+@keyframes lsCaretBlink{to{opacity:0}}
+@media(max-width:760px){
+ .ai-face-panel{width:calc(100vw - 10px)!important;height:calc(100dvh - 10px)!important;max-height:calc(100dvh - 10px)!important}
+ .ai-face-layout{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(155px,24vh) minmax(0,1fr)!important;overflow:hidden!important}
+ .ai-avatar-stage{min-height:155px!important}
+ .ai-human-avatar{width:118px!important;max-height:70%!important;margin-top:18px!important}
+ .ai-avatar-glow{width:130px!important;height:130px!important;top:28px!important}
+ .ai-avatar-caption{font-size:10px!important;margin:0 0 3px!important}
+ .ai-call-controls{max-height:31vh!important}
+ .ai-call-controls .ai-tools button,.ai-language-label{min-height:36px!important;padding:7px 10px!important;font-size:12px!important}
+ .ai-face-compose{grid-template-columns:42px minmax(0,1fr) 46px!important;gap:7px!important}
+ .ai-face-compose #aiMic,.ai-face-compose #aiSend{width:42px!important;height:42px!important;min-width:42px!important}
+ .ai-face-compose textarea{font-size:14px!important;min-height:42px!important}
+}
+
 </style>
 <script id="learnsetu-sidebar-collapse-controller">
 (function(){
@@ -2830,6 +2880,15 @@ footer a,footer a:visited{color:#f6d27a!important}
    const collapsed=!document.body.classList.contains('ls-sidebar-collapsed');
    setCollapsed(collapsed);
    try{localStorage.setItem(key,String(collapsed))}catch(e){}
+ });
+ // Footer quick-navigation links: scroll to the matching real section and update the URL.
+ document.querySelectorAll('.ls-pro-footer a[href^="#"]').forEach(link=>{
+   if(link.hasAttribute('data-legal-open')) return;
+   link.addEventListener('click',function(e){
+     const id=(this.getAttribute('href')||'').slice(1);const target=document.getElementById(id);
+     if(!target)return;e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});
+     if(history.replaceState)history.replaceState(null,'','#'+id);
+   });
  });
  // Footer policy shortcuts use the existing account drawer when available.
  document.querySelectorAll('[data-footer-view]').forEach(link=>{
