@@ -3735,8 +3735,9 @@ body.ls-page-mode.ls-page-home .ls-float-star{right:8%;top:12%;color:#c79a45;fon
  if(document.readyState!=='loading'&&$m('lsMtcType')){const ev=new Event('DOMContentLoaded');document.dispatchEvent(ev)}
 })();
 </script>
-<!-- LearnSetu scroll layout correction -->
-<style id="learnsetu-scroll-layout-correction">
+
+<!-- LearnSetu: restore native document scrolling on every routed page -->
+<style id="learnsetu-native-page-scroll">
 html {
   height: auto !important;
   min-height: 100% !important;
@@ -3749,13 +3750,31 @@ body {
   min-height: 100vh !important;
   min-height: 100dvh !important;
   overflow-x: hidden !important;
-  overflow-y: visible !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: auto !important;
 }
-body.ls-page-mode.ls-page-home {
+body.ls-page-mode {
   height: auto !important;
   min-height: 100vh !important;
   min-height: 100dvh !important;
-  padding-bottom: 0 !important;
+  overflow: visible !important;
+}
+body.ls-page-mode #home,
+body.ls-page-mode #courses,
+body.ls-page-mode #tests,
+body.ls-page-mode #academicHub,
+body.ls-page-mode #current-affairs,
+body.ls-page-mode #notes,
+body.ls-page-mode #examFolders,
+body.ls-page-mode #govHub,
+body.ls-page-mode #pyqLibrary,
+body.ls-page-mode #quicklinks,
+body.ls-page-mode #learnsetu-video,
+body.ls-page-mode #ai-doubt,
+body.ls-page-mode #studyPlanner {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
   overflow: visible !important;
 }
 #lsSidebar {
@@ -3767,21 +3786,23 @@ body.ls-page-mode.ls-page-home {
   overflow-x: hidden !important;
   overflow-y: auto !important;
 }
+body.ls-page-mode.ls-page-home {
+  padding-bottom: 0 !important;
+}
 body.ls-page-mode.ls-page-home .ls-pro-footer {
   display: block !important;
   position: relative !important;
   inset: auto !important;
-  clear: both !important;
   float: none !important;
+  clear: both !important;
   width: 100% !important;
-  height: min(42vh, 360px) !important;
-  min-height: 190px !important;
+  height: auto !important;
+  min-height: 0 !important;
   max-height: 360px !important;
   margin: 40px 0 0 !important;
   overflow-x: hidden !important;
   overflow-y: auto !important;
   overscroll-behavior: contain !important;
-  -webkit-overflow-scrolling: touch !important;
   z-index: auto !important;
   box-sizing: border-box !important;
 }
@@ -3791,80 +3812,8 @@ body.ls-page-mode.ls-page-home .ls-pro-footer {
     right: auto !important;
     bottom: auto !important;
     max-height: 320px !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
   }
 }
 </style>
-
-<!-- Native-feel wheel scrolling fallback for LearnSetu content pages -->
-<style id="learnsetu-natural-scroll-final">
-html {
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-  scroll-behavior: smooth;
-  overscroll-behavior-y: auto !important;
-}
-body {
-  height: auto !important;
-  min-height: 100vh !important;
-  min-height: 100dvh !important;
-  overflow: visible !important;
-  overscroll-behavior-y: auto !important;
-}
-body.ls-page-mode #courses,
-body.ls-page-mode #tests,
-body.ls-page-mode #academicHub,
-body.ls-page-mode #current-affairs,
-body.ls-page-mode #notes,
-body.ls-page-mode #examFolders,
-body.ls-page-mode #home {
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  overflow: visible !important;
-}
-body.ls-page-mode .ls-pro-footer {
-  position: relative !important;
-  inset: auto !important;
-  float: none !important;
-  clear: both !important;
-  height: auto !important;
-  max-height: none !important;
-  overflow: visible !important;
-  margin-top: 40px !important;
-}
-</style>
-<script id="learnsetu-wheel-scroll-fallback">
-(function(){
-  if(window.__learnsetuWheelFallbackInstalled) return;
-  window.__learnsetuWheelFallbackInstalled=true;
-  function canScroll(el,dy){
-    if(!el || el===document.body || el===document.documentElement) return false;
-    const s=getComputedStyle(el);
-    if(!/(auto|scroll|overlay)/.test(s.overflowY)) return false;
-    if(el.scrollHeight<=el.clientHeight+1) return false;
-    return dy<0 ? el.scrollTop>0 : el.scrollTop+el.clientHeight<el.scrollHeight-1;
-  }
-  document.addEventListener('wheel',function(event){
-    if(event.defaultPrevented || !event.deltaY || !event.cancelable) return;
-    const target=event.target instanceof Element ? event.target : event.target.parentElement;
-    if(!target) return;
-    if(target.closest('#lsSidebar, .ls-pro-footer, .modal, #testModal, .ai-panel, .settings-panel, .profile-drawer, input, textarea, select, [contenteditable="true"]')) return;
-    let node=target;
-    while(node && node!==document.body && node!==document.documentElement){
-      if(canScroll(node,event.deltaY)) return;
-      node=node.parentElement;
-    }
-    const root=document.scrollingElement || document.documentElement;
-    const max=Math.max(0,root.scrollHeight-window.innerHeight);
-    if(max<=0) return;
-    const next=Math.max(0,Math.min(max,window.scrollY+event.deltaY));
-    if(Math.abs(next-window.scrollY)<0.5) return;
-    event.preventDefault();
-    window.scrollTo({top:next,behavior:'auto'});
-  },{capture:true,passive:false});
-})();
-</script>
 </body>
 </html>
