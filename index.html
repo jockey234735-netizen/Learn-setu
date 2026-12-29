@@ -3498,6 +3498,24 @@ body.ls-page-mode.ls-page-home .ls-float-star{right:8%;top:12%;color:#c79a45;fon
  function currentMap(){return $m('lsMtcType').value==='gov'?government:technical}
  function updateExams(){const map=currentMap();$m('lsMtcExam').innerHTML=options(map);const tech=$m('lsMtcType').value==='tech';['lsMtcBranchWrap','lsMtcSemesterWrap','lsMtcUnitWrap'].forEach(id=>$m(id).hidden=!tech);updateSubjects()}
  function updateSubjects(){const arr=currentMap()[$m('lsMtcExam').value]||['Mixed'];$m('lsMtcSubject').innerHTML=arr.map(s=>'<option>'+s+'</option>').join('');page=0;render()}
+ function parseTestNumber(value){
+  const raw=String(value||'').trim().toLowerCase();
+  const digit=raw.match(/(?:^|\\D)(\\d{1,3})(?:\\D|$)/);
+  if(digit){const n=Number(digit[1]);return n>=1&&n<=500?n:null;}
+  const words=raw.replace(/[-,]/g,' ').split(/\\s+/).filter(Boolean);
+  const small={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+  let total=0,current=0,seen=false;
+  for(const w of words){if(small[w]!==undefined){current+=small[w];seen=true;}else if(w==='hundred'){current=(current||1)*100;seen=true;}else if(w==='and'){}else return null;}
+  total+=current;return seen&&total>=1&&total<=500?total:null;
+ }
+ function openTestFromSearch(){
+  const input=$m('lsMtcSearch'),number=parseTestNumber(input.value);
+  if(number===null){$m('lsMtcStatus').textContent='Enter a test number from 1 to 500, then press Enter.';return;}
+  input.value=String(number);page=Math.floor((number-1)/20);render();
+  const target=$m('lsMtcGrid').querySelector('button[data-test="'+number+'"]');
+  if(target){target.focus();startCatalogueTest(number,target);}
+  else{$m('lsMtcStatus').textContent='Test '+number+' could not be found in this selection.';}
+ }
  function render(){
   const exam=$m('lsMtcExam').value,subject=$m('lsMtcSubject').value,term=$m('lsMtcSearch').value.trim().toLowerCase();
   $m('lsMtcTitle').textContent=exam+' — '+subject+' Test Library';
@@ -3526,6 +3544,7 @@ body.ls-page-mode.ls-page-home .ls-float-star{right:8%;top:12%;color:#c79a45;fon
  document.addEventListener('DOMContentLoaded',()=>{
   if(!$m('lsMtcType'))return;
   $m('lsMtcType').addEventListener('change',updateExams);$m('lsMtcExam').addEventListener('change',updateSubjects);$m('lsMtcSubject').addEventListener('change',()=>{page=0;render()});
+  $m('lsMtcSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();openTestFromSearch();}});
   $m('lsMtcCount').addEventListener('change',render);$m('lsMtcDifficulty').addEventListener('change',render);$m('lsMtcSearch').addEventListener('input',()=>{page=0;render()});
   $m('lsMtcPrev').addEventListener('click',()=>{page=Math.max(0,page-1);render()});$m('lsMtcNext').addEventListener('click',()=>{page++;render()});updateExams();
  });
