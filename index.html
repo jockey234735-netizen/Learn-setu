@@ -1819,14 +1819,10 @@ async function updateAccount(){
  try{
   const {data:{session},error}=await supabase.auth.getSession();if(error)throw error;
   const loggedIn=!!session;
-  // Keep the header mutually exclusive even if an older stylesheet forces buttons visible.
-  $('loginBtn').style.setProperty('display',loggedIn?'none':'inline-flex','important');
-  $('signupBtn').style.setProperty('display',loggedIn?'none':'inline-flex','important');
-  $('accountBtn').style.setProperty('display',loggedIn?'inline-flex':'none','important');
-  if(loggedIn){
-   $('userEmail').textContent='Logged in as: '+(session.user.email||session.user.phone||'User');
-   $('drawerUserEmail').textContent='Logged in as: '+(session.user.email||session.user.phone||'User');
-  }
+  $('loginBtn').style.display=loggedIn?'none':'inline-block';
+  $('signupBtn').style.display=loggedIn?'none':'inline-block';
+  $('accountBtn').style.display=loggedIn?'inline-block':'none';
+  if(loggedIn)$('userEmail').textContent='Logged in as: '+(session.user.email||session.user.phone||'User');
  }catch(error){console.error('Account status error:',error)}
 }
 async function performLogout(){const {error}=await supabase.auth.signOut();if(error){alert(error.message);return}closeProfileDrawer();$('accountModal').style.display='none';await updateAccount()}
@@ -3900,21 +3896,6 @@ a:hover{color:#a87925}
 .visual-course,.visual-courses .visual-course{border-color:#e5dfcf!important}
 .ls-pro-footer{background:linear-gradient(135deg,#12382e 0%,#1b5942 100%)!important;border-top-color:#d6a84f!important}
 .ls-pro-footer h2 span,.ls-pro-footer a:hover{color:#e8c36f!important}
-</style>
-<style id="learnsetu-sidebar-full-tools-recovery">
-/* Keep the complete desktop navigation expanded; retain mobile drawer behaviour. */
-@media (min-width:851px){
- body,body.ls-sidebar-collapsed{padding-left:258px!important}
- #lsSidebar{display:flex!important;visibility:visible!important;opacity:1!important;position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:258px!important;max-width:258px!important;transform:none!important;overflow-y:auto!important;overflow-x:hidden!important}
- body #lsSidebar .ls-side-brand>span:last-child,
- body #lsSidebar .ls-side-label,
- body #lsSidebar .ls-side-link{display:flex!important;visibility:visible!important;opacity:1!important}
- body #lsSidebar .ls-side-brand>span:last-child{font-size:inherit!important}
- body #lsSidebar .ls-side-label{font-size:10px!important}
- body #lsSidebar .ls-side-link{width:100%!important;min-height:40px!important;justify-content:flex-start!important;gap:11px!important;padding:10px 12px!important;font-size:13px!important;white-space:normal!important}
- body #lsSidebar .ls-side-link>span{font-size:17px!important;width:22px!important;min-width:22px!important}
- body #lsSidebar .ls-sidebar-toggle{display:block!important}
-}
 </style>
 </body>
 </html>
