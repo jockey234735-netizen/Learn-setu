@@ -3163,24 +3163,31 @@ body.ls-page-mode:not(.ls-page-home) .ls-pro-footer{display:none!important}
 
 <script id="learnsetu-footer-navigation-fix">
 (function(){
- const targets={
-  '#home':'home',
-  '#courses':'courses',
-  '#tests':'tests',
-  '#notes':'notes',
-  '#current-affairs':'current-affairs'
+ const routes={
+  '#home':{page:'home'},
+  '#courses':{page:'courses'},
+  '#tests':{page:'tests'},
+  '#notes':{page:'notes'},
+  '#current-affairs':{page:'current-affairs'}
  };
  document.addEventListener('click',function(event){
-  const link=event.target.closest('.ls-pro-footer a[href^="#"]');
+  const link=event.target.closest('.ls-pro-footer .ls-pro-footer-grid a[href^="#"]');
   if(!link) return;
   const href=link.getAttribute('href');
-  const id=targets[href];
-  if(!id) return;
-  const section=document.getElementById(id);
-  if(!section) return;
+  const route=routes[href];
+  if(!route) return;
   event.preventDefault();
-  section.scrollIntoView({behavior:'smooth',block:'start'});
-  try{history.replaceState(null,'',href);}catch(_){}
+  if(route.page==='home'){
+   const back=document.getElementById('lsPageBack');
+   if(back && !back.hidden){back.click();}
+   else {
+    const homeLink=document.querySelector('#lsSidebar [data-page="home"]');
+    if(homeLink) homeLink.click();
+   }
+   return;
+  }
+  const sidebarLink=document.querySelector('#lsSidebar [data-page="'+route.page+'"]');
+  if(sidebarLink) sidebarLink.click();
  },true);
 })();
 </script>
