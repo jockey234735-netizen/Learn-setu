@@ -752,6 +752,54 @@ body.night-mode .ls-legal-close { background: #262c45; color: #fff; border-color
 #lsMegaTestCentre .ls-mtc-disclaimer{font-size:11px;color:#65796b}
 @media(max-width:900px){#lsMegaTestCentre .ls-mtc-controls{grid-template-columns:repeat(2,minmax(0,1fr))}#lsMegaTestCentre .ls-mtc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){#lsMegaTestCentre{padding:13px;margin:12px 0}#lsMegaTestCentre .ls-mtc-controls,#lsMegaTestCentre .ls-mtc-grid{grid-template-columns:1fr}#lsMegaTestCentre .ls-mtc-summary,#lsMegaTestCentre .ls-mtc-tools{align-items:stretch;flex-direction:column}}
+
+/* Accessible, one-column mock-test library and night-mode quiz contrast */
+#lsMegaTestCentre .ls-mtc-grid{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+#lsMegaTestCentre .ls-mtc-card{display:grid;grid-template-columns:minmax(150px,1fr) minmax(220px,2fr) auto;align-items:center;gap:12px;padding:14px 16px}
+#lsMegaTestCentre .ls-mtc-card button{margin:0;min-width:150px}
+#lsMegaTestCentre .ls-mtc-card strong{line-height:1.45}
+#lsMegaTestCentre .ls-mtc-controls label[hidden]{display:none!important}
+body.night-mode #lsMegaTestCentre{background:#171d31!important;border-color:#394563!important;color:#f2f5ff!important}
+body.night-mode #lsMegaTestCentre .ls-mtc-head h3,
+body.night-mode #lsMegaTestCentre .ls-mtc-head p,
+body.night-mode #lsMegaTestCentre label,
+body.night-mode #lsMegaTestCentre .ls-mtc-summary strong,
+body.night-mode #lsMegaTestCentre .ls-mtc-card strong{color:#f2f5ff!important}
+body.night-mode #lsMegaTestCentre .ls-mtc-summary{background:#242d49!important}
+body.night-mode #lsMegaTestCentre .ls-mtc-summary span,
+body.night-mode #lsMegaTestCentre .ls-mtc-tools span,
+body.night-mode #lsMegaTestCentre .ls-mtc-card small,
+body.night-mode #lsMegaTestCentre .ls-mtc-disclaimer{color:#c2cbea!important}
+body.night-mode #lsMegaTestCentre .ls-mtc-card{background:#202943!important;border-color:#3b4a6d!important}
+body.night-mode #lsMegaTestCentre select,
+body.night-mode #lsMegaTestCentre input{background:#111a2e!important;color:#f8faff!important;border-color:#526184!important}
+body.night-mode #lsMegaTestCentre select option{background:#111a2e;color:#f8faff}
+#testModal .modal-box{background:#fff!important;color:#172033!important}
+#testModal .question,#testModal #questionText{color:#243b80!important;background:#eef2ff!important;border:1px solid #c8d3ff!important;border-left:5px solid #5269d8!important;border-radius:12px!important;padding:16px!important;line-height:1.65!important}
+#testModal .option{background:#f1f5ff!important;color:#172554!important;border:1px solid #cbd5ff!important;border-radius:11px!important;padding:13px 15px!important;line-height:1.5!important}
+#testModal .option:hover{background:#e4eaff!important;border-color:#8295f0!important}
+#testModal .option input{accent-color:#4f46e5}
+#testModal .quiz-top{color:#263b79!important}
+#testModal .quiz-actions button{font-weight:700}
+body.night-mode #testModal .modal-box{background:#151d32!important;color:#f4f7ff!important;border:1px solid #45577e!important}
+body.night-mode #testModal #quizTitle,
+body.night-mode #testModal .quiz-top{color:#f4f7ff!important}
+body.night-mode #testModal .question,
+body.night-mode #testModal #questionText{background:#24365b!important;color:#ffffff!important;border-color:#617fc5!important}
+body.night-mode #testModal .option{background:#263653!important;color:#ffffff!important;border-color:#526b94!important}
+body.night-mode #testModal .option:hover{background:#32466b!important;border-color:#8eafff!important}
+body.night-mode #testModal .option input{accent-color:#a5baff}
+body.night-mode #testModal .result{background:#263653!important;color:#fff!important}
+@media(max-width:700px){
+ #lsMegaTestCentre .ls-mtc-card{grid-template-columns:minmax(0,1fr) auto}
+ #lsMegaTestCentre .ls-mtc-card small:first-child{grid-column:1/-1}
+ #lsMegaTestCentre .ls-mtc-card button{min-width:112px}
+}
+@media(max-width:440px){
+ #lsMegaTestCentre .ls-mtc-card{grid-template-columns:1fr}
+ #lsMegaTestCentre .ls-mtc-card small:first-child{grid-column:auto}
+ #lsMegaTestCentre .ls-mtc-card button{width:100%}
+}
 </style>
 </head>
 <body>
