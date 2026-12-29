@@ -1819,10 +1819,14 @@ async function updateAccount(){
  try{
   const {data:{session},error}=await supabase.auth.getSession();if(error)throw error;
   const loggedIn=!!session;
-  $('loginBtn').style.display=loggedIn?'none':'inline-block';
-  $('signupBtn').style.display=loggedIn?'none':'inline-block';
-  $('accountBtn').style.display=loggedIn?'inline-block':'none';
-  if(loggedIn)$('userEmail').textContent='Logged in as: '+(session.user.email||session.user.phone||'User');
+  // Keep the header mutually exclusive even if an older stylesheet forces buttons visible.
+  $('loginBtn').style.setProperty('display',loggedIn?'none':'inline-flex','important');
+  $('signupBtn').style.setProperty('display',loggedIn?'none':'inline-flex','important');
+  $('accountBtn').style.setProperty('display',loggedIn?'inline-flex':'none','important');
+  if(loggedIn){
+   $('userEmail').textContent='Logged in as: '+(session.user.email||session.user.phone||'User');
+   $('drawerUserEmail').textContent='Logged in as: '+(session.user.email||session.user.phone||'User');
+  }
  }catch(error){console.error('Account status error:',error)}
 }
 async function performLogout(){const {error}=await supabase.auth.signOut();if(error){alert(error.message);return}closeProfileDrawer();$('accountModal').style.display='none';await updateAccount()}
