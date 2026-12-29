@@ -1798,6 +1798,8 @@ function startTest(test,resume=false,saved=null){
  $('testModal').style.display='flex';document.body.style.overflow='hidden';renderQuestion();updateTimer();saveMockProgress();
  clearInterval(timerHandle);timerHandle=setInterval(()=>{secondsLeft--;updateTimer();saveMockProgress();if(secondsLeft<=0)finishTest();},1000);
 }
+// Expose the existing quiz engine to the Mock Test Centre (module scripts are scoped).
+window.startTest = startTest;
 function updateTimer(){const m=String(Math.floor(secondsLeft/60)).padStart(2,'0'),s=String(secondsLeft%60).padStart(2,'0');$('timer').textContent=m+':'+s;}
 function renderQuestion(){
  const q=activeTest.questions[currentQuestion];$('questionCounter').textContent=`Question ${currentQuestion+1} of ${activeTest.questions.length}`;$('questionText').textContent=q[0];$('options').innerHTML='';
