@@ -1024,7 +1024,8 @@ body.night-mode .ls-legal-close { background: #262c45; color: #fff; border-color
   <div class="auth-tabs"><button type="button" id="emailTab" class="active">Email</button><button type="button" id="phoneTab">Mobile OTP</button></div>
   <div class="auth-fields active" id="emailFields">
     <input id="fullName" type="text" placeholder="Full Name"><input id="email" type="email" placeholder="Email Address"><input id="password" type="password" placeholder="Password">
-    <button class="primary" id="emailSubmit">Create Account</button>
+    <button class="primary" id="emailSubmit" type="button">Create Account</button>
+    <button class="light" id="forgotPasswordBtn" type="button" style="display:none;width:100%;margin-top:8px">Forgot password?</button>
   </div>
   <div class="auth-fields" id="phoneFields">
     <input id="phoneName" type="text" placeholder="Full Name (for new account)"><input id="phone" type="tel" placeholder="Mobile Number (+91XXXXXXXXXX)" autocomplete="tel">
@@ -1127,6 +1128,8 @@ try {
       signInWithPassword: unavailable,
       signInWithOtp: unavailable,
       verifyOtp: unavailable,
+      resetPasswordForEmail: unavailable,
+      updateUser: unavailable,
       signOut: unavailable,
       getSession: async () => ({ data: { session: null }, error: null }),
       onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } })
@@ -1441,13 +1444,20 @@ if (supabaseLoadError) showMessage('Supabase setup issue: ' + supabaseLoadError 
 window.openAuth=function(selectedMode){setMode(selectedMode);$('authModal').style.display='block'};
 function setMode(selectedMode){
  mode=selectedMode;
- $('modalTitle').textContent=mode==='signup'?'Create Account':'Welcome Back';
- $('modalDescription').textContent=mode==='signup'?'Join LearnSetu and start learning.':'Login to your LearnSetu account.';
- $('fullName').style.display=mode==='signup'?'block':'none';
- $('phoneName').style.display=mode==='signup'?'block':'none';
- $('emailSubmit').textContent=mode==='signup'?'Create Account':'Log In';
- $('sendOtpBtn').textContent=mode==='signup'?'Send OTP & Create Account':'Send OTP';
- $('switchAuth').textContent=mode==='signup'?'Already have an account? Log in':'New here? Create an account';
+ const isSignup=mode==='signup',isReset=mode==='reset';
+ $('modalTitle').textContent=isSignup?'Create Account':isReset?'Set a New Password':'Welcome Back';
+ $('modalDescription').textContent=isSignup?'Join LearnSetu and start learning.':isReset?'Enter a new password for your LearnSetu account.':'Login to your LearnSetu account.';
+ $('fullName').style.display=isSignup?'block':'none';
+ $('phoneName').style.display=isSignup?'block':'none';
+ $('email').style.display=isReset?'none':'block';
+ $('password').placeholder=isReset?'New Password':'Password';
+ $('emailSubmit').textContent=isSignup?'Create Account':isReset?'Update Password':'Log In';
+ $('sendOtpBtn').textContent=isSignup?'Send OTP & Create Account':'Send OTP';
+ $('switchAuth').style.display=isReset?'none':'block';
+ $('switchAuth').textContent=isSignup?'Already have an account? Log in':'New here? Create an account';
+ $('forgotPasswordBtn').style.display=mode==='login'?'block':'none';
+ $('phoneTab').style.display=isReset?'none':'inline-block';
+ $('emailTab').style.display=isReset?'none':'inline-block';
  $('otpArea').style.display='none';$('otp').value='';pendingPhone='';showMessage('');
 }
 function setAuthMethod(method){
@@ -1467,12 +1477,18 @@ $('switchAuth').addEventListener('click',()=>setMode(mode==='signup'?'login':'si
 
 $('emailSubmit').addEventListener('click',async()=>{
  const email=$('email').value.trim(),password=$('password').value,fullName=$('fullName').value.trim();
- if(!email||!password){showMessage('Please enter your email and password.');return}
+ if(mode!=='reset'&&!email){showMessage('Please enter your email address.');return}
+ if(!password){showMessage(mode==='reset'?'Please enter your new password.':'Please enter your password.');return}
  if(mode==='signup'&&!fullName){showMessage('Please enter your full name.');return}
  if(password.length<6){showMessage('Password must be at least 6 characters.');return}
- $('emailSubmit').disabled=true;showMessage('Please wait...');
+ $('emailSubmit').disabled=true;showMessage(mode==='reset'?'Updating password...':'Please wait...');
  try{
   let result;
+  if(mode==='reset'){
+   result=await supabase.auth.updateUser({password});
+   if(result.error)throw result.error;
+   $('password').value='';setMode('login');showMessage('Password updated successfully. Please log in with your new password.');return;
+  }
   if(mode==='signup')result=await supabase.auth.signUp({email,password,options:{data:{full_name:fullName}}});
   else result=await supabase.auth.signInWithPassword({email,password});
   if(result.error)throw result.error;
@@ -1480,6 +1496,17 @@ $('emailSubmit').addEventListener('click',async()=>{
   else{$('authModal').style.display='none';await updateAccount()}
  }catch(error){showMessage(error.message||'Something went wrong.')}
  finally{$('emailSubmit').disabled=false}
+});
+$('forgotPasswordBtn').addEventListener('click',async()=>{
+ const email=$('email').value.trim();
+ if(!email){showMessage('Enter your registered email address first.');$('email').focus();return}
+ $('forgotPasswordBtn').disabled=true;showMessage('Sending password reset link...');
+ try{
+  const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+  if(error)throw error;
+  showMessage('Password reset link sent. Check your email, then open the link to set a new password.');
+ }catch(error){showMessage(error.message||'Could not send password reset email.')}
+ finally{$('forgotPasswordBtn').disabled=false}
 });
 async function sendPhoneOtp(){
  const phone=$('phone').value.trim(),fullName=$('phoneName').value.trim();
@@ -1521,7 +1548,7 @@ async function updateAccount(){
 async function performLogout(){const {error}=await supabase.auth.signOut();if(error){alert(error.message);return}closeProfileDrawer();$('accountModal').style.display='none';await updateAccount()}
 $('logoutBtn').addEventListener('click',performLogout);
 $('drawerLogout').addEventListener('click',performLogout);
-supabase.auth.onAuthStateChange(()=>{updateAccount()});
+supabase.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){setAuthMethod('email');setMode('reset');$('authModal').style.display='block';}updateAccount()});
 $('courseModal').addEventListener('click',e=>{if(e.target===$('courseModal'))closeCourseDrawer()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCourseDrawer();if($('testModal').style.display!=='none'){clearInterval(timerHandle);$('testModal').style.display='none';document.body.style.overflow='';}}});
 // Built-in starter notes: these are learning notes, not verified official PYQs.
