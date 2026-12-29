@@ -825,6 +825,50 @@ body.night-mode #testModal .result{background:#263653!important;color:#fff!impor
  #lsMegaTestCentre .ls-mtc-card button{width:100%}
 }
 
+
+/* Unified scrolling: one main document flow, pinned independent navigation rail */
+html{height:100%;scroll-behavior:smooth}
+body{
+ min-height:100vh!important;
+ min-height:100dvh!important;
+ height:auto!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ overscroll-behavior-y:contain;
+}
+#lsSidebar{
+ position:fixed!important;
+ inset:0 auto 0 0!important;
+ height:100vh!important;
+ height:100dvh!important;
+ max-height:100vh!important;
+ max-height:100dvh!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ overscroll-behavior:contain!important;
+ -webkit-overflow-scrolling:touch;
+ z-index:900!important;
+}
+body:not(.ls-page-mode) .ls-pro-footer,
+body.ls-page-mode .ls-pro-footer{
+ display:block!important;
+ position:relative!important;
+ clear:both!important;
+ width:auto!important;
+ min-width:0!important;
+ margin:48px 0 0!important;
+ box-sizing:border-box!important;
+}
+body .ls-pro-footer-grid{width:100%;box-sizing:border-box}
+body .ls-pro-footer-bottom{width:100%;box-sizing:border-box}
+@media(min-width:851px){
+ body{padding-left:var(--ls-sidebar-width)!important}
+ #lsSidebar{width:var(--ls-sidebar-width)!important}
+}
+@media(max-width:850px){
+ body{padding-left:0!important}
+ #lsSidebar{position:fixed!important;left:0!important;top:0!important;bottom:0!important}
+}
 /* Final app-shell polish: stable sidebar, centered exam room, full-width footer */
 :root{--ls-sidebar-width:258px}
 body{min-height:100vh;overflow-x:hidden}
@@ -839,7 +883,7 @@ body{min-height:100vh;overflow-x:hidden}
 #lsSidebar::-webkit-scrollbar{width:6px}
 #lsSidebar::-webkit-scrollbar-thumb{background:#8397b8aa;border-radius:20px}
 #lsSidebar::-webkit-scrollbar-track{background:transparent}
-body.ls-page-mode .ls-pro-footer{display:none!important}
+body.ls-page-mode .ls-pro-footer{display:block!important}
 .ls-pro-footer{
  width:100%;box-sizing:border-box;position:relative;
  padding:54px clamp(22px,5vw,76px) 24px!important;
