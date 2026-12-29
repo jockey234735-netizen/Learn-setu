@@ -3013,6 +3013,20 @@ footer a:hover,.ls-pro-footer a:hover{color:#f0d59b!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* Keep the full site footer on the main dashboard only.
+   Routed inner pages should not carry the global footer while scrolling. */
+body.ls-page-mode:not(.ls-page-home) > .ls-pro-footer,
+body.ls-page-mode:not(.ls-page-home) .ls-pro-footer{
+  display:none!important;
+}
+body.ls-page-mode.ls-page-home .ls-pro-footer{
+  display:block!important;
+  position:relative!important;
+  width:100%!important;
+  margin-top:40px!important;
+}
+
 </style>
 <script id="learnsetu-sidebar-collapse-controller">
 (function(){
