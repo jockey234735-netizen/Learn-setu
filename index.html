@@ -809,10 +809,21 @@ body.night-mode .ls-legal-close { background: #262c45; color: #fff; border-color
 </div>
 
 <div class="hero" id="home">
-  <h1>Learn Today. <span>Lead Tomorrow.</span></h1>
-  <p>Learn new skills, prepare for college and competitive exams, and practise with online tests on LearnSetu.</p>
-  <button class="primary" onclick="openAuth('signup')">Start Learning</button>
-  <button class="light" onclick="document.querySelector('#tests').scrollIntoView({behavior:'smooth'})">Explore LearnSetu Mock Tests</button>
+  <div class="ls-hero-content">
+   <span class="ls-hero-kicker">YOUR LEARNING JOURNEY STARTS HERE</span>
+   <h1>Learn Today.<br/><span>Lead Tomorrow.</span></h1>
+   <p>One smart platform for competitive exams, college learning, notes and practice tests.</p>
+   <div class="ls-hero-actions">
+    <button class="primary" onclick="openAuth('signup')">Start Learning <span aria-hidden="true">→</span></button>
+    <button class="light" onclick="document.querySelector('#tests').scrollIntoView({behavior:'smooth'})">Explore Mock Tests</button>
+   </div>
+   <div class="ls-hero-highlights"><span>✓ SSC & Railway</span><span>✓ B.Tech & College</span><span>✓ Notes & Mock Tests</span></div>
+  </div>
+  <div class="ls-hero-visual" aria-hidden="true">
+   <div class="ls-hero-orbit ls-orbit-one"></div><div class="ls-hero-orbit ls-orbit-two"></div>
+   <div class="ls-hero-learning-card"><div class="ls-hero-card-icon">✦</div><small>LEARNSETU STUDY SPACE</small><strong>Learn smarter.<br/>Grow faster.</strong><div class="ls-hero-card-line"><i></i><i></i><i></i><i></i><i></i></div><span>Learn · Practise · Succeed</span></div>
+   <span class="ls-hero-float ls-float-book">📚</span><span class="ls-hero-float ls-float-cap">🎓</span><span class="ls-hero-float ls-float-star">✦</span>
+  </div>
 </div>
 
 <section class="welcome-strip" id="examFolders">
@@ -969,10 +980,9 @@ body.night-mode .ls-legal-close { background: #262c45; color: #fff; border-color
   <div class="ls-pro-footer-grid">
     <div>
       <h2>LearnSetu<span>.</span></h2>
-      <p>Learn · Grow · Succeed — Your unified platform for SSC, Railway, Defence, B.Tech, College, Polytechnic courses, notes, and mock tests.</p>
-      <p style="margin-top:12px!important;"><strong>Website Owner:</strong> Vipin Kumar Upadhyay</p>
-      <p><strong>Support (WhatsApp):</strong> <a href="https://wa.me/919140457180" target="_blank" rel="noopener noreferrer">+91 9140457180</a> | <a href="https://wa.me/919236149221" target="_blank" rel="noopener noreferrer">+91 9236149221</a></p>
-      <p><strong>Support Hours:</strong> 10:00 AM – 7:00 PM IST</p>
+      <p>Learn. Grow. Succeed.</p>
+      <p class="ls-footer-owner">Founded by Vipin Kumar Upadhyay</p>
+      <p class="ls-footer-contact"><a href="https://wa.me/919140457180" target="_blank" rel="noopener noreferrer">Contact Support ↗</a></p>
     </div>
     <div>
       <h3>Quick Navigation</h3>
@@ -3077,6 +3087,91 @@ body.ls-page-mode:not(.ls-page-home) .ls-pro-footer{display:none!important}
  body.ls-page-mode.ls-page-home .ls-pro-footer h3{font-size:10px!important}
  body.ls-page-mode.ls-page-home .ls-pro-footer a{font-size:10px!important}
  body.ls-page-mode.ls-page-home .ls-pro-footer-bottom{gap:3px!important;flex-direction:column!important;align-items:flex-start!important}
+}
+
+
+/* Homepage polish: compact full-bleed footer and editorial hero */
+body.ls-page-mode.ls-page-home .ls-pro-footer{
+ max-width:none!important;width:auto!important;left:var(--ls-sidebar-width,248px)!important;right:0!important;
+ padding:12px clamp(18px,3vw,40px) 9px!important;max-height:min(30vh,218px)!important;
+ border-radius:0!important;overflow:hidden!important;
+}
+body.ls-page-mode.ls-page-home .ls-pro-footer-grid{
+ max-width:none!important;width:100%!important;margin:0!important;
+ grid-template-columns:1.25fr .9fr .9fr .9fr!important;align-items:start!important;
+ gap:clamp(12px,2vw,28px)!important;
+}
+body.ls-page-mode.ls-page-home .ls-pro-footer h2{font-size:20px!important;line-height:1.15!important;margin:0 0 5px!important}
+body.ls-page-mode.ls-page-home .ls-pro-footer h3{font-size:12px!important;line-height:1.2!important;margin:2px 0 7px!important;color:#f0d59b!important}
+body.ls-page-mode.ls-page-home .ls-pro-footer p,
+body.ls-page-mode.ls-page-home .ls-pro-footer a{font-size:11px!important;line-height:1.35!important}
+body.ls-page-mode.ls-page-home .ls-pro-footer ul{margin:0!important;padding:0!important;gap:3px!important}
+body.ls-page-mode.ls-page-home .ls-pro-footer-grid li{margin:0!important;line-height:1.25!important}
+body.ls-page-mode.ls-page-home .ls-footer-owner{opacity:.78;margin:7px 0 4px!important}
+body.ls-page-mode.ls-page-home .ls-footer-contact{margin:4px 0 0!important}
+body.ls-page-mode.ls-page-home .ls-footer-contact a{color:#f0d59b!important;font-weight:700!important}
+body.ls-page-mode.ls-page-home .ls-pro-footer-bottom{margin-top:8px!important;padding:7px 0 0!important;border-top:1px solid #ffffff24!important;font-size:10px!important}
+body.ls-page-mode.ls-page-home .ls-pro-footer-bottom span:last-child{font-size:10px!important}
+body.ls-page-mode.ls-page-home .hero{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ min-height:clamp(360px,52vh,510px)!important;
+ display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr)!important;
+ align-items:center!important;gap:clamp(18px,4vw,60px)!important;
+ padding:clamp(32px,5vw,66px) clamp(28px,6vw,88px)!important;
+ text-align:left!important;
+ background:radial-gradient(ellipse at 82% 46%,#dcebdc 0%,#edf2e8 27%,transparent 53%),linear-gradient(120deg,#f7f8f1 0%,#f0f4e9 55%,#e5eee2 100%)!important;
+}
+body.ls-page-mode.ls-page-home .hero:before{
+ content:"";position:absolute;z-index:-1;width:420px;height:420px;right:-125px;top:-190px;border-radius:50%;
+ border:1px solid #c79a4540;box-shadow:0 0 0 34px #c79a4510,0 0 0 70px #c79a4509;
+}
+body.ls-page-mode.ls-page-home .ls-hero-content{max-width:690px;position:relative;z-index:1}
+body.ls-page-mode.ls-page-home .ls-hero-kicker{
+ display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:30px;
+ background:#e3eee3;color:#24664c;font-size:10px;font-weight:800;letter-spacing:1.2px;margin-bottom:17px;
+}
+body.ls-page-mode.ls-page-home .ls-hero-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#c79a45;box-shadow:0 0 0 4px #c79a4520}
+body.ls-page-mode.ls-page-home .hero h1{font-size:clamp(38px,5vw,66px)!important;line-height:1.08!important;margin:0 0 17px!important;color:#1c3329!important}
+body.ls-page-mode.ls-page-home .hero h1 span{color:#197454!important}
+body.ls-page-mode.ls-page-home .hero p{max-width:560px;font-size:clamp(15px,1.5vw,18px)!important;line-height:1.7!important;color:#66736b!important;margin:0 0 24px!important}
+body.ls-page-mode.ls-page-home .ls-hero-actions{display:flex;flex-wrap:wrap;gap:11px}
+body.ls-page-mode.ls-page-home .ls-hero-actions button{min-height:46px;padding:0 20px!important;font-size:14px!important}
+body.ls-page-mode.ls-page-home .ls-hero-highlights{display:flex;flex-wrap:wrap;gap:9px 17px;margin-top:24px;color:#53685b;font-size:11px;font-weight:650}
+body.ls-page-mode.ls-page-home .ls-hero-highlights span{white-space:nowrap}
+body.ls-page-mode.ls-page-home .ls-hero-visual{min-height:280px;position:relative;display:grid;place-items:center}
+body.ls-page-mode.ls-page-home .ls-hero-orbit{position:absolute;border:1px solid #c79a4560;border-radius:50%;width:min(100%,330px);aspect-ratio:1}
+body.ls-page-mode.ls-page-home .ls-orbit-two{width:min(78%,255px);border-color:#27745735}
+body.ls-page-mode.ls-page-home .ls-hero-learning-card{
+ position:relative;z-index:1;width:min(82%,285px);padding:26px 25px 22px;border-radius:23px;
+ background:linear-gradient(145deg,#174b3a,#226c50 72%,#2c7a5a);color:#fff;
+ box-shadow:0 24px 55px #174b3a35, inset 0 1px #ffffff35;transform:rotate(-3deg);
+}
+body.ls-page-mode.ls-page-home .ls-hero-card-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#ffffff1c;color:#f0d59b;font-size:21px;margin-bottom:18px}
+body.ls-page-mode.ls-page-home .ls-hero-learning-card small{display:block;color:#d7e8db;font-size:9px;letter-spacing:1.1px;font-weight:800;margin-bottom:10px}
+body.ls-page-mode.ls-page-home .ls-hero-learning-card strong{display:block;font-size:25px;line-height:1.2;letter-spacing:-.6px}
+body.ls-page-mode.ls-page-home .ls-hero-card-line{display:flex;gap:5px;margin:20px 0 10px}
+body.ls-page-mode.ls-page-home .ls-hero-card-line i{height:5px;flex:1;border-radius:5px;background:#ffffff35}
+body.ls-page-mode.ls-page-home .ls-hero-card-line i:first-child{background:#e3bd70;flex:1.5}
+body.ls-page-mode.ls-page-home .ls-hero-learning-card>span{font-size:10px;color:#d7e8db}
+body.ls-page-mode.ls-page-home .ls-hero-float{position:absolute;z-index:2;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:#fff;box-shadow:0 12px 28px #183f3020;font-size:20px}
+body.ls-page-mode.ls-page-home .ls-float-book{left:5%;top:18%}
+body.ls-page-mode.ls-page-home .ls-float-cap{right:3%;bottom:17%}
+body.ls-page-mode.ls-page-home .ls-float-star{right:8%;top:12%;color:#c79a45;font-size:25px;background:transparent;box-shadow:none}
+@media(max-width:850px){
+ body.ls-page-mode.ls-page-home .ls-pro-footer{left:0!important;max-height:26vh!important;padding:10px 15px 7px!important}
+ body.ls-page-mode.ls-page-home .ls-pro-footer-grid{grid-template-columns:1fr 1fr!important;gap:8px 15px!important}
+ body.ls-page-mode.ls-page-home .ls-pro-footer-grid>div:first-child{grid-column:auto!important}
+ body.ls-page-mode.ls-page-home .ls-pro-footer-grid>div:first-child p{display:none!important}
+ body.ls-page-mode.ls-page-home .hero{grid-template-columns:1fr minmax(180px,.65fr)!important;padding:32px 24px!important;min-height:340px!important}
+ body.ls-page-mode.ls-page-home .ls-hero-visual{min-height:220px}
+}
+@media(max-width:600px){
+ body.ls-page-mode.ls-page-home .hero{grid-template-columns:1fr!important;padding:30px 20px!important;min-height:420px!important}
+ body.ls-page-mode.ls-page-home .ls-hero-visual{display:none!important}
+ body.ls-page-mode.ls-page-home .ls-pro-footer{max-height:24vh!important}
+ body.ls-page-mode.ls-page-home .ls-pro-footer-grid{grid-template-columns:1fr 1fr!important}
+ body.ls-page-mode.ls-page-home .ls-pro-footer-grid>div:first-child{grid-column:1/-1!important}
+ body.ls-page-mode.ls-page-home .ls-pro-footer-grid>div:nth-child(3){display:none!important}
 }
 
 </style>
