@@ -3593,10 +3593,35 @@ body.ls-page-mode.ls-page-home .ls-float-star{right:8%;top:12%;color:#c79a45;fon
  }
  document.addEventListener('DOMContentLoaded',()=>{
   if(!$m('lsMtcType'))return;
-  $m('lsMtcType').addEventListener('change',updateExams);$m('lsMtcExam').addEventListener('change',updateSubjects);$m('lsMtcSubject').addEventListener('change',()=>{page=0;render()});
+  const entry=$m('lsMtcEntry'),controls=$m('lsMegaTestCentre').querySelector('.ls-mtc-controls');
+  const examLabel=$m('lsMtcExam').closest('label');
+  const subjectLabel=$m('lsMtcSubject').closest('label');
+  const branchLabel=$m('lsMtcBranchWrap'),semesterLabel=$m('lsMtcSemesterWrap'),unitLabel=$m('lsMtcUnitWrap');
+  const summary=$m('lsMtcTitle').closest('.ls-mtc-summary'),tools=$m('lsMtcSearch').closest('.ls-mtc-tools');
+  const grid=$m('lsMtcGrid'),pagination=$m('lsMtcPrev').closest('.ls-mtc-pagination'),status=$m('lsMtcStatus'),disclaimer=$m('lsMtcStatus').nextElementSibling;
+  const head=$m('lsMegaTestCentre').querySelector('.ls-mtc-head');
+  let stage='entry';
+  function showStage(next){
+   stage=next;entry.hidden=next!=='entry';controls.hidden=next==='entry';
+   examLabel.hidden=next==='entry';subjectLabel.hidden=next!=='subject'&&next!=='tests';
+   [branchLabel,semesterLabel,unitLabel].forEach(el=>el.hidden=next!=='subject'&&next!=='tests');
+   ['lsMtcCount','lsMtcDifficulty'].forEach(id=>$m(id).closest('label').hidden=next!=='tests');
+   summary.hidden=next!=='tests';tools.hidden=next!=='tests';grid.hidden=next!=='tests';pagination.hidden=next!=='tests';status.hidden=next!=='tests';disclaimer.hidden=next!=='tests';
+   let back=$m('lsMtcStepBack');
+   if(next==='entry'){back?.remove();return;}
+   if(!back){back=document.createElement('button');back.type='button';back.id='lsMtcStepBack';back.className='ls-mtc-back';head.insertAdjacentElement('afterend',back);back.addEventListener('click',()=>{if(stage==='tests')showStage('subject');else showStage('entry')});}
+   back.textContent=next==='tests'?'← Back to subjects':'← Back to preparation type';
+   if(next==='tests'){render();}else{grid.innerHTML='';}
+  }
+  $m('lsMegaTestCentre').querySelectorAll('.ls-mtc-door').forEach(btn=>btn.addEventListener('click',()=>{
+   $m('lsMtcType').value=btn.dataset.track;updateExams();showStage('exam');
+  }));
+  $m('lsMtcExam').addEventListener('change',()=>{updateSubjects();showStage('subject')});
+  $m('lsMtcSubject').addEventListener('change',()=>{page=0;showStage('tests')});
   $m('lsMtcSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();openTestFromSearch();}});
   $m('lsMtcCount').addEventListener('change',render);$m('lsMtcDifficulty').addEventListener('change',render);$m('lsMtcSearch').addEventListener('input',()=>{page=0;render()});
-  $m('lsMtcPrev').addEventListener('click',()=>{page=Math.max(0,page-1);render()});$m('lsMtcNext').addEventListener('click',()=>{page++;render()});updateExams();
+  $m('lsMtcPrev').addEventListener('click',()=>{page=Math.max(0,page-1);render()});$m('lsMtcNext').addEventListener('click',()=>{page++;render()});
+  updateExams();showStage('entry');
  });
  if(document.readyState!=='loading'&&$m('lsMtcType')){const ev=new Event('DOMContentLoaded');document.dispatchEvent(ev)}
 })();
