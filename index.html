@@ -1449,7 +1449,7 @@ document.getElementById('lsSideSettings')?.addEventListener('click',()=>document
 
 function showMessage(message){$('authMessage').textContent=message}
 if (supabaseLoadError) showMessage('Supabase setup issue: ' + supabaseLoadError + '. Please check the supabase.js file.');
-window.openAuth=function(selectedMode){setMode(selectedMode);$('authModal').style.display='block'};
+window.openAuth=function(selectedMode){setMode(selectedMode);$('authModal').style.display='flex'};
 let pendingEmailOtpType = '';
 let pendingEmailOtpAddress = '';
 function setMode(selectedMode){
@@ -1595,7 +1595,7 @@ function openLearnSetuPasswordRecovery(){
  if(learnsetuRecoveryHandled) return;
  learnsetuRecoveryHandled = true;
  setMode('reset');
- $('authModal').style.display='block';
+ $('authModal').style.display='flex';
  $('password').value='';
  $('confirmPassword').value='';
  showMessage('Enter and confirm your new password to finish resetting your account.');
