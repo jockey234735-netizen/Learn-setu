@@ -733,6 +733,26 @@ body.night-mode .ls-legal-close { background: #262c45; color: #fff; border-color
 }
 @media(prefers-reduced-motion:reduce){.ai-panel.ai-face-panel,.ai-human-avatar{animation:none!important}}
 </style>
+<style id="ls-mega-test-centre-style">
+#lsMegaTestCentre{margin:18px 0 26px;padding:22px;border:1px solid #d9e9df;border-radius:20px;background:linear-gradient(145deg,#f7fff9,#fffdf6);color:#173d2b}
+#lsMegaTestCentre .ls-mtc-head h3{font-size:25px;margin:5px 0;color:#174b32}#lsMegaTestCentre .ls-mtc-head p{margin:5px 0 16px;color:#557064}
+#lsMegaTestCentre .ls-mtc-controls{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:10px}
+#lsMegaTestCentre label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:750;color:#355b47}
+#lsMegaTestCentre select,#lsMegaTestCentre input{width:100%;min-width:0;padding:11px;border:1px solid #cbded0;border-radius:10px;background:white;color:#183d2b}
+#lsMegaTestCentre .ls-mtc-summary{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0 10px;padding:12px 14px;background:#e8f5eb;border-radius:12px}
+#lsMegaTestCentre .ls-mtc-summary span,#lsMegaTestCentre .ls-mtc-tools span{font-size:12px;color:#547461}
+#lsMegaTestCentre .ls-mtc-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+#lsMegaTestCentre .ls-mtc-tools input{max-width:420px}
+#lsMegaTestCentre .ls-mtc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#lsMegaTestCentre .ls-mtc-card{border:1px solid #d9e6dc;border-radius:13px;padding:13px;background:#fff;display:flex;flex-direction:column;gap:8px}
+#lsMegaTestCentre .ls-mtc-card small{color:#668071}#lsMegaTestCentre .ls-mtc-card strong{font-size:14px;color:#214b34}
+#lsMegaTestCentre .ls-mtc-card button{margin-top:auto;padding:9px;border:0;border-radius:9px;background:#176b43;color:#fff;font-weight:750;cursor:pointer}
+#lsMegaTestCentre .ls-mtc-card button:disabled{opacity:.6;cursor:wait}
+#lsMegaTestCentre .ls-mtc-pagination{display:flex;justify-content:center;gap:10px;margin:16px}
+#lsMegaTestCentre .ls-mtc-disclaimer{font-size:11px;color:#65796b}
+@media(max-width:900px){#lsMegaTestCentre .ls-mtc-controls{grid-template-columns:repeat(2,minmax(0,1fr))}#lsMegaTestCentre .ls-mtc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#lsMegaTestCentre{padding:13px;margin:12px 0}#lsMegaTestCentre .ls-mtc-controls,#lsMegaTestCentre .ls-mtc-grid{grid-template-columns:1fr}#lsMegaTestCentre .ls-mtc-summary,#lsMegaTestCentre .ls-mtc-tools{align-items:stretch;flex-direction:column}}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -903,6 +923,22 @@ body.night-mode .ls-legal-close { background: #262c45; color: #fff; border-color
 
 <section id="tests" class="test-section">
   <div class="section-title compact-title"><span class="eyebrow">PRACTICE ZONE</span><h2>LearnSetu Mock Test Arena</h2><p>Open a folder or search by exam, course, branch or subject.</p></div>
+  <div id="lsMegaTestCentre" class="ls-mega-test-centre">
+    <div class="ls-mtc-head"><span class="eyebrow">GOVERNMENT + TECHNICAL + ACADEMIC</span><h3>LearnSetu Mega Test Centre</h3><p>Choose an exam or course, select a subject and open a practice set. Each listed exam/course has a 500-test catalogue; questions are generated when you start a test.</p></div>
+    <div class="ls-mtc-controls">
+      <label>Exam / Course Type<select id="lsMtcType"><option value="gov">Government Exams</option><option value="tech">Technical & Academic Courses</option></select></label>
+      <label>Choose Exam / Course<select id="lsMtcExam"></select></label>
+      <label>Subject<select id="lsMtcSubject"></select></label>
+      <label>Questions per test<select id="lsMtcCount"><option value="25">25 Questions</option><option value="50">50 Questions</option><option value="100">100 Questions</option></select></label>
+      <label>Difficulty<select id="lsMtcDifficulty"><option>Mixed</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
+    </div>
+    <div class="ls-mtc-summary"><strong id="lsMtcTitle">Select an exam to view its test library</strong><span id="lsMtcCountLabel">500 practice-test slots per exam/course</span></div>
+    <div class="ls-mtc-tools"><input id="lsMtcSearch" type="search" placeholder="Search test number or subject…" aria-label="Search mock tests"><span id="lsMtcPageInfo"></span></div>
+    <div id="lsMtcGrid" class="ls-mtc-grid"></div>
+    <div class="ls-mtc-pagination"><button type="button" class="light" id="lsMtcPrev">← Previous</button><button type="button" class="light" id="lsMtcNext">Next 20 →</button></div>
+    <p id="lsMtcStatus" class="ai-test-status" aria-live="polite">Choose an exam/course and start any test. Each test is generated on demand using the selected exam and subject settings.</p>
+    <p class="ls-mtc-disclaimer">PYQ-based practice: questions should be checked against official papers and the current syllabus. AI-generated questions are practice questions, not certified official PYQs.</p>
+  </div>
   <div class="ai-test-studio" id="aiTestStudio">
    <span class="eyebrow">PERSONALISED PRACTICE</span><h3>🤖 AI Test Studio</h3><p>Apna exam, subject, difficulty aur questions select karo. LearnSetu tumhare liye custom practice test banayega; result analysis, retake aur PDF report bhi milegi.</p>
    <div class="ai-test-controls">
@@ -1788,7 +1824,81 @@ function finishTest(){
 function downloadTestReport(report,questions,userAnswers){
  const rows=questions.map((q,i)=>`<tr><td>${i+1}. ${escapeHtml(q[0])}</td><td>${escapeHtml(userAnswers[i]===undefined?'Not answered':q[1][userAnswers[i]])}</td><td>${escapeHtml(q[1][q[2]])}</td><td>${escapeHtml(q[3])}</td></tr>`).join('');
  const w=window.open('','_blank');if(!w){alert('PDF report ke liye popup allow karein, phir dobara try karein.');return;}
- w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>LearnSetu Test Report</title><style>body{font-family:Arial,sans-serif;padding:28px;color:#172033}h1{color:#5145cd}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #ddd;padding:9px;text-align:left;font-size:12px}th{background:#f1efff}.score{font-size:24px;font-weight:bold}</style></head><body><h1>LearnSetu — Test Report</h1><p>${escapeHtml(report.name)} · ${escapeHtml(report.date)}</p><p class="score">Score: ${report.score}/${report.total} (${report.percent}%)</p><p>Subject: ${escapeHtml(report.subject)} · Difficulty: ${escapeHtml(report.difficulty)}</p><h2>Answer Analysis</h2><table><thead><tr><th>Question</th><th>Your Answer</th><th>Correct Answer</th><th>Explanation</th></tr></thead><tbody>${rows}</tbody></table><p>Generated by LearnSetu. Use browser Print → Save as PDF.</p></body></html>`);
+ w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>LearnSetu Test Report</title><style>body{font-family:Arial,sans-serif;padding:28px;color:#172033}h1{color:#5145cd}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #ddd;padding:9px;text-align:left;font-size:12px}th{background:#f1efff}.score{font-size:24px;font-weight:bold}</style></head><body><h1>LearnSetu — Test Report</h1><p>${escapeHtml(report.name)} · ${escapeHtml(report.date)}</p><p class="score">Score: ${report.score}/${report.total} (${report.percent}%)</p><p>Subject: ${escapeHtml(report.subject)} · Difficulty: ${escapeHtml(report.difficulty)}</p><h2>Answer Analysis</h2><table><thead><tr><th>Question</th><th>Your Answer</th><th>Correct Answer</th><th>Explanation</th></tr></thead><tbody>${rows}</tbody></table><p>Generated by LearnSetu. Use browser Print → Save as PDF.</p><script id="ls-mega-test-centre-script">
+(function(){
+ const $m=id=>document.getElementById(id);
+ const government={
+  "SSC":["Maths","Reasoning","English","General Awareness","General Science","Computer","Mixed"],
+  "Railway":["Maths","Reasoning","General Science","General Awareness","Current Affairs","Computer","Mixed"],
+  "NTPC":["Maths","Reasoning","General Awareness","General Science","Computer","Mixed"],
+  "SSC MTS":["Numerical Ability","Reasoning","English","General Awareness","Mixed"],
+  "SSC CGL":["Quantitative Aptitude","Reasoning","English","General Awareness","Computer","Mixed"],
+  "SSC CHSL":["Quantitative Aptitude","Reasoning","English","General Awareness","Computer","Mixed"],
+  "SSC GD":["Elementary Maths","Reasoning","General Knowledge","English","Hindi","Mixed"],
+  "SSC CPO":["Quantitative Aptitude","Reasoning","English","General Awareness","Mixed"],
+  "Railway Group D":["Maths","Reasoning","General Science","General Awareness","Mixed"],
+  "Railway ALP":["Maths","Reasoning","Basic Science & Engineering","General Awareness","Mixed"],
+  "UP Police / State Police":["General Hindi","Law & Constitution","Numerical Ability","Reasoning","General Knowledge","Mixed"],
+  "State PCS / Other State Exams":["History","Geography","Polity","Economy","General Science","Current Affairs","Aptitude","Mixed"],
+  "Banking Exams":["Quantitative Aptitude","Reasoning","English","Banking Awareness","Computer","Mixed"],
+  "Defence Exams":["Mathematics","English","General Knowledge","Science","Reasoning","Mixed"]
+ };
+ const technical={
+  "B.Tech":["Engineering Mathematics","Programming","Data Structures","DBMS","Operating Systems","Computer Networks","Digital Electronics","Electronics","Mechanical","Civil","Electrical","Engineering Physics","Engineering Chemistry","Mixed"],
+  "Diploma / Polytechnic":["Applied Mathematics","Applied Physics","Applied Chemistry","Electrical","Mechanical","Civil","Computer Science","Electronics","Workshop","Mixed"],
+  "BBA":["Principles of Management","Business Economics","Accounting","Marketing","Human Resource Management","Business Communication","Statistics","Mixed"],
+  "BCA":["Programming","Data Structures","DBMS","Operating Systems","Computer Networks","Web Development","Mathematics","Software Engineering","Mixed"],
+  "MCA":["Advanced Programming","Data Structures","DBMS","Operating Systems","Computer Networks","Software Engineering","AI & ML","Cloud Computing","Mixed"],
+  "MBA":["Management","Marketing","Finance","Human Resource Management","Operations","Business Analytics","Economics","Organisational Behaviour","Mixed"],
+  "M.Com":["Accounting","Business Statistics","Financial Management","Marketing","Economics","Taxation","Business Law","Mixed"],
+  "B.Pharm":["Human Anatomy & Physiology","Pharmaceutics","Pharmaceutical Chemistry","Pharmacology","Pharmacognosy","Biochemistry","Mixed"],
+  "M.Tech":["Advanced Engineering Mathematics","Research Methodology","Specialisation Core","Electives","Seminar & Project","Mixed"],
+  "B.Sc":["Physics","Chemistry","Mathematics","Botany","Zoology","Computer Science","Mixed"],
+  "B.Com":["Financial Accounting","Business Law","Economics","Taxation","Cost Accounting","Business Mathematics","Mixed"],
+  "M.Sc":["Advanced Core Subject","Research Methodology","Applied Statistics","Specialisation","Mixed"],
+  "BA":["History","Political Science","Geography","Economics","Sociology","English","Mixed"],
+  "MA":["Advanced Core Subject","Research Methodology","Political Theory","Economics","History","Mixed"]
+ };
+ let page=0;
+ function options(obj){return Object.keys(obj).map(k=>'<option>'+k+'</option>').join('')}
+ function currentMap(){return $m('lsMtcType').value==='gov'?government:technical}
+ function updateExams(){const map=currentMap();$m('lsMtcExam').innerHTML=options(map);updateSubjects()}
+ function updateSubjects(){const arr=currentMap()[$m('lsMtcExam').value]||['Mixed'];$m('lsMtcSubject').innerHTML=arr.map(s=>'<option>'+s+'</option>').join('');page=0;render()}
+ function render(){
+  const exam=$m('lsMtcExam').value,subject=$m('lsMtcSubject').value,term=$m('lsMtcSearch').value.trim().toLowerCase();
+  $m('lsMtcTitle').textContent=exam+' — '+subject+' Test Library';
+  $m('lsMtcCountLabel').textContent='500 tests listed • '+subject+' • On-demand AI practice';
+  const items=Array.from({length:500},(_,i)=>({n:i+1,name:exam+' '+subject+' Mock Test '+String(i+1).padStart(3,'0')}));
+  const filtered=items.filter(x=>!term||x.name.toLowerCase().includes(term)||String(x.n).includes(term));
+  const pages=Math.max(1,Math.ceil(filtered.length/20));page=Math.min(page,pages-1);
+  $m('lsMtcPageInfo').textContent=filtered.length+' tests • Page '+(page+1)+'/'+pages;
+  $m('lsMtcGrid').innerHTML=filtered.slice(page*20,page*20+20).map(x=>'<article class="ls-mtc-card"><small>'+exam+' • '+subject+'</small><strong>'+x.name+'</strong><small>Set '+x.n+' of 500 · '+$m('lsMtcCount').value+' questions</small><button type="button" data-test="'+x.n+'">Generate & Start</button></article>').join('')||'<p>No matching test numbers found.</p>';
+  $m('lsMtcPrev').disabled=page===0;$m('lsMtcNext').disabled=page>=pages-1;
+  $m('lsMtcGrid').querySelectorAll('button[data-test]').forEach(btn=>btn.addEventListener('click',()=>startCatalogueTest(Number(btn.dataset.test),btn)));
+ }
+ async function startCatalogueTest(number,button){
+  const exam=$m('lsMtcExam').value,subject=$m('lsMtcSubject').value,count=Number($m('lsMtcCount').value),difficulty=$m('lsMtcDifficulty').value;
+  const type=$m('lsMtcType').value,category=type==='gov'?(exam.includes('Railway')||exam==='NTPC'?'Railway':'SSC'):(exam==='B.Tech'?'B.Tech':exam.includes('Polytechnic')||exam.includes('Diploma')?'Polytechnic':'College');
+  const status=$m('lsMtcStatus');button.disabled=true;button.textContent='Generating…';status.textContent='Generating '+exam+' / '+subject+' set '+number+'…';
+  try{
+   const qs=await window.learnsetuGenerateTestBatches(window.learnsetuSupabase||window.supabase,{category,subject,count,difficulty,exam,course:type==='tech'?exam:'',testNumber:number,language:'English',pyqBased:true});
+   const questions=qs.map(q=>[String(q.question),q.options,Number(q.answerIndex),String(q.explanation||'Review the related syllabus topic.')]);
+   status.textContent='Generated '+questions.length+' questions. Opening '+exam+' test '+number+'.';
+   if(typeof window.startTest==='function')window.startTest({name:exam+' — '+subject+' Mock Test '+number,questions,subject,difficulty});
+   else {const ev=new CustomEvent('learnsetu:start-catalogue-test',{detail:{name:exam+' — '+subject+' Mock Test '+number,questions,subject,difficulty}});document.dispatchEvent(ev)}
+  }catch(err){status.textContent='AI test generation failed: '+(err?.message||'Please try again. Check Supabase learnsetu-ai function and Gemini quota.');}
+  finally{button.disabled=false;button.textContent='Generate & Start'}
+ }
+ document.addEventListener('DOMContentLoaded',()=>{
+  if(!$m('lsMtcType'))return;
+  $m('lsMtcType').addEventListener('change',updateExams);$m('lsMtcExam').addEventListener('change',updateSubjects);$m('lsMtcSubject').addEventListener('change',()=>{page=0;render()});
+  $m('lsMtcCount').addEventListener('change',render);$m('lsMtcDifficulty').addEventListener('change',render);$m('lsMtcSearch').addEventListener('input',()=>{page=0;render()});
+  $m('lsMtcPrev').addEventListener('click',()=>{page=Math.max(0,page-1);render()});$m('lsMtcNext').addEventListener('click',()=>{page++;render()});updateExams();
+ });
+ if(document.readyState!=='loading'&&$m('lsMtcType')){const ev=new Event('DOMContentLoaded');document.dispatchEvent(ev)}
+})();
+</script>
+</body></html>`);
  w.document.close();
  setTimeout(()=>w.print(),400);
 }
