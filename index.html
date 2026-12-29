@@ -2980,6 +2980,33 @@ footer a,footer a:visited{color:#f6d27a!important}
  .ai-face-compose textarea{font-size:14px!important;min-height:42px!important}
 }
 
+
+
+
+
+/* Compact, polished LearnSetu authentication dialog */
+#authModal{display:none;align-items:center;justify-content:center;padding:18px;background:rgba(15,18,38,.62);backdrop-filter:blur(5px)}
+#authModal .auth-modal-card{position:relative;width:min(420px,calc(100vw - 32px));max-width:420px;margin:0;padding:30px 30px 22px;border:1px solid #ecebfa;border-radius:22px;box-shadow:0 24px 80px #11152c40;text-align:left}
+#authModal .auth-close{position:absolute;right:16px;top:16px;width:34px!important;height:34px;padding:0;border-radius:10px;background:#f2f1fb;color:#5145cd;font-size:15px}
+.auth-brand-mark{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#5145cd,#8278f4);color:#fff;font-size:16px;font-weight:900;letter-spacing:-1px;box-shadow:0 7px 18px #5145cd38}
+.auth-heading{margin:17px 0 20px}.auth-heading h2{font-size:25px;line-height:1.2;margin:0 0 6px;color:#20243a}.auth-heading p{font-size:13px;color:#7b8192;margin:0}
+#authModal .auth-fields input{height:47px;margin:0 0 12px;padding:0 14px;border:1px solid #e0e2ed;border-radius:10px;background:#fbfcff;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}
+#authModal .auth-fields input:focus{border-color:#766bea;box-shadow:0 0 0 3px #766bea1b;background:#fff}
+.auth-forgot-row{display:flex;justify-content:space-between;align-items:center;min-height:20px;margin:-3px 0 11px}
+.auth-text-button{width:auto!important;margin:0!important;padding:2px 0!important;background:transparent!important;color:#5b50cf!important;font-size:12px;font-weight:700;text-decoration:none}
+.auth-text-button:hover{text-decoration:underline}
+#authModal .auth-main-button{height:46px;margin:0;border-radius:10px;font-size:14px;box-shadow:0 7px 16px #5145cd28}
+#authModal .auth-otp-button{height:43px;margin:9px 0 0;border:1px solid #e2e0fa;border-radius:10px;background:#f5f3ff;color:#5145cd;font-size:13px}
+.auth-switch-row{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:19px;padding-top:15px;border-top:1px solid #f0eff6;color:#7b8192;font-size:12px}
+#authModal .auth-switch-row .auth-text-button{font-size:12px}
+.auth-helper-note{display:none;margin:10px 0 0;text-align:center;font-size:11px}
+.auth-security-note{margin:13px 0 0;text-align:center;color:#9a9eac;font-size:10px}
+#authModal .message{font-size:12px;margin:10px 0 0}
+#authModal #emailOtpArea{margin-top:4px}
+#authModal #emailOtpArea button{height:42px}
+#authModal #emailOtpArea button+button{margin-top:7px}
+@media(max-width:480px){#authModal .auth-modal-card{padding:25px 21px 19px;border-radius:18px}.auth-heading{margin:14px 0 17px}.auth-heading h2{font-size:23px}}
+
 </style>
 <script id="learnsetu-sidebar-collapse-controller">
 (function(){
@@ -3087,27 +3114,3 @@ footer a,footer a:visited{color:#f6d27a!important}
 </script>
 </body>
 </html>
-
-
-/* Compact, polished LearnSetu authentication dialog */
-#authModal{display:none;align-items:center;justify-content:center;padding:18px;background:rgba(15,18,38,.62);backdrop-filter:blur(5px)}
-#authModal .auth-modal-card{position:relative;width:min(420px,calc(100vw - 32px));max-width:420px;margin:0;padding:30px 30px 22px;border:1px solid #ecebfa;border-radius:22px;box-shadow:0 24px 80px #11152c40;text-align:left}
-#authModal .auth-close{position:absolute;right:16px;top:16px;width:34px!important;height:34px;padding:0;border-radius:10px;background:#f2f1fb;color:#5145cd;font-size:15px}
-.auth-brand-mark{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#5145cd,#8278f4);color:#fff;font-size:16px;font-weight:900;letter-spacing:-1px;box-shadow:0 7px 18px #5145cd38}
-.auth-heading{margin:17px 0 20px}.auth-heading h2{font-size:25px;line-height:1.2;margin:0 0 6px;color:#20243a}.auth-heading p{font-size:13px;color:#7b8192;margin:0}
-#authModal .auth-fields input{height:47px;margin:0 0 12px;padding:0 14px;border:1px solid #e0e2ed;border-radius:10px;background:#fbfcff;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}
-#authModal .auth-fields input:focus{border-color:#766bea;box-shadow:0 0 0 3px #766bea1b;background:#fff}
-.auth-forgot-row{display:flex;justify-content:space-between;align-items:center;min-height:20px;margin:-3px 0 11px}
-.auth-text-button{width:auto!important;margin:0!important;padding:2px 0!important;background:transparent!important;color:#5b50cf!important;font-size:12px;font-weight:700;text-decoration:none}
-.auth-text-button:hover{text-decoration:underline}
-#authModal .auth-main-button{height:46px;margin:0;border-radius:10px;font-size:14px;box-shadow:0 7px 16px #5145cd28}
-#authModal .auth-otp-button{height:43px;margin:9px 0 0;border:1px solid #e2e0fa;border-radius:10px;background:#f5f3ff;color:#5145cd;font-size:13px}
-.auth-switch-row{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:19px;padding-top:15px;border-top:1px solid #f0eff6;color:#7b8192;font-size:12px}
-#authModal .auth-switch-row .auth-text-button{font-size:12px}
-.auth-helper-note{display:none;margin:10px 0 0;text-align:center;font-size:11px}
-.auth-security-note{margin:13px 0 0;text-align:center;color:#9a9eac;font-size:10px}
-#authModal .message{font-size:12px;margin:10px 0 0}
-#authModal #emailOtpArea{margin-top:4px}
-#authModal #emailOtpArea button{height:42px}
-#authModal #emailOtpArea button+button{margin-top:7px}
-@media(max-width:480px){#authModal .auth-modal-card{padding:25px 21px 19px;border-radius:18px}.auth-heading{margin:14px 0 17px}.auth-heading h2{font-size:23px}}
