@@ -928,7 +928,7 @@ body.night-mode .ls-legal-close { background: #262c45; color: #fff; border-color
     <div class="ls-mtc-controls">
       <label>Exam / Course Type<select id="lsMtcType"><option value="gov">Government Exams</option><option value="tech">Technical & Academic Courses</option></select></label>
       <label>Choose Exam / Course<select id="lsMtcExam"></select></label>
-      <label>Subject<select id="lsMtcSubject"></select></label>
+      <label>Subject<select id="lsMtcSubject"></select></label><label id="lsMtcBranchWrap" hidden>Branch<select id="lsMtcBranch"><option>Computer Science</option><option>Information Technology</option><option>Electrical</option><option>Electronics</option><option>Mechanical</option><option>Civil</option><option>Pharmacy</option><option>General</option></select></label><label id="lsMtcSemesterWrap" hidden>Semester / Year<select id="lsMtcSemester"><option>Semester 1</option><option>Semester 2</option><option>Semester 3</option><option>Semester 4</option><option>Semester 5</option><option>Semester 6</option><option>Semester 7</option><option>Semester 8</option><option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option></select></label><label id="lsMtcUnitWrap" hidden>Unit / Topic<select id="lsMtcUnit"><option>All Units</option><option>Unit 1</option><option>Unit 2</option><option>Unit 3</option><option>Unit 4</option><option>Unit 5</option><option>Full Syllabus</option></select></label>
       <label>Questions per test<select id="lsMtcCount"><option value="25">25 Questions</option><option value="50">50 Questions</option><option value="100">100 Questions</option></select></label>
       <label>Difficulty<select id="lsMtcDifficulty"><option>Mixed</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
     </div>
@@ -1862,7 +1862,7 @@ function downloadTestReport(report,questions,userAnswers){
  let page=0;
  function options(obj){return Object.keys(obj).map(k=>'<option>'+k+'</option>').join('')}
  function currentMap(){return $m('lsMtcType').value==='gov'?government:technical}
- function updateExams(){const map=currentMap();$m('lsMtcExam').innerHTML=options(map);updateSubjects()}
+ function updateExams(){const map=currentMap();$m('lsMtcExam').innerHTML=options(map);const tech=$m('lsMtcType').value==='tech';['lsMtcBranchWrap','lsMtcSemesterWrap','lsMtcUnitWrap'].forEach(id=>$m(id).hidden=!tech);updateSubjects()}
  function updateSubjects(){const arr=currentMap()[$m('lsMtcExam').value]||['Mixed'];$m('lsMtcSubject').innerHTML=arr.map(s=>'<option>'+s+'</option>').join('');page=0;render()}
  function render(){
   const exam=$m('lsMtcExam').value,subject=$m('lsMtcSubject').value,term=$m('lsMtcSearch').value.trim().toLowerCase();
@@ -1878,10 +1878,10 @@ function downloadTestReport(report,questions,userAnswers){
  }
  async function startCatalogueTest(number,button){
   const exam=$m('lsMtcExam').value,subject=$m('lsMtcSubject').value,count=Number($m('lsMtcCount').value),difficulty=$m('lsMtcDifficulty').value;
-  const type=$m('lsMtcType').value,category=type==='gov'?(exam.includes('Railway')||exam==='NTPC'?'Railway':'SSC'):(exam==='B.Tech'?'B.Tech':exam.includes('Polytechnic')||exam.includes('Diploma')?'Polytechnic':'College');
+  const type=$m('lsMtcType').value,branch=type==='tech'?$m('lsMtcBranch').value:'',semester=type==='tech'?$m('lsMtcSemester').value:'',unit=type==='tech'?$m('lsMtcUnit').value:'',category=type==='gov'?(exam.includes('Railway')||exam==='NTPC'?'Railway':'SSC'):(exam==='B.Tech'?'B.Tech':exam.includes('Polytechnic')||exam.includes('Diploma')?'Polytechnic':'College');
   const status=$m('lsMtcStatus');button.disabled=true;button.textContent='Generating…';status.textContent='Generating '+exam+' / '+subject+' set '+number+'…';
   try{
-   const qs=await window.learnsetuGenerateTestBatches(window.learnsetuSupabase||window.supabase,{category,subject,count,difficulty,exam,course:type==='tech'?exam:'',testNumber:number,language:'English',pyqBased:true});
+   const qs=await window.learnsetuGenerateTestBatches(window.learnsetuSupabase||window.supabase,{category,subject,count,difficulty,exam,course:type==='tech'?exam:'',branch,semester,unit,testNumber:number,language:'English',pyqBased:true});
    const questions=qs.map(q=>[String(q.question),q.options,Number(q.answerIndex),String(q.explanation||'Review the related syllabus topic.')]);
    status.textContent='Generated '+questions.length+' questions. Opening '+exam+' test '+number+'.';
    if(typeof window.startTest==='function')window.startTest({name:exam+' — '+subject+' Mock Test '+number,questions,subject,difficulty});
