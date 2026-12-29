@@ -1021,17 +1021,20 @@ body.night-mode .ls-legal-close { background: #262c45; color: #fff; border-color
 <div class="settings-backdrop" id="settingsBackdrop"></div><aside class="settings-panel" id="settingsPanel" aria-label="LearnSetu settings" aria-hidden="true"><div class="settings-head"><div><span class="eyebrow">PERSONALISE YOUR SPACE</span><h2>⚙️ Settings</h2></div><button type="button" id="settingsClose" aria-label="Close settings">✕</button></div><div class="setting-row"><label for="nightToggle">Night Mode <input id="nightToggle" type="checkbox"></label><p>Dark theme mein padhai karein.</p></div><div class="setting-row"><label for="brightnessControl">Screen Brightness <strong id="brightnessValue">100%</strong></label><p>Apni aankhon ke comfort ke hisaab se display brightness set karein (70%–120%).</p><input id="brightnessControl" type="range" min="70" max="120" value="100" step="5"></div><div class="setting-row"><label for="searchLanguage">Voice Search Language</label><p>Mic se search karne ki language select karein.</p><select id="searchLanguage" style="width:100%;padding:11px;border:1px solid #ddd;border-radius:10px"><option value="hi-IN">Hindi</option><option value="en-IN">English (India)</option></select></div><div class="setting-row"><button class="light" type="button" id="resetSettings" style="width:100%">Reset Settings</button></div></aside>
 <div class="modal" id="authModal"><div class="modal-box">
   <button class="close" id="closeModal">✕</button><h2 id="modalTitle">Create Account</h2><p id="modalDescription">Join LearnSetu and start learning.</p>
-  <div class="auth-tabs"><button type="button" id="emailTab" class="active">Email</button><button type="button" id="phoneTab">Mobile OTP</button></div>
   <div class="auth-fields active" id="emailFields">
-    <input id="fullName" type="text" placeholder="Full Name"><input id="email" type="email" placeholder="Email Address"><input id="password" type="password" placeholder="Password">
+    <input id="fullName" type="text" placeholder="Full Name" autocomplete="name">
+    <input id="email" type="email" placeholder="Email Address" autocomplete="email">
+    <input id="password" type="password" placeholder="Password" autocomplete="new-password">
+    <input id="confirmPassword" type="password" placeholder="Confirm New Password" autocomplete="new-password" style="display:none">
     <button class="primary" id="emailSubmit" type="button">Create Account</button>
+    <button class="light" id="emailOtpLoginBtn" type="button" style="display:none">Login with Email OTP</button>
     <button class="light" id="forgotPasswordBtn" type="button" style="display:none;width:100%;margin-top:8px">Forgot password?</button>
-  </div>
-  <div class="auth-fields" id="phoneFields">
-    <input id="phoneName" type="text" placeholder="Full Name (for new account)"><input id="phone" type="tel" placeholder="Mobile Number (+91XXXXXXXXXX)" autocomplete="tel">
-    <button class="primary" id="sendOtpBtn">Send OTP</button>
-    <div id="otpArea" style="display:none"><input id="otp" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP"><button class="primary" id="verifyOtpBtn">Verify OTP & Login</button><button class="light" id="resendOtpBtn">Resend OTP</button></div>
-    <p class="small-note">Enter mobile number with country code, e.g. +919876543210. SMS provider must be configured in Supabase.</p>
+    <div id="emailOtpArea" style="display:none">
+      <input id="emailOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit Email OTP">
+      <button class="primary" id="verifyEmailOtpBtn" type="button">Verify OTP</button>
+      <button class="light" id="resendEmailOtpBtn" type="button">Resend OTP</button>
+    </div>
+    <p class="small-note">Signup and passwordless login codes will be sent to your email address.</p>
   </div>
   <button class="light" id="switchAuth">Already have an account? Log in</button><p class="message" id="authMessage"></p>
 </div></div>
@@ -1442,60 +1445,119 @@ document.getElementById('lsSideSettings')?.addEventListener('click',()=>document
 function showMessage(message){$('authMessage').textContent=message}
 if (supabaseLoadError) showMessage('Supabase setup issue: ' + supabaseLoadError + '. Please check the supabase.js file.');
 window.openAuth=function(selectedMode){setMode(selectedMode);$('authModal').style.display='block'};
+let pendingEmailOtpType = '';
+let pendingEmailOtpAddress = '';
 function setMode(selectedMode){
  mode=selectedMode;
  const isSignup=mode==='signup',isReset=mode==='reset';
  $('modalTitle').textContent=isSignup?'Create Account':isReset?'Set a New Password':'Welcome Back';
- $('modalDescription').textContent=isSignup?'Join LearnSetu and start learning.':isReset?'Enter a new password for your LearnSetu account.':'Login to your LearnSetu account.';
+ $('modalDescription').textContent=isSignup?'Join LearnSetu and start learning.':isReset?'Enter and confirm a new password for your LearnSetu account.':'Login to your LearnSetu account.';
  $('fullName').style.display=isSignup?'block':'none';
- $('phoneName').style.display=isSignup?'block':'none';
  $('email').style.display=isReset?'none':'block';
  $('password').placeholder=isReset?'New Password':'Password';
+ $('password').autocomplete=isReset?'new-password':'current-password';
+ $('confirmPassword').style.display=isReset?'block':'none';
  $('emailSubmit').textContent=isSignup?'Create Account':isReset?'Update Password':'Log In';
- $('sendOtpBtn').textContent=isSignup?'Send OTP & Create Account':'Send OTP';
+ $('emailOtpLoginBtn').style.display=mode==='login'?'block':'none';
  $('switchAuth').style.display=isReset?'none':'block';
  $('switchAuth').textContent=isSignup?'Already have an account? Log in':'New here? Create an account';
  $('forgotPasswordBtn').style.display=mode==='login'?'block':'none';
- $('phoneTab').style.display=isReset?'none':'inline-block';
- $('emailTab').style.display=isReset?'none':'inline-block';
- $('otpArea').style.display='none';$('otp').value='';pendingPhone='';showMessage('');
+ $('emailOtpArea').style.display='none';$('emailOtp').value='';
+ pendingEmailOtpType='';pendingEmailOtpAddress='';
+ $('emailSubmit').style.display='block';
+ showMessage('');
 }
-function setAuthMethod(method){
- $('emailFields').classList.toggle('active',method==='email');
- $('phoneFields').classList.toggle('active',method==='phone');
- $('emailTab').classList.toggle('active',method==='email');
- $('phoneTab').classList.toggle('active',method==='phone');showMessage('');
-}
-$('emailTab').addEventListener('click',()=>setAuthMethod('email'));
-$('phoneTab').addEventListener('click',()=>setAuthMethod('phone'));
-$('loginBtn').addEventListener('click',()=>{setAuthMethod('email');openAuth('login')});
-$('signupBtn').addEventListener('click',()=>{setAuthMethod('email');openAuth('signup')});
+$('loginBtn').addEventListener('click',()=>openAuth('login'));
+$('signupBtn').addEventListener('click',()=>openAuth('signup'));
 $('accountBtn').addEventListener('click',openProfileDrawer);
 $('closeModal').addEventListener('click',()=>$('authModal').style.display='none');
 $('closeAccount').addEventListener('click',()=>$('accountModal').style.display='none');
 $('switchAuth').addEventListener('click',()=>setMode(mode==='signup'?'login':'signup'));
 
+async function requestEmailOtp(type){
+ const email=$('email').value.trim();
+ if(!email){showMessage('Please enter your email address first.');$('email').focus();return}
+ if(type==='signup'){
+   const fullName=$('fullName').value.trim(),password=$('password').value;
+   if(!fullName){showMessage('Please enter your full name.');return}
+   if(password.length<6){showMessage('Password must be at least 6 characters.');return}
+   const {error}=await supabase.auth.signUp({email,password,options:{data:{full_name:fullName}}});
+   if(error)throw error;
+ }else{
+   const {error}=await supabase.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
+   if(error)throw error;
+ }
+ pendingEmailOtpType=type==='signup'?'signup':'email';
+ pendingEmailOtpAddress=email;
+ $('emailOtpArea').style.display='block';
+ $('emailSubmit').style.display='none';
+ showMessage('A 6-digit OTP has been sent to '+email+'. Check your inbox and spam folder.');
+}
 $('emailSubmit').addEventListener('click',async()=>{
  const email=$('email').value.trim(),password=$('password').value,fullName=$('fullName').value.trim();
  if(mode!=='reset'&&!email){showMessage('Please enter your email address.');return}
- if(!password){showMessage(mode==='reset'?'Please enter your new password.':'Please enter your password.');return}
- if(mode==='signup'&&!fullName){showMessage('Please enter your full name.');return}
- if(password.length<6){showMessage('Password must be at least 6 characters.');return}
+ if(mode==='reset'){
+  const confirm=$('confirmPassword').value;
+  if(password.length<6){showMessage('Password must be at least 6 characters.');return}
+  if(password!==confirm){showMessage('New password and confirm password do not match.');return}
+ }else if(mode==='signup'){
+  if(!fullName){showMessage('Please enter your full name.');return}
+  if(password.length<6){showMessage('Password must be at least 6 characters.');return}
+ }
  $('emailSubmit').disabled=true;showMessage(mode==='reset'?'Updating password...':'Please wait...');
  try{
-  let result;
   if(mode==='reset'){
-   result=await supabase.auth.updateUser({password});
-   if(result.error)throw result.error;
-   $('password').value='';setMode('login');showMessage('Password updated successfully. Please log in with your new password.');return;
+   const {error}=await supabase.auth.updateUser({password});
+   if(error)throw error;
+   $('password').value='';$('confirmPassword').value='';
+   showMessage('Password updated successfully. You can now log in with your new password.');
+   setTimeout(()=>setMode('login'),1200);
+   return;
   }
-  if(mode==='signup')result=await supabase.auth.signUp({email,password,options:{data:{full_name:fullName}}});
-  else result=await supabase.auth.signInWithPassword({email,password});
-  if(result.error)throw result.error;
-  if(mode==='signup'&&!result.data.session)showMessage('Account created! Please confirm your email, then log in.');
-  else{$('authModal').style.display='none';await updateAccount()}
+  if(mode==='signup'){
+   await requestEmailOtp('signup');
+   return;
+  }
+  const {error}=await supabase.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  $('authModal').style.display='none';await updateAccount();
  }catch(error){showMessage(error.message||'Something went wrong.')}
  finally{$('emailSubmit').disabled=false}
+});
+$('emailOtpLoginBtn').addEventListener('click',async()=>{
+ $('emailOtpLoginBtn').disabled=true;showMessage('Sending email login OTP...');
+ try{await requestEmailOtp('login')}
+ catch(error){showMessage(error.message||'Unable to send email OTP.')}
+ finally{$('emailOtpLoginBtn').disabled=false}
+});
+$('resendEmailOtpBtn').addEventListener('click',async()=>{
+ if(!pendingEmailOtpAddress||!pendingEmailOtpType){showMessage('Please request an OTP first.');return}
+ $('resendEmailOtpBtn').disabled=true;
+ try{
+  if(pendingEmailOtpType==='signup'){
+   const email=pendingEmailOtpAddress,password=$('password').value,fullName=$('fullName').value.trim();
+   const {error}=await supabase.auth.resend({type:'signup',email,options:{data:{full_name:fullName}}});
+   if(error)throw error;
+  }else{
+   const {error}=await supabase.auth.signInWithOtp({email:pendingEmailOtpAddress,options:{shouldCreateUser:false}});
+   if(error)throw error;
+  }
+  showMessage('A new OTP has been sent. Check your email.');
+ }catch(error){showMessage(error.message||'Could not resend OTP.')}
+ finally{$('resendEmailOtpBtn').disabled=false}
+});
+$('verifyEmailOtpBtn').addEventListener('click',async()=>{
+ const token=$('emailOtp').value.trim();
+ if(!pendingEmailOtpAddress||!pendingEmailOtpType){showMessage('Please request an OTP first.');return}
+ if(!/^\\d{6}$/.test(token)){showMessage('Enter the 6-digit OTP.');return}
+ $('verifyEmailOtpBtn').disabled=true;showMessage('Verifying email OTP...');
+ try{
+  const {data,error}=await supabase.auth.verifyOtp({email:pendingEmailOtpAddress,token,type:pendingEmailOtpType});
+  if(error)throw error;
+  if(!data.session)throw new Error('Verification succeeded but no session was returned. Please try logging in.');
+  $('authModal').style.display='none';$('emailOtp').value='';await updateAccount();
+ }catch(error){showMessage(error.message||'Invalid or expired OTP.')}
+ finally{$('verifyEmailOtpBtn').disabled=false}
 });
 $('forgotPasswordBtn').addEventListener('click',async()=>{
  const email=$('email').value.trim();
@@ -1507,33 +1569,6 @@ $('forgotPasswordBtn').addEventListener('click',async()=>{
   showMessage('Password reset link sent. Check your email, then open the link to set a new password.');
  }catch(error){showMessage(error.message||'Could not send password reset email.')}
  finally{$('forgotPasswordBtn').disabled=false}
-});
-async function sendPhoneOtp(){
- const phone=$('phone').value.trim(),fullName=$('phoneName').value.trim();
- if(!/^\+[1-9]\d{7,14}$/.test(phone)){showMessage('Enter a valid number with country code, e.g. +919876543210');return}
- if(mode==='signup'&&!fullName){showMessage('Please enter your full name.');return}
- $('sendOtpBtn').disabled=true;showMessage('Sending OTP...');
- try{
-  const result=await supabase.auth.signInWithOtp({phone,options:{shouldCreateUser:mode==='signup',data:mode==='signup'?{full_name:fullName}:undefined}});
-  if(result.error)throw result.error;
-  pendingPhone=phone;$('otpArea').style.display='block';showMessage('OTP sent. Check your phone.');
- }catch(error){showMessage(error.message||'Unable to send OTP.')}
- finally{$('sendOtpBtn').disabled=false}
-}
-$('sendOtpBtn').addEventListener('click',sendPhoneOtp);
-$('resendOtpBtn').addEventListener('click',sendPhoneOtp);
-$('verifyOtpBtn').addEventListener('click',async()=>{
- const token=$('otp').value.trim();
- if(!pendingPhone){showMessage('Please request OTP first.');return}
- if(!/^\d{6}$/.test(token)){showMessage('Enter the 6-digit OTP.');return}
- $('verifyOtpBtn').disabled=true;showMessage('Verifying OTP...');
- try{
-  const {data,error}=await supabase.auth.verifyOtp({phone:pendingPhone,token,type:'sms'});
-  if(error)throw error;
-  if(!data.session)throw new Error('No login session returned. Please try again.');
-  $('authModal').style.display='none';await updateAccount();
- }catch(error){showMessage(error.message||'Invalid OTP.')}
- finally{$('verifyOtpBtn').disabled=false}
 });
 async function updateAccount(){
  try{
@@ -1554,11 +1589,11 @@ let learnsetuRecoveryHandled = false;
 function openLearnSetuPasswordRecovery(){
  if(learnsetuRecoveryHandled) return;
  learnsetuRecoveryHandled = true;
- setAuthMethod('email');
  setMode('reset');
  $('authModal').style.display='block';
  $('password').value='';
- showMessage('Enter your new password to finish resetting your account.');
+ $('confirmPassword').value='';
+ showMessage('Enter and confirm your new password to finish resetting your account.');
 }
 supabase.auth.onAuthStateChange((event)=>{
  if(event==='PASSWORD_RECOVERY') openLearnSetuPasswordRecovery();
