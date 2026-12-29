@@ -2019,6 +2019,7 @@ function downloadTestReport(report,questions,userAnswers){
 <!-- Final scroll repair: keep the dashboard and footer in one document scroll.
      The earlier fixed-footer rules caused the footer to stay pinned while the page moved. -->
 <style id="learnsetu-single-page-scroll-final">
+/* Main document scrolls naturally; the sidebar stays pinned. */
 html, body {
   height: auto !important;
   min-height: 100% !important;
@@ -2031,6 +2032,8 @@ body.ls-page-mode.ls-page-home {
   padding-bottom: 0 !important;
   overflow-y: visible !important;
 }
+/* Footer is part of document flow, never fixed to the viewport.
+   Its content gets its own scroll area when it exceeds the available height. */
 body.ls-page-mode.ls-page-home .ls-pro-footer {
   display: block !important;
   position: relative !important;
@@ -2039,11 +2042,14 @@ body.ls-page-mode.ls-page-home .ls-pro-footer {
   clear: both !important;
   width: 100% !important;
   max-width: none !important;
-  height: auto !important;
-  max-height: none !important;
-  min-height: 0 !important;
+  height: min(42vh, 360px) !important;
+  min-height: 190px !important;
+  max-height: 360px !important;
   margin: 40px 0 0 !important;
-  overflow: visible !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  -webkit-overflow-scrolling: touch !important;
   z-index: auto !important;
   box-sizing: border-box !important;
 }
@@ -2060,8 +2066,11 @@ body.ls-page-mode.ls-page-home .ls-pro-footer-bottom {
     left: auto !important;
     right: auto !important;
     bottom: auto !important;
-    max-height: none !important;
-    overflow: visible !important;
+    height: min(42vh, 320px) !important;
+    min-height: 180px !important;
+    max-height: 320px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
   }
 }
 </style>
