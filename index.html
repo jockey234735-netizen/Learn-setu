@@ -753,6 +753,30 @@ body.night-mode .ls-legal-close { background: #262c45; color: #fff; border-color
 @media(max-width:900px){#lsMegaTestCentre .ls-mtc-controls{grid-template-columns:repeat(2,minmax(0,1fr))}#lsMegaTestCentre .ls-mtc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){#lsMegaTestCentre{padding:13px;margin:12px 0}#lsMegaTestCentre .ls-mtc-controls,#lsMegaTestCentre .ls-mtc-grid{grid-template-columns:1fr}#lsMegaTestCentre .ls-mtc-summary,#lsMegaTestCentre .ls-mtc-tools{align-items:stretch;flex-direction:column}}
 
+
+/* Progressive Mock Test Centre: reveal one level at a time */
+#lsMegaTestCentre .ls-mtc-entry{padding:20px 0 6px}
+#lsMegaTestCentre .ls-mtc-entry-kicker{font-size:11px;letter-spacing:1.5px;font-weight:850;color:#5c7180;margin:0 0 6px}
+#lsMegaTestCentre .ls-mtc-entry h3{font-size:22px;margin:0 0 6px;color:#193b32}
+#lsMegaTestCentre .ls-mtc-entry>p:not(.ls-mtc-entry-kicker){color:#65766f;margin:0 0 16px}
+#lsMegaTestCentre .ls-mtc-entry-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#lsMegaTestCentre .ls-mtc-door{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;padding:20px;border:1px solid #d7e4dd;border-radius:16px;background:#fff;color:#193b32;cursor:pointer;transition:.18s}
+#lsMegaTestCentre .ls-mtc-door:hover{border-color:#27815d;transform:translateY(-2px);box-shadow:0 10px 24px #123c2512}
+#lsMegaTestCentre .ls-mtc-door span{font-size:28px}
+#lsMegaTestCentre .ls-mtc-door strong{font-size:17px}
+#lsMegaTestCentre .ls-mtc-door small{color:#63766b}
+#lsMegaTestCentre .ls-mtc-door b{color:#16734d;margin-top:5px}
+#lsMegaTestCentre .ls-mtc-head p{max-width:760px}
+#lsMegaTestCentre .ls-mtc-head{margin-bottom:4px}
+#lsMegaTestCentre .ls-mtc-entry[hidden],#lsMegaTestCentre .ls-mtc-controls[hidden],#lsMegaTestCentre .ls-mtc-summary[hidden],#lsMegaTestCentre .ls-mtc-tools[hidden],#lsMegaTestCentre #lsMtcGrid[hidden],#lsMegaTestCentre .ls-mtc-pagination[hidden],#lsMegaTestCentre #lsMtcStatus[hidden],#lsMegaTestCentre .ls-mtc-disclaimer[hidden]{display:none!important}
+#lsMegaTestCentre .ls-mtc-back{border:0;background:transparent;color:#16734d;font-weight:800;padding:8px 0;cursor:pointer}
+#lsMegaTestCentre .ls-mtc-head>p{margin-bottom:8px}
+#aiTestStudio,#mockFolderGrid,.test-toolbar,#testFilters,#activeFolderNote,#testGrid,.test-section>.small-note{display:none!important}
+body.night-mode #lsMegaTestCentre .ls-mtc-entry h3{color:#f2f5ff!important}
+body.night-mode #lsMegaTestCentre .ls-mtc-entry>p{color:#c2cbea!important}
+body.night-mode #lsMegaTestCentre .ls-mtc-door{background:#202943!important;color:#f2f5ff!important;border-color:#3b4a6d!important}
+body.night-mode #lsMegaTestCentre .ls-mtc-door small{color:#c2cbea!important}
+@media(max-width:650px){#lsMegaTestCentre .ls-mtc-entry-actions{grid-template-columns:1fr}}
 /* Accessible, one-column mock-test library and night-mode quiz contrast */
 #lsMegaTestCentre .ls-mtc-grid{grid-template-columns:minmax(0,1fr)!important;gap:10px}
 #lsMegaTestCentre .ls-mtc-card{display:grid;grid-template-columns:minmax(150px,1fr) minmax(220px,2fr) auto;align-items:center;gap:12px;padding:14px 16px}
@@ -972,6 +996,16 @@ body.night-mode #testModal .result{background:#263653!important;color:#fff!impor
 <section id="tests" class="test-section">
   <div class="section-title compact-title"><span class="eyebrow">PRACTICE ZONE</span><h2>LearnSetu Mock Test Arena</h2><p>Open a folder or search by exam, course, branch or subject.</p></div>
   <div id="lsMegaTestCentre" class="ls-mega-test-centre">
+    <div class="ls-mtc-entry" id="lsMtcEntry">
+      <p class="ls-mtc-entry-kicker">CHOOSE YOUR PREPARATION TRACK</p>
+      <h3>What are you preparing for?</h3>
+      <p>पहले अपना सेक्शन चुनें। अगले चरण में परीक्षा या कोर्स और फिर अपना टेस्ट चुनें।</p>
+      <div class="ls-mtc-entry-actions">
+        <button type="button" class="ls-mtc-door" data-track="gov"><span>🏛️</span><strong>Government Exams</strong><small>SSC · Railway · Police · Banking · Defence</small><b>Open section →</b></button>
+        <button type="button" class="ls-mtc-door" data-track="tech"><span>🎓</span><strong>Technical & College</strong><small>B.Tech · Diploma · BCA · MBA · Pharmacy</small><b>Open section →</b></button>
+      </div>
+    </div>
+
     <div class="ls-mtc-head"><span class="eyebrow">GOVERNMENT + TECHNICAL + ACADEMIC</span><h3>LearnSetu Mega Test Centre</h3><p>Choose an exam or course, select a subject and open a practice set. Each listed exam/course has a 500-test catalogue; questions are generated when you start a test.</p></div>
     <div class="ls-mtc-controls">
       <label>Exam / Course Type<select id="lsMtcType"><option value="gov">Government Exams</option><option value="tech">Technical & Academic Courses</option></select></label>
