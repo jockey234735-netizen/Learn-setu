@@ -3710,23 +3710,32 @@ body.ls-page-mode.ls-page-home .ls-float-star{right:8%;top:12%;color:#c79a45;fon
   const grid=$m('lsMtcGrid'),pagination=$m('lsMtcPrev').closest('.ls-mtc-pagination'),status=$m('lsMtcStatus'),disclaimer=$m('lsMtcStatus').nextElementSibling;
   const head=$m('lsMegaTestCentre').querySelector('.ls-mtc-head');
   let stage='entry';
+  const continueBtn=document.createElement('button');
+  continueBtn.type='button';
+  continueBtn.id='lsMtcContinue';
+  continueBtn.className='ls-mtc-continue';
+  continueBtn.textContent='View 500 Mock Tests →';
+  continueBtn.style.cssText='display:block;width:100%;margin:14px 0 4px;padding:13px 18px;border:0;border-radius:12px;background:#176b43;color:#fff;font-weight:800;font-size:15px;cursor:pointer';
+  controls.appendChild(continueBtn);
+  continueBtn.addEventListener('click',()=>showStage('tests'));
   function showStage(next){
    stage=next;entry.hidden=next!=='entry';controls.hidden=next==='entry';
    examLabel.hidden=next==='entry';subjectLabel.hidden=next!=='subject'&&next!=='tests';
    [branchLabel,semesterLabel,unitLabel].forEach(el=>el.hidden=next!=='subject'&&next!=='tests');
    ['lsMtcCount','lsMtcDifficulty'].forEach(id=>$m(id).closest('label').hidden=next!=='tests');
+   continueBtn.hidden=next!=='subject';
    summary.hidden=next!=='tests';tools.hidden=next!=='tests';grid.hidden=next!=='tests';pagination.hidden=next!=='tests';status.hidden=next!=='tests';disclaimer.hidden=next!=='tests';
    let back=$m('lsMtcStepBack');
    if(next==='entry'){back?.remove();return;}
    if(!back){back=document.createElement('button');back.type='button';back.id='lsMtcStepBack';back.className='ls-mtc-back';head.insertAdjacentElement('afterend',back);back.addEventListener('click',()=>{if(stage==='tests')showStage('subject');else showStage('entry')});}
-   back.textContent=next==='tests'?'← Back to subjects':'← Back to preparation type';
+   back.textContent=next==='tests'?'← Back to selections':'← Back to preparation type';
    if(next==='tests'){render();}else{grid.innerHTML='';}
   }
   $m('lsMegaTestCentre').querySelectorAll('.ls-mtc-door').forEach(btn=>btn.addEventListener('click',()=>{
    $m('lsMtcType').value=btn.dataset.track;updateExams();showStage('exam');
   }));
   $m('lsMtcExam').addEventListener('change',()=>{updateSubjects();showStage('subject')});
-  $m('lsMtcSubject').addEventListener('change',()=>{page=0;showStage('tests')});
+  $m('lsMtcSubject').addEventListener('change',()=>{page=0;});
   $m('lsMtcSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();openTestFromSearch();}});
   $m('lsMtcCount').addEventListener('change',render);$m('lsMtcDifficulty').addEventListener('change',render);$m('lsMtcSearch').addEventListener('input',()=>{page=0;render()});
   $m('lsMtcPrev').addEventListener('click',()=>{page=Math.max(0,page-1);render()});$m('lsMtcNext').addEventListener('click',()=>{page++;render()});
