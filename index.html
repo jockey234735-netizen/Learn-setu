@@ -1548,7 +1548,36 @@ async function updateAccount(){
 async function performLogout(){const {error}=await supabase.auth.signOut();if(error){alert(error.message);return}closeProfileDrawer();$('accountModal').style.display='none';await updateAccount()}
 $('logoutBtn').addEventListener('click',performLogout);
 $('drawerLogout').addEventListener('click',performLogout);
-supabase.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){setAuthMethod('email');setMode('reset');$('authModal').style.display='block';}updateAccount()});
+// Handle password recovery whether Supabase emits the event during page load
+// or after the auth listener has been registered.
+let learnsetuRecoveryHandled = false;
+function openLearnSetuPasswordRecovery(){
+ if(learnsetuRecoveryHandled) return;
+ learnsetuRecoveryHandled = true;
+ setAuthMethod('email');
+ setMode('reset');
+ $('authModal').style.display='block';
+ $('password').value='';
+ showMessage('Enter your new password to finish resetting your account.');
+}
+supabase.auth.onAuthStateChange((event)=>{
+ if(event==='PASSWORD_RECOVERY') openLearnSetuPasswordRecovery();
+ updateAccount();
+});
+// On a recovery redirect, Supabase may have restored the session before
+// this listener was attached. Check the URL and the restored session too.
+(async()=>{
+ try{
+  const urlParams=new URLSearchParams(window.location.hash.replace(/^#/,''));
+  const isRecoveryUrl=urlParams.get('type')==='recovery' ||
+    new URLSearchParams(window.location.search).get('type')==='recovery';
+  const {data:{session},error}=await supabase.auth.getSession();
+  if(error) throw error;
+  if(isRecoveryUrl && session) openLearnSetuPasswordRecovery();
+ }catch(error){
+  console.error('LearnSetu password recovery check failed:',error);
+ }
+})();
 $('courseModal').addEventListener('click',e=>{if(e.target===$('courseModal'))closeCourseDrawer()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCourseDrawer();if($('testModal').style.display!=='none'){clearInterval(timerHandle);$('testModal').style.display='none';document.body.style.overflow='';}}});
 // Built-in starter notes: these are learning notes, not verified official PYQs.
