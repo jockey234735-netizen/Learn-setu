@@ -3503,8 +3503,9 @@ body.ls-page-mode.ls-page-home .ls-float-star{right:8%;top:12%;color:#c79a45;fon
    toggle.title=value?'Show all tools':'Hide tools';
    toggle.textContent=value?'›':'‹';
  }
- let saved=false;try{saved=localStorage.getItem(key)==='true'}catch(e){}
- setCollapsed(saved);
+ // Always show the complete tool navigation after loading; manual collapse remains available.
+ setCollapsed(false);
+ try{localStorage.setItem(key,'false')}catch(e){}
  toggle.addEventListener('click',function(){
    const collapsed=!document.body.classList.contains('ls-sidebar-collapsed');
    setCollapsed(collapsed);
