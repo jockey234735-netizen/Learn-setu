@@ -931,6 +931,52 @@ body.night-mode #testModal .modal-box{border-color:#43577b!important}
  #testModal .quiz-actions button{flex:1 1 calc(50% - 8px);width:auto!important}
 }
 </style>
+
+<style id="learnsetu-controls-restoration-2026">
+/* Restore the original navigation and control surfaces without removing existing features. */
+@media (min-width: 851px) {
+  #lsSidebar { display:flex!important; visibility:visible!important; opacity:1!important; }
+  body:not(.ls-sidebar-collapsed) #lsSidebar .ls-side-link,
+  body:not(.ls-sidebar-collapsed) #lsSidebar .ls-side-label { display:flex!important; visibility:visible!important; opacity:1!important; }
+}
+#lsSidebar .ls-side-bottom { display:block!important; visibility:visible!important; opacity:1!important; }
+#lsSidebar .ls-sidebar-toggle { display:block!important; visibility:visible!important; }
+.site-header .header-actions {
+  display:flex!important; flex:0 1 auto!important; flex-wrap:wrap!important;
+  align-items:center!important; justify-content:flex-end!important; gap:7px!important;
+  min-width:0!important; visibility:visible!important; opacity:1!important;
+}
+.site-header .header-actions > button {
+  display:inline-flex!important; align-items:center!important; justify-content:center!important;
+  visibility:visible!important; opacity:1!important; flex:0 0 auto!important;
+}
+.site-header .header-actions #loginBtn,
+.site-header .header-actions #signupBtn,
+.site-header .header-actions #accountBtn,
+.site-header .header-actions #notificationBtn,
+.site-header .header-actions #settingsLaunch { display:inline-flex!important; }
+#notificationBtn, #settingsLaunch { min-width:42px!important; min-height:42px!important; }
+.settings-backdrop, .settings-panel { pointer-events:auto; }
+.ls-voice-dock { display:flex!important; visibility:visible!important; opacity:1!important; }
+.ls-social-rail {
+  display:flex!important; visibility:visible!important; opacity:1!important;
+  top:38%!important; bottom:auto!important; right:16px!important; gap:9px!important;
+}
+.ls-social-rail a {
+  display:grid!important; visibility:visible!important; opacity:1!important;
+  width:43px!important; height:43px!important; border-radius:15px!important;
+}
+@media (max-width:850px) {
+  .site-header { flex-wrap:wrap!important; gap:8px!important; }
+  .site-header .header-actions { width:100%!important; justify-content:flex-end!important; }
+  .site-header .header-actions > button { display:inline-flex!important; }
+}
+@media (max-width:720px) {
+  .ls-social-rail { right:7px!important; top:42%!important; bottom:auto!important; gap:7px!important; }
+  .ls-voice-dock { right:8px!important; bottom:76px!important; }
+}
+</style>
+
 </head>
 <body>
 <header class="site-header">
