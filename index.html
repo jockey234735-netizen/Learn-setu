@@ -742,6 +742,13 @@ body.night-mode .ls-legal-close { background: #262c45; color: #fff; border-color
     <a href="#home">Home</a><a href="#examFolders">Exam Folders</a><a href="#notes">Notes</a><a href="#notes">Digital Notes</a><a href="#current-affairs">📰 Daily Current Affairs</a><a href="#tests">LearnSetu Mock Tests</a><a href="#courses">Courses</a><a href="#quicklinks">Useful Links</a><a href="#govHub">Govt Services</a><a href="#ai-doubt">AI Doubt Solver</a>
   </nav>
   <div class="header-actions">
+    <div class="ls-zoom-controls" role="group" aria-label="Text and page zoom">
+      <span class="ls-zoom-label">Zoom</span>
+      <button type="button" id="lsZoomOut" aria-label="Decrease zoom" title="Decrease zoom">A−</button>
+      <span id="lsZoomValue" aria-live="polite">100%</span>
+      <button type="button" id="lsZoomIn" aria-label="Increase zoom" title="Increase zoom">A+</button>
+      <button type="button" id="lsZoomReset" aria-label="Reset zoom" title="Reset zoom">↺</button>
+    </div>
     <button class="light" id="loginBtn">Log in</button>
     <button class="primary" id="signupBtn">Join Free</button>
     <button class="primary" id="accountBtn">My Account</button><button class="notification-btn" id="notificationBtn" type="button" aria-label="Notifications" title="Notifications">🔔<i></i></button><button class="settings-launch" id="settingsLaunch" type="button" aria-label="Settings" title="Settings">⚙️</button>
@@ -2128,7 +2135,33 @@ updateAccount();
    const w=window.open('','_blank');
    if(!w){alert('PDF save karne ke liye pop-up allow karein.');return;}
    const content=$ca('caPrintArea')?.innerHTML||'';
-   const html='<!doctype html><html><head><meta charset="utf-8"><title>LearnSetu Daily Current Affairs</title><style>body{font:15px/1.7 Arial,sans-serif;color:#172033;padding:28px;max-width:850px;margin:auto}h1,h2,h3{color:#39318d}li{margin:8px 0}.note{color:#667085;font-size:12px;border-top:1px solid #ddd;padding-top:12px}</style></head><body><h1>LearnSetu — Daily Current Affairs Study Sheet</h1><p>'+dateText+'</p>'+content+'<p class="note">Prepared with LearnSetu. Verify current headlines from linked primary sources before exam use. Browser Print → Save as PDF.</p></body></html>';
+   const html='<!doctype html><html><head><meta charset="utf-8"><title>LearnSetu Daily Current Affairs</title><style>body{font:15px/1.7 Arial,sans-serif;color:#172033;padding:28px;max-width:850px;margin:auto}h1,h2,h3{color:#39318d}li{margin:8px 0}.note{color:#667085;font-size:12px;border-top:1px solid #ddd;padding-top:12px}</style>
+<style id="learnsetu-golden-green-and-zoom">
+:root{
+  --ls-gold:#d6a52a;--ls-gold-deep:#a87908;--ls-green:#176b45;
+  --ls-green-dark:#104b33;--ls-cream:#fffdf5;
+}
+body{background:#f7f8f1;color:#1c2b22}
+.site-header{background:linear-gradient(100deg,#fffdf5 0%,#f2f8ef 100%);border-bottom:2px solid #d6a52a}
+.site-header .logo{color:#176b45}
+.site-header .logo span{color:#d6a52a}
+.site-header nav a:hover,.site-header nav a:focus{color:#a87908}
+.site-header .primary,.primary{background:linear-gradient(135deg,#176b45,#104b33);color:#fff}
+.site-header .light,.light{background:#f8edc9;color:#72520a}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d6a52a;outline-offset:2px}
+.ls-zoom-controls{display:flex;align-items:center;gap:5px;padding:4px 7px;border:1px solid #d6a52a;border-radius:10px;background:#fffdf5;color:#174b34;white-space:nowrap}
+.ls-zoom-label{font-size:12px;font-weight:800;margin:0 2px}
+.ls-zoom-controls button{padding:6px 9px;min-width:34px;border-radius:7px;background:#176b45;color:#fff;font-size:14px;line-height:1.2}
+.ls-zoom-controls button:hover{background:#a87908}
+#lsZoomValue{font-size:12px;font-weight:800;min-width:39px;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:720px){
+ .ls-zoom-controls{order:-1;gap:3px;padding:3px 5px}
+ .ls-zoom-label{display:none}
+ .ls-zoom-controls button{min-width:30px;padding:6px 7px}
+ .header-actions{gap:6px;flex-wrap:wrap}
+}
+</style>
+</head><body><h1>LearnSetu — Daily Current Affairs Study Sheet</h1><p>'+dateText+'</p>'+content+'<p class="note">Prepared with LearnSetu. Verify current headlines from linked primary sources before exam use. Browser Print → Save as PDF.</p></body></html>';
    w.document.open();w.document.write(html);w.document.close();
    setTimeout(()=>w.print(),400);
  });
@@ -3043,6 +3076,33 @@ footer a,footer a:visited{color:#f6d27a!important}
   section.scrollIntoView({behavior:'smooth',block:'start'});
   try{history.replaceState(null,'',href);}catch(_){}
  },true);
+})();
+</script>
+
+<script id="learnsetu-page-zoom">
+(function(){
+  const min=80,max=150,step=10,key='learnsetuPageZoom';
+  function init(){
+    const out=document.getElementById('lsZoomOut');
+    const inc=document.getElementById('lsZoomIn');
+    const reset=document.getElementById('lsZoomReset');
+    const value=document.getElementById('lsZoomValue');
+    if(!out||!inc||!reset||!value)return;
+    let zoom=100;
+    try{const saved=Number(localStorage.getItem(key));if(saved>=min&&saved<=max)zoom=saved;}catch(e){}
+    function apply(next){
+      zoom=Math.max(min,Math.min(max,next));
+      document.documentElement.style.zoom=zoom+'%';
+      value.textContent=zoom+'%';
+      out.disabled=zoom===min;inc.disabled=zoom===max;
+      try{localStorage.setItem(key,String(zoom));}catch(e){}
+    }
+    out.addEventListener('click',()=>apply(zoom-step));
+    inc.addEventListener('click',()=>apply(zoom+step));
+    reset.addEventListener('click',()=>apply(100));
+    apply(zoom);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
 </body>
