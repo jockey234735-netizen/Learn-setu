@@ -364,6 +364,10 @@ body.ls-page-mode.ls-show-ai-generator #aiTestStudio{display:block!important}
 body.ls-page-mode.ls-show-ai-generator #mockFolderGrid,body.ls-page-mode.ls-show-ai-generator .test-toolbar,body.ls-page-mode.ls-show-ai-generator #testFilters,body.ls-page-mode.ls-show-ai-generator .active-folder-note,body.ls-page-mode.ls-show-ai-generator .test-grid{display:none!important}
 body.ls-page-mode #battle-arena,body.ls-page-mode #examFolders,body.ls-page-mode #current-affairs,body.ls-page-mode #notes,body.ls-page-mode #academicHub,body.ls-page-mode #courses,body.ls-page-mode #tests,body.ls-page-mode #quicklinks,body.ls-page-mode #learnsetu-video,body.ls-page-mode #features,body.ls-page-mode #ai-doubt,body.ls-page-mode #studyPlanner,body.ls-page-mode #pyqLibrary{display:none!important}
 body.ls-page-mode #entertainment{display:none!important}
+body.ls-page-mode #youtubeNotesAI{display:none!important}
+body.ls-page-mode #learnsetuCloud{display:none!important}
+body.ls-page-mode.ls-page-youtubeNotesAI #youtubeNotesAI{display:block!important}
+body.ls-page-mode.ls-page-learnsetuCloud #learnsetuCloud{display:block!important}
 body.ls-page-mode.ls-page-govHub #govHub{display:block!important}
 body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador{display:block!important}
 body.ls-page-mode.ls-page-home #home{display:block!important}
@@ -742,13 +746,6 @@ body.night-mode .ls-legal-close { background: #262c45; color: #fff; border-color
     <a href="#home">Home</a><a href="#examFolders">Exam Folders</a><a href="#notes">Notes</a><a href="#notes">Digital Notes</a><a href="#current-affairs">📰 Daily Current Affairs</a><a href="#tests">LearnSetu Mock Tests</a><a href="#courses">Courses</a><a href="#quicklinks">Useful Links</a><a href="#govHub">Govt Services</a><a href="#ai-doubt">AI Doubt Solver</a>
   </nav>
   <div class="header-actions">
-    <div class="ls-zoom-controls" role="group" aria-label="Text and page zoom">
-      <span class="ls-zoom-label">Zoom</span>
-      <button type="button" id="lsZoomOut" aria-label="Decrease zoom" title="Decrease zoom">A−</button>
-      <span id="lsZoomValue" aria-live="polite">100%</span>
-      <button type="button" id="lsZoomIn" aria-label="Increase zoom" title="Increase zoom">A+</button>
-      <button type="button" id="lsZoomReset" aria-label="Reset zoom" title="Reset zoom">↺</button>
-    </div>
     <button class="light" id="loginBtn">Log in</button>
     <button class="primary" id="signupBtn">Join Free</button>
     <button class="primary" id="accountBtn">My Account</button><button class="notification-btn" id="notificationBtn" type="button" aria-label="Notifications" title="Notifications">🔔<i></i></button><button class="settings-launch" id="settingsLaunch" type="button" aria-label="Settings" title="Settings">⚙️</button>
@@ -796,6 +793,8 @@ body.night-mode .ls-legal-close { background: #262c45; color: #fff; border-color
  <a class="ls-side-link" href="#current-affairs" data-page="current-affairs" data-action="sources"><span>🔗</span> Trusted Reading Sources</a>
  <div class="ls-side-label">EXPLORE</div>
  <a class="ls-side-link" href="#learnsetu-video" data-page="learnsetu-video"><span>▶</span> Learn with YouTube</a>
+ <a class="ls-side-link" href="#youtubeNotesAI" data-page="youtubeNotesAI"><span>📝</span> YouTube to Smart Notes AI</a>
+ <a class="ls-side-link" href="#learnsetuCloud" data-page="learnsetuCloud"><span>☁️</span> LearnSetu Cloud</a>
  <a class="ls-side-link" href="#entertainment" data-page="entertainment"><span>🎵</span> Music & Entertainment</a>
  <a class="ls-side-link" href="#courses" data-page="courses" data-action="free"><span>🆓</span> Free Courses</a>
  <a class="ls-side-link" href="#courses" data-page="courses" data-action="paid"><span>👑</span> Paid Courses</a>
@@ -956,6 +955,42 @@ body.night-mode .ls-legal-close { background: #262c45; color: #fff; border-color
 </section>
 
 <section id="learnsetu-video" class="video-section"><div class="section-title"><h2>▶️ Learn with YouTube</h2><p>Paste a YouTube video link or video ID to watch lessons here.</p></div><div class="video-embed-box"><div class="video-input-row"><input id="youtubeVideoInput" type="url" placeholder="Paste YouTube video URL (youtube.com/watch?v=...)" aria-label="YouTube video URL"><button class="primary" id="loadYoutubeVideo">Play Video</button></div><div class="video-frame-wrap" id="youtubeFrameWrap"><div class="video-placeholder">▶️<br><strong>Your learning video will appear here</strong><small>Use a public or embeddable YouTube video.</small></div></div><p class="small-note">Videos are hosted by YouTube. Some videos may not allow embedding; open them on YouTube instead.</p></div></section>
+
+
+<section id="youtubeNotesAI" class="video-section" aria-labelledby="ytNotesTitle">
+ <div class="section-title"><h2 id="ytNotesTitle">✨ YouTube to Smart Notes AI</h2><p>वीडियो लिंक डालें और LearnSetu AI से व्यवस्थित, exam-oriented notes तैयार करवाएँ।</p></div>
+ <div class="video-embed-box" style="padding:22px;display:grid;gap:14px">
+  <label for="ytNotesUrl"><strong>▶️ YouTube Video URL</strong></label>
+  <input id="ytNotesUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." style="width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:10px">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
+   <label><strong>Notes Language</strong><select id="ytNotesLang" style="display:block;width:100%;padding:11px;margin-top:6px;border:1px solid #cbd5e1;border-radius:10px"><option value="Hindi + English">Hindi + English</option><option value="Hindi">Hindi</option><option value="English">English</option></select></label>
+   <label><strong>Notes Type</strong><select id="ytNotesType" style="display:block;width:100%;padding:11px;margin-top:6px;border:1px solid #cbd5e1;border-radius:10px"><option>Detailed Notes</option><option>Short Revision Notes</option><option>Exam-Oriented Notes</option></select></label>
+  </div>
+  <label for="ytNotesTranscript"><strong>Transcript (optional, but recommended if AI cannot access the video)</strong></label>
+  <textarea id="ytNotesTranscript" rows="5" placeholder="यहाँ YouTube transcript/captions paste कर सकते हैं..." style="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;resize:vertical"></textarea>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="primary" id="ytGenerateNotes" type="button">✨ Generate Smart Notes</button><button class="secondary" id="ytClearNotes" type="button">Clear</button></div>
+  <p id="ytNotesStatus" class="small-note" role="status" aria-live="polite">AI वीडियो लिंक से कंटेंट पढ़ पाए, यह Edge Function/model की क्षमता पर निर्भर है। Transcript देने पर परिणाम अधिक भरोसेमंद होंगे।</p>
+  <article id="ytNotesResult" hidden style="white-space:pre-wrap;line-height:1.75;padding:18px;border:1px solid #d8e2ed;border-radius:12px;background:var(--card,#fff);color:var(--text,#172b49)"></article>
+  <div id="ytNotesActions" hidden style="display:flex;gap:10px;flex-wrap:wrap"><button class="primary" id="ytCopyNotes" type="button">Copy Notes</button><button class="primary" id="ytPrintNotes" type="button">Download / Save as PDF</button></div>
+ </div>
+</section>
+
+<section id="learnsetuCloud" class="video-section" aria-labelledby="learnsetuCloudTitle">
+ <div class="section-title"><span class="eyebrow">YOUR STUDY FILES · SECURE CLOUD</span><h2 id="learnsetuCloudTitle">☁️ LearnSetu Cloud</h2><p>Notes, PDFs, videos और study files को सुरक्षित cloud में upload, manage और download करें।</p></div>
+ <div class="video-embed-box" style="padding:22px;display:grid;gap:14px">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between"><div><b id="lscUserLabel">Account check हो रहा है…</b><p class="small-note">Private files केवल आपके account में दिखेंगी। Published files signed-in students के लिए उपलब्ध होंगी।</p></div><button class="primary" id="lscRefresh" type="button">↻ Refresh Files</button></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
+   <label><strong>File Title</strong><input id="lscTitle" type="text" maxlength="140" placeholder="जैसे BTech CSE Unit 1 Notes" style="display:block;width:100%;padding:11px;margin-top:6px;border:1px solid #cbd5e1;border-radius:10px"></label>
+   <label><strong>Category</strong><select id="lscCategory" style="display:block;width:100%;padding:11px;margin-top:6px;border:1px solid #cbd5e1;border-radius:10px"><option>Notes</option><option>PDF / Books</option><option>Videos</option><option>Images</option><option>Assignments</option><option>Other Files</option></select></label>
+   <label><strong>Access</strong><select id="lscVisibility" style="display:block;width:100%;padding:11px;margin-top:6px;border:1px solid #cbd5e1;border-radius:10px"><option value="private">Private – Only me</option><option value="published">Published – Signed-in students</option></select></label>
+  </div>
+  <label><strong>Select File</strong><input id="lscFile" type="file" style="display:block;width:100%;padding:12px;margin-top:6px;border:1px dashed #aab8c9;border-radius:10px;background:#fff"></label>
+  <p class="small-note">Maximum upload size: 100 MB per file. Video files use storage space quickly. Do not upload copyrighted material unless you have permission.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="primary" id="lscUpload" type="button">☁️ Upload to Cloud</button><span id="lscStatus" role="status" aria-live="polite" class="small-note">Cloud setup complete होने के बाद यहाँ आपकी files दिखेंगी।</span></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><input id="lscSearch" type="search" placeholder="Search your files…" style="flex:1;min-width:190px;padding:11px;border:1px solid #cbd5e1;border-radius:10px"><select id="lscFilter" style="padding:11px;border:1px solid #cbd5e1;border-radius:10px"><option value="All">All files</option><option>Notes</option><option>PDF / Books</option><option>Videos</option><option>Images</option><option>Assignments</option><option>Other Files</option></select></div>
+  <div id="lscFileList" style="display:grid;gap:10px"><p class="small-note">Sign in and configure the LearnSetu Cloud SQL setup to load files.</p></div>
+ </div>
+</section>
 
 <section id="ai-doubt" class="ai-doubt-section"><div class="ai-doubt-card"><h2>🤖 Meet Your LearnSetu AI Tutor</h2><p>Ask in Hindi or English, speak naturally, and get clear written and voice explanations for Maths, English, Reasoning, SSC, Railway, B.Tech and more.</p><button class="ai-section-button" id="openAiFromSection">💬 Ask Your Doubt Now</button></div></section>
 <section id="features">
@@ -1785,7 +1820,28 @@ function finishTest(){
 function downloadTestReport(report,questions,userAnswers){
  const rows=questions.map((q,i)=>`<tr><td>${i+1}. ${escapeHtml(q[0])}</td><td>${escapeHtml(userAnswers[i]===undefined?'Not answered':q[1][userAnswers[i]])}</td><td>${escapeHtml(q[1][q[2]])}</td><td>${escapeHtml(q[3])}</td></tr>`).join('');
  const w=window.open('','_blank');if(!w){alert('PDF report ke liye popup allow karein, phir dobara try karein.');return;}
- w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>LearnSetu Test Report</title><style>body{font-family:Arial,sans-serif;padding:28px;color:#172033}h1{color:#5145cd}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #ddd;padding:9px;text-align:left;font-size:12px}th{background:#f1efff}.score{font-size:24px;font-weight:bold}</style></head><body><h1>LearnSetu — Test Report</h1><p>${escapeHtml(report.name)} · ${escapeHtml(report.date)}</p><p class="score">Score: ${report.score}/${report.total} (${report.percent}%)</p><p>Subject: ${escapeHtml(report.subject)} · Difficulty: ${escapeHtml(report.difficulty)}</p><h2>Answer Analysis</h2><table><thead><tr><th>Question</th><th>Your Answer</th><th>Correct Answer</th><th>Explanation</th></tr></thead><tbody>${rows}</tbody></table><p>Generated by LearnSetu. Use browser Print → Save as PDF.</p></body></html>`);
+ w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>LearnSetu Test Report</title><style>body{font-family:Arial,sans-serif;padding:28px;color:#172033}h1{color:#5145cd}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #ddd;padding:9px;text-align:left;font-size:12px}th{background:#f1efff}.score{font-size:24px;font-weight:bold}</style></head><body><h1>LearnSetu — Test Report</h1><p>${escapeHtml(report.name)} · ${escapeHtml(report.date)}</p><p class="score">Score: ${report.score}/${report.total} (${report.percent}%)</p><p>Subject: ${escapeHtml(report.subject)} · Difficulty: ${escapeHtml(report.difficulty)}</p><h2>Answer Analysis</h2><table><thead><tr><th>Question</th><th>Your Answer</th><th>Correct Answer</th><th>Explanation</th></tr></thead><tbody>${rows}</tbody></table><p>Generated by LearnSetu. Use browser Print → Save as PDF.</p>
+<script id="learnsetu-cloud-controller">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const client=window.learnsetuSupabase;
+ const bucket='learnsetu-files'; let files=[]; let currentUser=null;
+ const status=(m)=>{if($('lscStatus'))$('lscStatus').textContent=m;};
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const isAdmin=()=>false; // Server-side RLS is authoritative; never trust a browser-only admin flag.
+ async function getUser(){if(!client?.auth)throw new Error('Supabase client missing. Check supabase.js.');const {data,error}=await client.auth.getUser();if(error)throw error;if(!data?.user)throw new Error('Cloud इस्तेमाल करने के लिए पहले LearnSetu में login करें।');currentUser=data.user;$('lscUserLabel').textContent='Signed in: '+(data.user.email||'LearnSetu student');}
+ async function load(){try{await getUser();const {data,error}=await client.from('learnsetu_cloud_files').select('*').order('created_at',{ascending:false});if(error)throw error;files=data||[];render();status(files.length+' file(s) available.');}catch(e){$('lscUserLabel').textContent='Account / Cloud connection required';$('lscFileList').innerHTML='<p class="small-note">'+esc(e.message||e)+'</p>';status('Cloud error: '+(e.message||e));}}
+ function render(){const q=$('lscSearch').value.trim().toLowerCase(),f=$('lscFilter').value;const list=files.filter(x=>(f==='All'||x.category===f)&&(!q||((x.title||'')+' '+(x.file_name||'')+' '+(x.category||'')).toLowerCase().includes(q)));$('lscFileList').innerHTML=list.length?list.map(x=>`<article style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:13px;border:1px solid #dbe4ed;border-radius:12px;background:#fff"><div style="min-width:180px;flex:1"><b>${esc(x.title||x.file_name)}</b><div class="small-note">${esc(x.category)} · ${(Number(x.size_bytes||0)/1024/1024).toFixed(2)} MB · ${x.visibility==='published'?'Published':'Private'}</div><div class="small-note">${esc(x.file_name)}</div></div><div style="display:flex;gap:7px;flex-wrap:wrap"><button type="button" class="primary" data-lsc-download="${esc(x.id)}">Download</button>${(x.owner_id===currentUser?.id)?`<button type="button" data-lsc-delete="${esc(x.id)}" style="background:#fee2e2;color:#991b1b">Delete</button>`:''}</div></article>`).join(''):'<p class="small-note">No files found. Upload your first study file.</p>';}
+ async function upload(){try{await getUser();const file=$('lscFile').files?.[0];if(!file)throw new Error('पहले file चुनें।');if(file.size>100*1024*1024)throw new Error('File 100 MB से बड़ी है।');const title=$('lscTitle').value.trim()||file.name;const safe=file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'_').slice(-120)||'upload';const path=currentUser.id+'/'+Date.now()+'_'+safe;const btn=$('lscUpload');btn.disabled=true;status('Uploading '+file.name+'…');const {error:upErr}=await client.storage.from(bucket).upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type||'application/octet-stream'});if(upErr)throw upErr;const {error:dbErr}=await client.from('learnsetu_cloud_files').insert({owner_id:currentUser.id,title,file_name:file.name,storage_path:path,category:$('lscCategory').value,visibility:$('lscVisibility').value,mime_type:file.type||'application/octet-stream',size_bytes:file.size});if(dbErr){await client.storage.from(bucket).remove([path]);throw dbErr;}$('lscFile').value='';$('lscTitle').value='';status('Upload successful.');await load();}catch(e){status('Upload failed: '+(e.message||e));}finally{$('lscUpload').disabled=false;}}
+ async function download(id){try{const f=files.find(x=>x.id===id);if(!f)throw new Error('File not found.');const {data,error}=await client.storage.from(bucket).createSignedUrl(f.storage_path,60);if(error)throw error;if(!data?.signedUrl)throw new Error('Download link unavailable.');window.open(data.signedUrl,'_blank','noopener');}catch(e){status('Download failed: '+(e.message||e));}}
+ async function removeFile(id){try{const f=files.find(x=>x.id===id);if(!f||f.owner_id!==currentUser?.id)throw new Error('You can delete only your own files.');if(!confirm('Delete this cloud file permanently?'))return;const {error:dbErr}=await client.from('learnsetu_cloud_files').delete().eq('id',id);if(dbErr)throw dbErr;const {error:stErr}=await client.storage.from(bucket).remove([f.storage_path]);if(stErr)throw stErr;status('File deleted.');await load();}catch(e){status('Delete failed: '+(e.message||e));}}
+ $('lscUpload')?.addEventListener('click',upload);$('lscRefresh')?.addEventListener('click',load);$('lscSearch')?.addEventListener('input',render);$('lscFilter')?.addEventListener('change',render);$('lscFileList')?.addEventListener('click',e=>{const d=e.target.closest('[data-lsc-download]'),x=e.target.closest('[data-lsc-delete]');if(d)download(d.dataset.lscDownload);if(x)removeFile(x.dataset.lscDelete);});
+ document.querySelectorAll('#lsSidebar [data-page="learnsetuCloud"]').forEach(a=>a.addEventListener('click',()=>setTimeout(load,120)));
+ window.addEventListener('learnsetu:cloud-refresh',load);setTimeout(()=>{if(document.body.classList.contains('ls-page-learnsetuCloud'))load();},500);
+})();
+</script>
+
+</body></html>`);
  w.document.close();
  setTimeout(()=>w.print(),400);
 }
@@ -2135,33 +2191,7 @@ updateAccount();
    const w=window.open('','_blank');
    if(!w){alert('PDF save karne ke liye pop-up allow karein.');return;}
    const content=$ca('caPrintArea')?.innerHTML||'';
-   const html='<!doctype html><html><head><meta charset="utf-8"><title>LearnSetu Daily Current Affairs</title><style>body{font:15px/1.7 Arial,sans-serif;color:#172033;padding:28px;max-width:850px;margin:auto}h1,h2,h3{color:#39318d}li{margin:8px 0}.note{color:#667085;font-size:12px;border-top:1px solid #ddd;padding-top:12px}</style>
-<style id="learnsetu-golden-green-and-zoom">
-:root{
-  --ls-gold:#d6a52a;--ls-gold-deep:#a87908;--ls-green:#176b45;
-  --ls-green-dark:#104b33;--ls-cream:#fffdf5;
-}
-body{background:#f7f8f1;color:#1c2b22}
-.site-header{background:linear-gradient(100deg,#fffdf5 0%,#f2f8ef 100%);border-bottom:2px solid #d6a52a}
-.site-header .logo{color:#176b45}
-.site-header .logo span{color:#d6a52a}
-.site-header nav a:hover,.site-header nav a:focus{color:#a87908}
-.site-header .primary,.primary{background:linear-gradient(135deg,#176b45,#104b33);color:#fff}
-.site-header .light,.light{background:#f8edc9;color:#72520a}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d6a52a;outline-offset:2px}
-.ls-zoom-controls{display:flex;align-items:center;gap:5px;padding:4px 7px;border:1px solid #d6a52a;border-radius:10px;background:#fffdf5;color:#174b34;white-space:nowrap}
-.ls-zoom-label{font-size:12px;font-weight:800;margin:0 2px}
-.ls-zoom-controls button{padding:6px 9px;min-width:34px;border-radius:7px;background:#176b45;color:#fff;font-size:14px;line-height:1.2}
-.ls-zoom-controls button:hover{background:#a87908}
-#lsZoomValue{font-size:12px;font-weight:800;min-width:39px;text-align:center;font-variant-numeric:tabular-nums}
-@media(max-width:720px){
- .ls-zoom-controls{order:-1;gap:3px;padding:3px 5px}
- .ls-zoom-label{display:none}
- .ls-zoom-controls button{min-width:30px;padding:6px 7px}
- .header-actions{gap:6px;flex-wrap:wrap}
-}
-</style>
-</head><body><h1>LearnSetu — Daily Current Affairs Study Sheet</h1><p>'+dateText+'</p>'+content+'<p class="note">Prepared with LearnSetu. Verify current headlines from linked primary sources before exam use. Browser Print → Save as PDF.</p></body></html>';
+   const html='<!doctype html><html><head><meta charset="utf-8"><title>LearnSetu Daily Current Affairs</title><style>body{font:15px/1.7 Arial,sans-serif;color:#172033;padding:28px;max-width:850px;margin:auto}h1,h2,h3{color:#39318d}li{margin:8px 0}.note{color:#667085;font-size:12px;border-top:1px solid #ddd;padding-top:12px}</style></head><body><h1>LearnSetu — Daily Current Affairs Study Sheet</h1><p>'+dateText+'</p>'+content+'<p class="note">Prepared with LearnSetu. Verify current headlines from linked primary sources before exam use. Browser Print → Save as PDF.</p></body></html>';
    w.document.open();w.document.write(html);w.document.close();
    setTimeout(()=>w.print(),400);
  });
@@ -2198,7 +2228,7 @@ body.ls-page-mode.ls-page-pwAmbassador #pwAmbassador>*{visibility:visible!import
 <script id="learnsetu-back-navigation-repair">
 (function(){
  const body=document.body;
- const pageNames=['home','examFolders','current-affairs','notes','academicHub','courses','tests','quicklinks','learnsetu-video','ai-doubt','studyPlanner','pyqLibrary','entertainment','govHub','pwAmbassador'];
+ const pageNames=['home','examFolders','current-affairs','notes','academicHub','courses','tests','quicklinks','learnsetu-video','ai-doubt','studyPlanner','pyqLibrary','entertainment','govHub','pwAmbassador','youtubeNotesAI','learnsetuCloud'];
  const back=document.getElementById('lsPageBack');
  if(!back)return;
  back.addEventListener('click',function(event){
@@ -3079,31 +3109,28 @@ footer a,footer a:visited{color:#f6d27a!important}
 })();
 </script>
 
-<script id="learnsetu-page-zoom">
-(function(){
-  const min=80,max=150,step=10,key='learnsetuPageZoom';
-  function init(){
-    const out=document.getElementById('lsZoomOut');
-    const inc=document.getElementById('lsZoomIn');
-    const reset=document.getElementById('lsZoomReset');
-    const value=document.getElementById('lsZoomValue');
-    if(!out||!inc||!reset||!value)return;
-    let zoom=100;
-    try{const saved=Number(localStorage.getItem(key));if(saved>=min&&saved<=max)zoom=saved;}catch(e){}
-    function apply(next){
-      zoom=Math.max(min,Math.min(max,next));
-      document.documentElement.style.zoom=zoom+'%';
-      value.textContent=zoom+'%';
-      out.disabled=zoom===min;inc.disabled=zoom===max;
-      try{localStorage.setItem(key,String(zoom));}catch(e){}
-    }
-    out.addEventListener('click',()=>apply(zoom-step));
-    inc.addEventListener('click',()=>apply(zoom+step));
-    reset.addEventListener('click',()=>apply(100));
-    apply(zoom);
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+<script id="learnsetu-youtube-notes-ai-script">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const url=$('ytNotesUrl'), transcript=$('ytNotesTranscript'), status=$('ytNotesStatus'), result=$('ytNotesResult'), actions=$('ytNotesActions');
+ function validYouTube(raw){try{const u=new URL(raw);if(!/(^|\.)youtube\.com$|(^|\.)youtu\.be$/.test(u.hostname))return false;return !!(u.searchParams.get('v')||u.pathname.match(/\/(?:shorts|embed|live)\/([\w-]{11})/)||u.hostname==='youtu.be'&&u.pathname.length>1)}catch(_){return false}}
+ $('ytGenerateNotes').addEventListener('click',async()=>{
+  const link=url.value.trim(), captions=transcript.value.trim();
+  if(!validYouTube(link)){status.textContent='कृपया valid YouTube video URL डालें।';return;}
+  if(!captions && !confirm('आपने transcript नहीं दिया है। AI लिंक से वीडियो कंटेंट पढ़ने की कोशिश करेगा, लेकिन यह उपलब्ध न भी हो सकता है। जारी रखें?'))return;
+  const client=window.learnsetuSupabase;
+  if(!client?.functions?.invoke){status.textContent='LearnSetu AI connection उपलब्ध नहीं है। Supabase configuration जाँचें।';return;}
+  const btn=$('ytGenerateNotes');btn.disabled=true;result.hidden=true;actions.hidden=true;status.textContent='AI notes तैयार कर रहा है... कृपया प्रतीक्षा करें।';
+  const prompt=`You are LearnSetu Smart Notes AI. Create accurate, high-quality study notes from the supplied YouTube video. Video URL: ${link}. Language: ${$('ytNotesLang').value}. Format: ${$('ytNotesType').value}. Transcript/captions (if supplied):\n${captions||'[No transcript supplied. Only use video content if you can genuinely access it.]'}\n\nIMPORTANT: Never invent video contents. If the transcript is absent and you cannot access/watch the video from its URL, clearly say that the video transcript is required and do not fabricate notes. If source content is available, produce: title/topic, learning objectives, detailed topic-wise explanation, definitions, examples, formulas/key facts, important exam points, short Q&A, long Q&A, 10 MCQs with answer key, and quick revision summary. Keep formatting readable with clear headings. Distinguish source-derived content from any extra explanation.`;
+  try{const {data,error}=await client.functions.invoke('learnsetu-ai',{body:{message:prompt,history:[]}});if(error)throw error;const answer=data?.answer||data?.content||data?.text||'';if(!answer)throw new Error(data?.error||'AI response नहीं मिला।');result.textContent=answer;result.hidden=false;actions.hidden=false;status.textContent='Notes तैयार हैं। Content को वीडियो/पाठ्यक्रम से verify कर लें; PDF के लिए नीचे Save as PDF दबाएँ।';}
+  catch(e){status.textContent='Notes नहीं बन पाए: '+(e?.message||'AI service error')+'. Supabase Edge Function learnsetu-ai की logs जाँचें।';}
+  finally{btn.disabled=false;}
+ });
+ $('ytClearNotes').addEventListener('click',()=>{url.value='';transcript.value='';result.textContent='';result.hidden=true;actions.hidden=true;status.textContent='नया YouTube link डालकर notes बनाएँ।';});
+ $('ytCopyNotes').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(result.textContent);status.textContent='Notes copied.';}catch(_){status.textContent='Copy उपलब्ध नहीं हुआ; notes select करके copy करें।';}});
+ $('ytPrintNotes').addEventListener('click',()=>{const w=window.open('','_blank');if(!w){status.textContent='Pop-up allow करें, फिर PDF save करें।';return;}const safe=result.textContent.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>LearnSetu Smart Notes</title><style>body{font:15px/1.7 Arial,sans-serif;max-width:850px;margin:35px auto;padding:0 22px;color:#172b49;white-space:pre-wrap}h1{color:#176b43}</style></head><body><h1>LearnSetu – Smart Notes</h1>'+safe+'</body></html>');w.document.close();w.focus();w.print();});
 })();
 </script>
+
 </body>
 </html>
